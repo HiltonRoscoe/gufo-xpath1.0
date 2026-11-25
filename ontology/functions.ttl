@@ -39,7 +39,7 @@ xpath:CoreFunction a owl:Class , gufo:AbstractIndividualType ;
     skos:definition "One of the twenty-seven functions every implementation provides. A host may add further functions."@en ;
     cov:clauseNumber "4.0" .
 
-xpath:NodeSetFunction a owl:Class ;
+xpath:NodeSetFunction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:CoreFunction ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf (
         xpath:fn_last xpath:fn_position xpath:fn_count xpath:fn_id
@@ -49,7 +49,7 @@ xpath:NodeSetFunction a owl:Class ;
     skos:definition "A core function whose specification is grouped with the node-set functions: last, position, count, id, local-name, namespace-uri, and name."@en ;
     cov:clauseNumber "4.1" .
 
-xpath:StringFunction a owl:Class ;
+xpath:StringFunction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:CoreFunction ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf (
         xpath:fn_string xpath:fn_concat xpath:fn_starts_with xpath:fn_contains
@@ -60,7 +60,7 @@ xpath:StringFunction a owl:Class ;
     skos:definition "A core function grouped with the string functions. string() is also the conversion used by other functions."@en ;
     cov:clauseNumber "4.2" .
 
-xpath:BooleanFunction a owl:Class ;
+xpath:BooleanFunction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:CoreFunction ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf (
         xpath:fn_boolean xpath:fn_not xpath:fn_true xpath:fn_false xpath:fn_lang
@@ -69,7 +69,7 @@ xpath:BooleanFunction a owl:Class ;
     skos:definition "A core function grouped with the boolean functions. lang uses the context node's xml:lang or the nearest ancestor's, including a sublanguage match."@en ;
     cov:clauseNumber "4.3" .
 
-xpath:NumberFunction a owl:Class ;
+xpath:NumberFunction a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:CoreFunction ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf (
         xpath:fn_number xpath:fn_sum xpath:fn_floor xpath:fn_ceiling xpath:fn_round

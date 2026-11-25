@@ -99,7 +99,7 @@ xpath:StatusUpdate a owl:Class , gufo:Kind ;
     rdfs:label "Status update"@en ;
     skos:definition "A status banner on the technical report page. It is not an erratum and it does not amend the language."@en ;
     cov:clauseNumber "STATUS-2016" ;
-    rdfs:comment "gUFO 1.0.0 has no UFO-C category. This class specializes gufo:Object."@en .
+    rdfs:comment "A status banner is not a functional complex of document parts, not a collection of uniform members, and not a quantity of matter. No finer gUFO class applies."@en .
 
 xpath:updatesStatusOf a owl:ObjectProperty ;
     rdfs:label "updates status of"@en ;

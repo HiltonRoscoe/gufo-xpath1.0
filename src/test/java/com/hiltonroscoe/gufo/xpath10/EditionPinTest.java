@@ -51,11 +51,25 @@ class EditionPinTest {
         assertTrue(clauses.contains("STATUS-2016"));
 
         boolean modeledByXmlns = false;
+        var citationImport = "owl:imports <https://hiltonroscoe.com/ns/gufo/citation#>";
         try (Stream<java.nio.file.Path> paths = Files.list(root.resolve("ontology"))) {
             for (var path : paths.filter(p -> p.toString().endsWith(".ttl")).toList()) {
                 String name = path.getFileName().toString();
                 String text = Files.readString(path, StandardCharsets.UTF_8);
-                if (text.contains("xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#>")) modeledByXmlns = true;
+                assertFalse(text.contains("xpath:modeledBy"), name + " still declares xpath:modeledBy");
+                if (name.equals("citations.ttl")) {
+                    assertTrue(text.contains(citationImport), name);
+                    assertTrue(text.contains("cit:citedEdition \"10 February 1998\""));
+                    assertTrue(text.contains("cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#>"));
+                    assertTrue(text.contains("cit:modeledEdition \"Fifth Edition\""));
+                    assertTrue(text.contains("cit:citedEdition \"14 January 1999\""));
+                    assertTrue(text.contains("cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#>"));
+                    assertTrue(text.contains("cit:modeledEdition \"Third Edition\""));
+                    assertTrue(text.contains("cit:citedEdition \"1.1\""));
+                    modeledByXmlns = true;
+                } else {
+                    assertFalse(text.contains(citationImport), name + " imports the citation vocabulary");
+                }
                 if (name.startsWith("alignment-xml")) {
                     assertFalse(text.contains(XMLNS_IMPORT), name);
                     continue;

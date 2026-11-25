@@ -1,0 +1,51 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This is the only module that imports the citation
+# vocabulary. The reasoned spine does not. The three properties are not
+# redeclared here. markup:alignsWith is not a citation and is not used here.
+# This module does not import gUFO-XML or gUFO-XMLNS. modeledBy is not an import.
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#conformance> ;
+    dc:title "gUFO-XPath 1.0 citation records"@en ;
+    dct:created "2026-11-25"^^xsd:date ;
+    rdfs:comment """
+        Bookkeeping for publications this recommendation cites when another
+        ontology models a different edition of that publication. The
+        referenced-publication individuals are declared in the conformance
+        module. The edition strings are recorded here. A class does not
+        carry the pointer. The reasoned modules do not import this file
+        and do not import the citation vocabulary.
+    """@en .
+
+xpath:refXml1998
+    cit:citedEdition "10 February 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Appendix A cites the 10 February 1998 XML recommendation. gUFO-XML models the Fifth Edition. The pointer is not a subclass and not an import. Expression whitespace follows the S production of that same recommendation, so the class does not carry the pointer."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#>
+    cit:modeledEdition "Fifth Edition" ;
+    rdfs:label "gUFO-XML"@en ;
+    rdfs:comment "The ontology document that models XML 1.0 Fifth Edition (26 November 2008). Cited, not imported."@en .
+
+xpath:refXmlns1999
+    cit:citedEdition "14 January 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Appendix A cites Namespaces in XML of 14 January 1999. gUFO-XMLNS models the Third Edition of 8 December 2009. Expanded-name, QName, and NCName are local classes and do not carry this pointer."@en .
+
+xpath:refXmlns11
+    cit:citedEdition "1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The 2 November 2005 erratum names Namespaces in XML 1.1 and does not date it. The same ontology document models the 1.0 Third Edition, not 1.1."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#>
+    cit:modeledEdition "Third Edition" ;
+    rdfs:label "gUFO-XMLNS"@en ;
+    rdfs:comment "The ontology document that models Namespaces in XML 1.0 Third Edition (8 December 2009). Cited, not imported."@en .

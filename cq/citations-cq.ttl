@@ -1,0 +1,75 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Competency questions for the citation-record module. The executable form
+# lives in CitationGateTest. This file is not part of the reasoned ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#citations-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 citation-record competency questions"@en ;
+    dct:created "2026-11-25"^^xsd:date .
+
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en .
+
+xpath:CQ-xml-1998-is-modeled-by-gufo-xml a xpath:CompetencyQuestion ;
+    rdfs:label "xml-1998-is-modeled-by-gufo-xml"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+ASK WHERE {
+    xpath:refXml1998 cit:citedEdition "10 February 1998" ;
+                     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+    <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "Fifth Edition" .
+}
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-citation-records a xpath:CompetencyQuestion ;
+    rdfs:label "citation-records"@en ;
+    xpath:sparqlQuery """
+PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+SELECT ?publication ?citedEdition ?ontology ?modeledEdition
+WHERE {
+    ?publication cit:citedEdition ?citedEdition ;
+                 cit:modeledBy ?ontology .
+    ?ontology cit:modeledEdition ?modeledEdition .
+}
+""" ;
+    xpath:expectedAnswer "3" .
+
+xpath:CQ-cited-edition-differs-from-modeled-edition a xpath:CompetencyQuestion ;
+    rdfs:label "cited-edition-differs-from-modeled-edition"@en ;
+    xpath:sparqlQuery """
+PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+SELECT ?publication ?citedEdition ?modeledEdition
+WHERE {
+    ?publication cit:citedEdition ?citedEdition ;
+                 cit:modeledBy ?ontology .
+    ?ontology cit:modeledEdition ?modeledEdition .
+    FILTER ( STR(?citedEdition) = STR(?modeledEdition) )
+}
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-classes-do-not-carry-the-pointer a xpath:CompetencyQuestion ;
+    rdfs:label "classes-do-not-carry-the-pointer"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+ASK WHERE {
+    { xpath:ExpandedName cit:modeledBy ?ontology }
+    UNION { xpath:QName cit:modeledBy ?ontology }
+    UNION { xpath:NCName cit:modeledBy ?ontology }
+    UNION { xpath:ExprWhitespace cit:modeledBy ?ontology }
+}
+""" ;
+    xpath:expectedAnswer "0" .

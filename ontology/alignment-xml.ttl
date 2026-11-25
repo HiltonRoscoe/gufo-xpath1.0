@@ -38,8 +38,9 @@
         xmlns expanded-name requires a namespace-slot individual. XPath
         cites the 14 January 1999 recommendation, omits
         xpath:namespaceUri when the namespace URI is null, and lets a
-        host choose the 1.1 lexical regime. The citation remains
-        xpath:modeledBy.
+        host choose the 1.1 lexical regime. That citation is
+        ontology/citations.ttl. This module does not import it.
+        markup:alignsWith is unchanged.
     """@en .
 
 xpath:SourceDocument markup:alignsWith xml1:Document .

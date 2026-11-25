@@ -15,7 +15,9 @@
     rdfs:comment """
         Phase 3. Section 3 and productions 14-39. Imports location paths.
         Does not import gUFO-XML or gUFO-XMLNS. QName, NCName, and the
-        XML whitespace production S are cited. The subclass chain follows
+        XML whitespace production S are local classes. Their citations
+        are publication individuals in ontology/citations.ttl, not
+        annotations on the classes. The subclass chain follows
         language inclusion: a primary expression is a filter expression,
         a path expression, a union expression, and so on up to Expr.
         A location path is a path expression and is not a filter expression.
@@ -183,16 +185,14 @@ xpath:QName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "QName"@en ;
     skos:definition "A qualified name, prefixed or not, as cited from the 14 January 1999 Namespaces recommendation. It is not a subclass of the Third Edition QName, because that class specializes an XML 1.0 name and a host may choose Namespaces in XML 1.1."@en ;
     cov:clauseNumber "3.7" ;
-    xpath:tokenName "QName" ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+    xpath:tokenName "QName" .
 
 xpath:NCName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "NCName"@en ;
     skos:definition "A name with no colon, cited from the 1999 Namespaces recommendation. A function name may be a prefixed QName, so it is not limited to NCName."@en ;
     cov:clauseNumber "3.7" ;
-    xpath:tokenName "NCName" ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+    xpath:tokenName "NCName" .
 
 xpath:PrefixedQName a owl:Class ;
     rdfs:subClassOf xpath:QName ;
@@ -299,8 +299,7 @@ xpath:ExprWhitespace a owl:Class ;
     cov:clauseNumber "3.7" ;
     cov:clauseNumber "NT-39" ;
     cov:clauseNumber "ERR-20000929-3.7" ;
-    xpath:tokenName "ExprWhitespace" ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+    xpath:tokenName "ExprWhitespace" .
 
 xpath:occursInsideToken a owl:ObjectProperty ;
     rdfs:label "occurs inside token"@en ;

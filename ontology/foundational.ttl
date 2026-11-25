@@ -53,9 +53,12 @@
            null namespace URI is the absence of xpath:namespaceUri.
            Unprefixed name tests do not use the default namespace. The
            29 September 2000 erratum makes a relative namespace name
-           implementation-dependent. xpath:modeledBy points at
-           https://hiltonroscoe.com/ns/gufo/xmlns#. Namespace nodes are not
-           namespace declarations and are not shared between elements.
+           implementation-dependent. The citation record is
+           ontology/citations.ttl: the 14 January 1999 publication,
+           its cited edition, a pointer to the XMLNS ontology document,
+           and the edition that document models. These classes do not
+           carry the pointer. Namespace nodes are not namespace
+           declarations and are not shared between elements.
 
         4. The XPath data model is owned here (section 5). XSLT and
            XPointer cite it; they are not imported. The XML Information
@@ -88,10 +91,6 @@ xpath:specQuote a owl:AnnotationProperty ;
     rdfs:label "specification quote"@en ;
     rdfs:comment "Development-only quote slot. Never used in committed files."@en .
 
-xpath:modeledBy a owl:AnnotationProperty ;
-    rdfs:label "modeled by"@en ;
-    rdfs:comment "Points at another ontology that models a cited edition. Not an import."@en .
-
 skos:definition a owl:AnnotationProperty .
 
 # ---------------------------------------------------------------------------
@@ -122,7 +121,7 @@ xpath:ExpandedName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "Expanded-name"@en ;
     skos:definition "A pair of a local part and a namespace URI. The namespace URI may be null. This is not a Fifth Edition element type and not a namespace declaration."@en ;
     cov:clauseNumber "1" ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+    rdfs:comment "Not a subclass of xmlns:ExpandedName. The citation of the 14 January 1999 recommendation is the publication individual in ontology/citations.ttl."@en .
 
 xpath:localPart a owl:DatatypeProperty ;
     rdfs:label "local part"@en ;

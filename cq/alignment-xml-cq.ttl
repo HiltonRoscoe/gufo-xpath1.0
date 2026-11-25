@@ -33,7 +33,8 @@ xpath:CQ-source-aligns-with-document a xpath:CompetencyQuestion ;
     xpath:sparqlQuery """
 PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
 PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xpath:SourceDocument xpath:alignsWith xml1:Document }
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+ASK WHERE { xpath:SourceDocument markup:alignsWith xml1:Document }
 """ ;
     xpath:expectedAnswer "1" .
 
@@ -42,7 +43,8 @@ xpath:CQ-element-node-aligns-with-element a xpath:CompetencyQuestion ;
     xpath:sparqlQuery """
 PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
 PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xpath:ElementNode xpath:alignsWith xml1:Element }
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+ASK WHERE { xpath:ElementNode markup:alignsWith xml1:Element }
 """ ;
     xpath:expectedAnswer "1" .
 
@@ -51,7 +53,8 @@ xpath:CQ-text-aligns-with-character-data a xpath:CompetencyQuestion ;
     xpath:sparqlQuery """
 PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
 PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xpath:TextNode xpath:alignsWith xml1:CharacterData }
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+ASK WHERE { xpath:TextNode markup:alignsWith xml1:CharacterData }
 """ ;
     xpath:expectedAnswer "1" .
 

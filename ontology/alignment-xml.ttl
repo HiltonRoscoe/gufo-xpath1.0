@@ -1,10 +1,10 @@
 @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix gufo: <http://purl.org/nemo/gufo#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix dc:   <http://purl.org/dc/elements/1.1/> .
 
@@ -16,7 +16,7 @@
     dct:created "2026-11-19"^^xsd:date ;
     rdfs:comment """
         The only module that imports gUFO-XML. It imports that ontology's
-        foundational module and the XPath data model. xpath:alignsWith has
+        foundational module and the XPath data model. markup:alignsWith has
         no domain or range, so it copies no XML axioms onto XPath nodes.
 
         Decided before these axioms. XPath nodes are the data-model tree,
@@ -42,13 +42,9 @@
         xpath:modeledBy.
     """@en .
 
-xpath:alignsWith a owl:ObjectProperty ;
-    rdfs:label "aligns with"@en ;
-    skos:definition "Relates a class of this ontology to a class of gUFO-XML that names the same idea under different constraints. The property does not imply subclass."@en .
-
-xpath:SourceDocument xpath:alignsWith xml1:Document .
-xpath:ElementNode xpath:alignsWith xml1:Element .
-xpath:AttributeNode xpath:alignsWith xml1:Attribute .
-xpath:CommentNode xpath:alignsWith xml1:Comment .
-xpath:ProcessingInstructionNode xpath:alignsWith xml1:ProcessingInstruction .
-xpath:TextNode xpath:alignsWith xml1:CharacterData .
+xpath:SourceDocument markup:alignsWith xml1:Document .
+xpath:ElementNode markup:alignsWith xml1:Element .
+xpath:AttributeNode markup:alignsWith xml1:Attribute .
+xpath:CommentNode markup:alignsWith xml1:Comment .
+xpath:ProcessingInstructionNode markup:alignsWith xml1:ProcessingInstruction .
+xpath:TextNode markup:alignsWith xml1:CharacterData .

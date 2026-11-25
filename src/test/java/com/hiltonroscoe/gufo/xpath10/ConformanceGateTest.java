@@ -43,10 +43,6 @@ class ConformanceGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         SELECT ?e WHERE { ?e xpath:amends xpath:xpath10 }
                         """, 14),
-                new CqSpec("xml-1998-is-modeled-by-gufo-xml", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:refXml1998 xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> }
-                        """, 1),
                 new CqSpec("host-specification-is-a-role", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>

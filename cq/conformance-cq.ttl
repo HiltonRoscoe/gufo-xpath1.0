@@ -85,14 +85,6 @@ SELECT ?e WHERE { ?e xpath:amends xpath:xpath10 }
 """ ;
     xpath:expectedAnswer "14" .
 
-xpath:CQ-xml-1998-is-modeled-by-gufo-xml a xpath:CompetencyQuestion ;
-    rdfs:label "xml-1998-is-modeled-by-gufo-xml"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:refXml1998 xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> }
-""" ;
-    xpath:expectedAnswer "1" .
-
 xpath:CQ-host-specification-is-a-role a xpath:CompetencyQuestion ;
     rdfs:label "host-specification-is-a-role"@en ;
     xpath:sparqlQuery """

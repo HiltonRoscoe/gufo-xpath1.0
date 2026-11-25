@@ -23,9 +23,11 @@
         and does not amend the language. The 1998 XML recommendation and
         the 1999 Namespaces recommendation are citations. gUFO-XML models
         the Fifth Edition and gUFO-XMLNS models the Third Edition of
-        8 December 2009, so both citations use modeledBy and not a subclass.
-        Erratum and Recommendation are declared in the data-model module
-        and are not redeclared here.
+        8 December 2009, so those citations are not subclasses. The
+        edition strings and the pointers to the ontology documents are
+        in ontology/citations.ttl. This module does not import the
+        citation vocabulary. Erratum and Recommendation are declared in
+        the data-model module and are not redeclared here.
     """@en .
 
 xpath:HostSpecification a owl:Class , gufo:Role ;
@@ -148,14 +150,12 @@ xpath:refRfc2396 a xpath:NormativeReference ;
     cov:clauseNumber "A.1" .
 xpath:refXml1998 a xpath:NormativeReference ;
     xpath:citationUri "http://www.w3.org/TR/1998/REC-xml-19980210"^^xsd:anyURI ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
     rdfs:label "XML 1.0, 10 February 1998"@en ;
     skos:definition "The XML recommendation cited by XPath 1.0. gUFO-XML models the Fifth Edition, which is a different edition, so this citation is not a subclass."@en ;
     cov:clauseNumber "A.1" ;
     cov:clauseNumber "ERR-20051102-1" .
 xpath:refXmlns1999 a xpath:NormativeReference ;
     xpath:citationUri "http://www.w3.org/TR/REC-xml-names"^^xsd:anyURI ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
     rdfs:label "Namespaces in XML, 14 January 1999"@en ;
     skos:definition "The Namespaces recommendation cited by XPath 1.0. A later edition, when published as gUFO-XMLNS, is not imported."@en ;
     cov:clauseNumber "A.1" .
@@ -168,7 +168,6 @@ xpath:refXml11 a xpath:NormativeReference ;
 xpath:refXmlns11 a xpath:NormativeReference ;
     xpath:citationUri "http://www.w3.org/TR/xml-names11/"^^xsd:anyURI ;
     xpath:chosenUnder xpath:regimeXml11 ;
-    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
     rdfs:label "Namespaces in XML 1.1"@en ;
     cov:clauseNumber "ERR-20051102-A.1" .
 

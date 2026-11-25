@@ -70,13 +70,16 @@
            recommendation is a SubKind of markup:Recommendation and defines
            that language. A host specification is the publication role
            markup:HostSpecification. An implementation is software, a Kind
-           of object, and is not a host specification.
+           of object, because no finer gUFO class applies. A source
+           document is a functional complex. The implementation is not a
+           host specification.
 
         TYPE/TOKEN. There is no schema powertype. An expanded-name is a
         pair, not an element type. Node is a gufo:Category because tree
         nodes are objects and qualifier nodes (attributes, namespaces)
-        are aspects: one rigid non-sortal over two kinds. The seven node
-        kinds are declared in the data-model module.
+        are aspects: one rigid non-sortal over two kinds. Those two kinds
+        are named in this module. The seven node kinds are declared in
+        the data-model module.
     """@en .
 
 cov:clauseNumber a owl:AnnotationProperty ;
@@ -114,7 +117,20 @@ xpath:Node a owl:Class , gufo:Category ;
     rdfs:label "Node"@en ;
     skos:definition "A rigid category of the seven data-model node kinds. Tree nodes are objects. Attribute nodes and namespace nodes are aspects of an element. The category does not import an XML element class."@en ;
     cov:clauseNumber "1" ;
-    rdfs:comment "Spec-specific. Not a subclass of xml1:Element. The seven kinds are in the data-model module."@en .
+    rdfs:comment "Spec-specific. Not a subclass of xml1:Element. The two kinds are named below. The seven subkinds are in the data-model module."@en .
+
+xpath:TreeNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf xpath:Node , gufo:FunctionalComplex ;
+    rdfs:label "Tree node"@en ;
+    skos:definition "A node that participates in the child axis: the root, an element, text, a comment, or a processing instruction."@en ;
+    rdfs:comment "Kind under the node category. The disjoint union of the five tree-node subkinds is in the data-model module."@en .
+
+xpath:QualifierNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf xpath:Node , gufo:IntrinsicMode ;
+    owl:disjointWith xpath:TreeNode ;
+    rdfs:label "Qualifier node"@en ;
+    skos:definition "An attribute node or a namespace node. It inheres in one element and is not a child of that element."@en ;
+    rdfs:comment "Kind under the node category. The disjoint union of the two qualifier subkinds is in the data-model module."@en .
 
 xpath:ExpandedName a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
@@ -252,7 +268,7 @@ xpath:XPathImplementation a owl:Class , gufo:Kind ;
     rdfs:label "XPath implementation"@en ;
     skos:definition "Software that evaluates expressions. Section 1 requires it to support the core function library. Section 6 does not turn that requirement into an independent conformance test."@en ;
     cov:clauseNumber "1" ;
-    rdfs:comment "gUFO 1.0.0 has no UFO-C category. This class specializes gufo:Object."@en .
+    rdfs:comment "Software, not a whole of parts with different roles, not a collection of uniform members, and not a quantity of matter. No finer gUFO class applies."@en .
 
 xpath:EvaluationError a owl:Class , gufo:SituationType ;
     rdfs:subClassOf markup:Violation ;
@@ -274,9 +290,9 @@ xpath:numericEqual a owl:ObjectProperty , owl:SymmetricProperty ;
     cov:clauseNumber "3.5" .
 
 xpath:SourceDocument a owl:Class , gufo:Kind ;
-    rdfs:subClassOf gufo:Object ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
     rdfs:label "Source document"@en ;
     skos:definition "The XML document a tree is built from. It must be namespace-conformant under the lexical regime the implementation chose. It is not itself the root node."@en ;
     cov:clauseNumber "5.0" ;
     owl:disjointWith xpath:Node ;
-    rdfs:comment "Aligned with xml1:Document in the alignment module. Not a subclass."@en .
+    rdfs:comment "A document is a functional complex. Aligned with xml1:Document in the alignment module. Not a subclass of that class."@en .

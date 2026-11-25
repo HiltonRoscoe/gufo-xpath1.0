@@ -19,4 +19,4 @@
 xpath:ProbeNode a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Object ;
     rdfs:label "Probe node"@en ;
-    rdfs:comment "Smoke-test stand-in. The foundational module is a different ontology IRI."@en .
+    rdfs:comment "Smoke-test stand-in. No finer gUFO class applies: the probe is not a functional complex, a collection, or a quantity. The foundational module is a different ontology IRI."@en .

@@ -23,7 +23,7 @@
         and one abbreviation example.
     """@en .
 
-xpath:LocationPath a owl:Class ;
+xpath:LocationPath a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     rdfs:label "Location path"@en ;
     skos:definition "An expression that selects a node-set by a sequence of steps. It is either absolute or relative."@en ;
@@ -31,7 +31,7 @@ xpath:LocationPath a owl:Class ;
     cov:clauseNumber "NT-1" ;
     xpath:tokenName "LocationPath" .
 
-xpath:AbsoluteLocationPath a owl:Class ;
+xpath:AbsoluteLocationPath a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:LocationPath ;
     owl:disjointWith xpath:RelativeLocationPath ;
     rdfs:label "Absolute location path"@en ;
@@ -40,7 +40,7 @@ xpath:AbsoluteLocationPath a owl:Class ;
     cov:clauseNumber "NT-2" ;
     xpath:tokenName "AbsoluteLocationPath" .
 
-xpath:RelativeLocationPath a owl:Class ;
+xpath:RelativeLocationPath a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:LocationPath ;
     rdfs:label "Relative location path"@en ;
     skos:definition "One or more steps separated by slashes, each evaluated from the nodes the preceding steps selected."@en ;
@@ -48,7 +48,7 @@ xpath:RelativeLocationPath a owl:Class ;
     cov:clauseNumber "NT-3" ;
     xpath:tokenName "RelativeLocationPath" .
 
-xpath:Step a owl:Class ;
+xpath:Step a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     owl:disjointUnionOf ( xpath:FullStep xpath:AbbreviatedStep ) ;
     rdfs:label "Step"@en ;
@@ -57,13 +57,13 @@ xpath:Step a owl:Class ;
     cov:clauseNumber "NT-4" ;
     xpath:tokenName "Step" .
 
-xpath:FullStep a owl:Class ;
+xpath:FullStep a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Step ;
     rdfs:label "Full step"@en ;
     skos:definition "A step written with an axis name and a node test."@en ;
     cov:clauseNumber "2.1" .
 
-xpath:AxisSpecifier a owl:Class ;
+xpath:AxisSpecifier a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     rdfs:label "Axis specifier"@en ;
     skos:definition "An axis name followed by a double colon, or the abbreviated attribute or child form."@en ;
@@ -71,7 +71,8 @@ xpath:AxisSpecifier a owl:Class ;
     cov:clauseNumber "NT-5" ;
     xpath:tokenName "AxisSpecifier" .
 
-xpath:PrincipalKind a owl:Class ;
+xpath:PrincipalKind a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xpath:principalElement xpath:principalAttribute xpath:principalNamespace ) ] ;
     rdfs:label "Principal node kind"@en ;
     skos:definition "The node kind a name test on an axis matches: element, except attribute on the attribute axis and namespace on the namespace axis."@en ;
@@ -83,7 +84,8 @@ xpath:principalNamespace a xpath:PrincipalKind ; rdfs:label "namespace principal
 xpath:principalElement owl:differentFrom xpath:principalAttribute , xpath:principalNamespace .
 xpath:principalAttribute owl:differentFrom xpath:principalNamespace .
 
-xpath:AxisDirection a owl:Class ;
+xpath:AxisDirection a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xpath:forward xpath:reverse ) ] ;
     rdfs:label "Axis direction"@en ;
     cov:clauseNumber "2.4" .
@@ -135,7 +137,7 @@ xpath:axisPreceding a xpath:Axis ; xpath:principalNodeKind xpath:principalElemen
 xpath:axisPrecedingSibling a xpath:Axis ; xpath:principalNodeKind xpath:principalElement ; xpath:direction xpath:reverse ; xpath:includesRoot false .
 xpath:axisSelf a xpath:Axis ; xpath:principalNodeKind xpath:principalElement ; xpath:direction xpath:forward ; xpath:includesRoot false .
 
-xpath:NodeTest a owl:Class ;
+xpath:NodeTest a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     rdfs:label "Node test"@en ;
     skos:definition "A test of node kind and, for a name test, expanded-name. A QName is expanded with the expression context. An unprefixed QName has a null namespace URI and does not use the default namespace."@en ;
@@ -143,7 +145,7 @@ xpath:NodeTest a owl:Class ;
     cov:clauseNumber "NT-7" ;
     xpath:tokenName "NodeTest" .
 
-xpath:NameTest a owl:Class ;
+xpath:NameTest a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:NodeTest ;
     rdfs:label "Name test"@en ;
     skos:definition "A QName or a wildcard. It matches only the principal node kind of the axis. An unprefixed QName has a null namespace URI."@en ;
@@ -151,7 +153,7 @@ xpath:NameTest a owl:Class ;
     cov:clauseNumber "NT-37" ;
     xpath:tokenName "NameTest" .
 
-xpath:NodeTypeTest a owl:Class ;
+xpath:NodeTypeTest a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:NodeTest ;
     owl:disjointWith xpath:NameTest ;
     rdfs:label "Node-type test"@en ;
@@ -160,7 +162,8 @@ xpath:NodeTypeTest a owl:Class ;
     cov:clauseNumber "NT-38" ;
     xpath:tokenName "NodeType" .
 
-xpath:NodeTypeName a owl:Class ;
+xpath:NodeTypeName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
     owl:equivalentClass [ a owl:Class ; owl:oneOf ( xpath:ntComment xpath:ntText xpath:ntPi xpath:ntNode ) ] ;
     rdfs:label "Node type keyword"@en ;
     cov:clauseNumber "NT-38" .
@@ -170,7 +173,7 @@ xpath:ntText a xpath:NodeTypeName ; rdfs:label "text"@en .
 xpath:ntPi a xpath:NodeTypeName ; rdfs:label "processing-instruction"@en .
 xpath:ntNode a xpath:NodeTypeName ; rdfs:label "node"@en .
 
-xpath:Predicate a owl:Class ;
+xpath:Predicate a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     rdfs:label "Predicate"@en ;
     skos:definition "A filter applied to a node-set in axis order. A numeric result keeps the node whose proximity position equals that number. Any other result is converted with the boolean function."@en ;
@@ -178,7 +181,7 @@ xpath:Predicate a owl:Class ;
     cov:clauseNumber "NT-8" ;
     xpath:tokenName "Predicate" .
 
-xpath:PredicateExpr a owl:Class ;
+xpath:PredicateExpr a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:Expression ;
     rdfs:label "Predicate expression"@en ;
     skos:definition "The expression inside a predicate. It is an Expr."@en ;
@@ -186,7 +189,7 @@ xpath:PredicateExpr a owl:Class ;
     cov:clauseNumber "NT-9" ;
     xpath:tokenName "PredicateExpr" .
 
-xpath:AbbreviatedAbsoluteLocationPath a owl:Class ;
+xpath:AbbreviatedAbsoluteLocationPath a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:AbsoluteLocationPath ;
     rdfs:label "Abbreviated absolute location path"@en ;
     skos:definition "An absolute path that uses the // abbreviation."@en ;
@@ -194,7 +197,7 @@ xpath:AbbreviatedAbsoluteLocationPath a owl:Class ;
     cov:clauseNumber "NT-10" ;
     xpath:tokenName "AbbreviatedAbsoluteLocationPath" .
 
-xpath:AbbreviatedRelativeLocationPath a owl:Class ;
+xpath:AbbreviatedRelativeLocationPath a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:RelativeLocationPath ;
     rdfs:label "Abbreviated relative location path"@en ;
     skos:definition "A relative path that uses the // abbreviation."@en ;
@@ -202,14 +205,15 @@ xpath:AbbreviatedRelativeLocationPath a owl:Class ;
     cov:clauseNumber "NT-11" ;
     xpath:tokenName "AbbreviatedRelativeLocationPath" .
 
-xpath:AbbreviatedStep a owl:Class ;
+xpath:AbbreviatedStep a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath:Step ;
     rdfs:label "Abbreviated step"@en ;
     skos:definition "The step '.' or '..'. Dot is self::node(). Double dot is parent::node()."@en ;
     cov:clauseNumber "2.5" ;
     cov:clauseNumber "NT-12" ;
     xpath:tokenName "AbbreviatedStep" .
 
-xpath:AbbreviatedAxisSpecifier a owl:Class ;
+xpath:AbbreviatedAxisSpecifier a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf xpath:AxisSpecifier ;
     rdfs:label "Abbreviated axis specifier"@en ;
     skos:definition "The '@' abbreviation of attribute::, or the omitted child:: axis. The '//' abbreviation expands to /descendant-or-self::node()/, not to descendant::."@en ;

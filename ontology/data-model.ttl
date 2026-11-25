@@ -107,6 +107,14 @@ xpath:isStringValueOf a owl:ObjectProperty ;
     rdfs:range xpath:QualifierNode ;
     cov:clauseNumber "5.3" .
 
+xpath:hasQualifierString a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:label "qualifier string"@en ;
+    skos:definition "The literal that is the value of a qualifier node's string-value quality."@en ;
+    rdfs:domain xpath:QualifierStringValue ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "5.3" .
+
 xpath:QualifierStringValue a owl:Class , gufo:Kind ;
     rdfs:subClassOf gufo:Quality ;
     rdfs:subClassOf [
@@ -115,10 +123,16 @@ xpath:QualifierStringValue a owl:Class , gufo:Kind ;
         owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
         owl:onClass xpath:QualifierNode
     ] ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xpath:hasQualifierString ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] ;
     rdfs:label "Qualifier string-value"@en ;
     skos:definition "The measurable string-value of one attribute node or namespace node. One quality class covers both qualifier kinds."@en ;
     cov:clauseNumber "5.3" ;
-    rdfs:comment "A Kind of quality inhering in the qualifier node. Tree nodes stay functional complexes. xpath:qualifierOwner stays the inherence of the node in its element."@en .
+    rdfs:comment "A Kind of quality inhering in the qualifier node. xpath:hasQualifierString is the quality value. Tree nodes stay functional complexes. xpath:qualifierOwner stays the inherence of the node in its element."@en .
 
 xpath:RootNode a owl:Class , gufo:SubKind ;
     rdfs:subClassOf xpath:TreeNode ;

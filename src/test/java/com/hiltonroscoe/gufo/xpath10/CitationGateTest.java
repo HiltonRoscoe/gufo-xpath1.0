@@ -2,8 +2,11 @@ package com.hiltonroscoe.gufo.xpath10;
 
 import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
+import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Files;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -57,10 +60,13 @@ class CitationGateTest {
                         }
                         """, 0)
         );
+        assertTrue(Files.isRegularFile(OntologyLayout.CITATION), OntologyLayout.CITATION.toString());
+        var support = new ArrayList<>(OntologyLayout.support("data-model", "conformance"));
+        support.add(new SupportOntology("https://hiltonroscoe.com/ns/gufo/citation#", OntologyLayout.CITATION));
         var result = new Gate(
                 OntologyLayout.ONTOLOGY_IRI,
                 List.of(OntologyLayout.ont("citations.ttl")),
-                OntologyLayout.support("data-model", "conformance"),
+                support,
                 OntologyLayout.shapes(),
                 cqs,
                 null).run();

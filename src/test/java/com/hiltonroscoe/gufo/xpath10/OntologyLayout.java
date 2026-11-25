@@ -20,6 +20,7 @@ final class OntologyLayout {
     static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     static final Path GUFO = Bundled.gufoOntology();
     static final Path MARKUP = ROOT.resolve("../gufo-markup/ontology/foundational.ttl").normalize();
+    static final Path CITATION = ROOT.resolve("../gufo-citation/ontology/gufo-citation.ttl").normalize();
     static final Path MANIFEST = ont("clauses.ttl");
     static final Path COVERAGE = ont("coverage.ttl");
     static final Path GUFO_SHAPES = Bundled.gufoShapes();

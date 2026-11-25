@@ -4,7 +4,6 @@ import com.hiltonroscoe.gufo.harness.gate.CqSpec;
 import com.hiltonroscoe.gufo.harness.gate.Gate;
 import com.hiltonroscoe.gufo.harness.gate.SupportOntology;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.EnabledIf;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,18 +16,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * The only load that imports gUFO-XML. A positive answer keeps the alignment.
  * A negative answer refuses the subclass.
  * The catalog is {@code cq/alignment-xml-cq.ttl}. The CqSpec list below is the executable form.
+ * The sibling checkout is the dependency. A missing file fails the test.
  */
 class AlignmentGateTest {
 
-    private static final Path XML = Path.of("C:/Users/jdziu/Documents/repos/gufo-xml1.0/ontology/foundational.ttl");
-
-    static boolean xmlFoundationalPresent() {
-        return Files.isRegularFile(XML);
-    }
+    private static final Path XML = Path.of("..", "gufo-xml1.0", "ontology", "foundational.ttl");
 
     @Test
-    @EnabledIf("xmlFoundationalPresent")
     void alignmentDoesNotImportXmlConstraints() throws Exception {
+        if (!Files.isRegularFile(XML)) {
+            throw new IllegalStateException(
+                    "sibling ontology is required and was not found: " + XML.toAbsolutePath());
+        }
         var cqs = List.of(
                 new CqSpec("source-aligns-with-document", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>

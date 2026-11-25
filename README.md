@@ -21,7 +21,7 @@ XPath owns the section 5 data model. The XML Information Set is a non-normative 
 
 The recommendation cites XML 1.0 of 10 February 1998 and Namespaces in XML of 14 January 1999. gUFO-XML models the Fifth Edition. gUFO-XMLNS models Namespaces in XML 1.0 Third Edition (8 December 2009) and publishes `xmlns:ExpandedName`, `xmlns:QName`, and `xmlns:NCName`. Those stay citations (`xpath:modeledBy`). The xmlns name classes specialize an XML 1.0 name, and the xmlns expanded-name requires a namespace-slot individual. An XPath expanded-name may omit the namespace URI, and the 2005 erratum lets a host use the 1.1 lexical rules. QName, NCName, and the XML whitespace production S are local classes.
 
-`ontology/alignment-xml.ttl` is the only file that imports gUFO-XML. It asserts `xpath:alignsWith` and nothing that would copy XML surface-syntax constraints onto XPath nodes. A namespace node is not an attribute. An element node is not an element. A source document is not an XML 1.0 document, because a host may choose the XML 1.1 lexical regime.
+`ontology/alignment-xml.ttl` is the only file that imports gUFO-XML. It asserts `markup:alignsWith` and nothing that would copy XML surface-syntax constraints onto XPath nodes. A namespace node is not an attribute. An element node is not an element. A source document is not an XML 1.0 document, because a host may choose the XML 1.1 lexical regime.
 
 ## Gate
 
@@ -53,7 +53,7 @@ ontology/
   data-model.ttl                Phase 5, and data-model-abox.ttl
   conformance.ttl               Phase 6, and conformance-abox.ttl
   appendices.ttl                Phase 7, and appendices-abox.ttl
-  alignment-xml.ttl             alignsWith only, and alignment-xml-abox.ttl
+  alignment-xml.ttl             markup:alignsWith only, and alignment-xml-abox.ttl
   clauses.ttl                   Leaf manifest
   coverage.ttl                  Coverage registry
 cq/                             One competency-question catalog per phase, plus alignment

@@ -23,7 +23,7 @@ Decided before any axiom. The core modules do not import `https://hiltonroscoe.c
 
 | Construct | Relation | Where it is written |
 |---|---|---|
-| Source document, element node, attribute node, comment node, processing-instruction node, text node | Related, different identity. New IRI. No subclass of the gUFO-XML class. | Data-model module. `xpath:alignsWith` only in `ontology/alignment-xml.ttl` |
+| Source document, element node, attribute node, comment node, processing-instruction node, text node | Related, different identity. New IRI. No subclass of the gUFO-XML class. | Data-model module. `markup:alignsWith` only in `ontology/alignment-xml.ttl` |
 | Namespace node | Not an attribute and not a namespace declaration. Elements do not share namespace nodes. | Data-model module. Negative alignment question against `xml1:Attribute` |
 | CDATA section | Not a node kind. Text aligns with character data. | Alignment module names `xml1:CharacterData` and not a CDATA class |
 | QName, NCName, S | Citation of the 14 January 1999 Namespaces recommendation and the 10 February 1998 XML recommendation. Local classes. `xpath:modeledBy` | Expressions module and conformance citations |

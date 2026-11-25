@@ -30,7 +30,7 @@
            It is not a subclass of xml1:Document. The 2 November 2005
            erratum lets a host follow XML 1.1 lexical rules, and an XML 1.1
            document is not a Fifth Edition document. Alignment is
-           xpath:alignsWith in ontology/alignment-xml.ttl.
+           markup:alignsWith in ontology/alignment-xml.ttl.
 
         2. Element, attribute, comment, processing instruction, text.
            Related, different identity. XPath nodes are the data-model

@@ -33,17 +33,20 @@ class AlignmentGateTest {
                 new CqSpec("source-aligns-with-document", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xpath:SourceDocument xpath:alignsWith xml1:Document }
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE { xpath:SourceDocument markup:alignsWith xml1:Document }
                         """, 1),
                 new CqSpec("element-node-aligns-with-element", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xpath:ElementNode xpath:alignsWith xml1:Element }
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE { xpath:ElementNode markup:alignsWith xml1:Element }
                         """, 1),
                 new CqSpec("text-aligns-with-character-data", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xpath:TextNode xpath:alignsWith xml1:CharacterData }
+                        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+                        ASK WHERE { xpath:TextNode markup:alignsWith xml1:CharacterData }
                         """, 1),
                 new CqSpec("element-node-is-not-subclass", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>

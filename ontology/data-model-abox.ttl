@@ -1,0 +1,152 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#data-model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#data-model> ;
+    dc:title "gUFO-XPath 1.0 data-model example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        A tree: root, a comment, a document element doc with xml:lang en,
+        a para with text Hi and a type attribute, an item with unique id
+        i1 and text X, and a trailing processing instruction. Each element
+        has its own xml namespace node. Whitespace outside the document
+        element is not a text node. The document element has a tree parent.
+    """@en .
+
+xpath:exSource a xpath:SourceDocument ;
+    rdfs:label "example source document"@en .
+
+xpath:exRoot a xpath:RootNode ;
+    xpath:stringValue "HiX" ;
+    xpath:documentOrder 0 ;
+    xpath:treeChild xpath:exComment , xpath:exDoc , xpath:exPi ;
+    rdfs:label "example root"@en .
+
+xpath:exComment a xpath:CommentNode ;
+    xpath:stringValue "note" ;
+    xpath:documentOrder 1 ;
+    rdfs:label "example comment"@en .
+
+xpath:exDoc a xpath:ElementNode ;
+    xpath:stringValue "HiX" ;
+    xpath:documentOrder 2 ;
+    xpath:hasExpandedName xpath:nameDoc ;
+    xpath:inScopeLanguage "en" ;
+    xpath:treeChild xpath:exPara , xpath:exItem ;
+    rdfs:label "document element"@en .
+
+xpath:nameDoc a xpath:ExpandedName ; xpath:localPart "doc" .
+
+xpath:exDocNs a xpath:NamespaceNode ;
+    xpath:stringValue "http://www.w3.org/XML/1998/namespace" ;
+    xpath:documentOrder 3 ;
+    xpath:hasExpandedName xpath:nameDocNs ;
+    xpath:qualifierOwner xpath:exDoc .
+
+xpath:nameDocNs a xpath:ExpandedName ; xpath:localPart "xml" .
+
+xpath:exDocLang a xpath:AttributeNode ;
+    xpath:stringValue "en" ;
+    xpath:documentOrder 4 ;
+    xpath:hasExpandedName xpath:nameLang ;
+    xpath:qualifierOwner xpath:exDoc ;
+    rdfs:label "xml:lang on doc"@en .
+
+xpath:nameLang a xpath:ExpandedName ;
+    xpath:localPart "lang" ;
+    xpath:namespaceUri "http://www.w3.org/XML/1998/namespace" .
+
+xpath:exPara a xpath:ElementNode ;
+    xpath:stringValue "Hi" ;
+    xpath:documentOrder 5 ;
+    xpath:hasExpandedName xpath:namePara ;
+    xpath:inScopeLanguage "en" ;
+    xpath:treeChild xpath:exTextHi ;
+    rdfs:label "para element"@en .
+
+xpath:namePara a xpath:ExpandedName ; xpath:localPart "para" .
+
+xpath:exParaNs a xpath:NamespaceNode ;
+    xpath:stringValue "http://www.w3.org/XML/1998/namespace" ;
+    xpath:documentOrder 6 ;
+    xpath:hasExpandedName xpath:nameParaNs ;
+    xpath:qualifierOwner xpath:exPara .
+
+xpath:nameParaNs a xpath:ExpandedName ; xpath:localPart "xml" .
+
+xpath:exParaAttr a xpath:AttributeNode ;
+    xpath:stringValue "warning" ;
+    xpath:documentOrder 7 ;
+    xpath:hasExpandedName xpath:nameType ;
+    xpath:qualifierOwner xpath:exPara .
+
+xpath:nameType a xpath:ExpandedName ; xpath:localPart "type" .
+
+xpath:exTextHi a xpath:TextNode ;
+    xpath:stringValue "Hi" ;
+    xpath:documentOrder 8 .
+
+xpath:exItem a xpath:ElementNode ;
+    xpath:stringValue "X" ;
+    xpath:documentOrder 9 ;
+    xpath:hasExpandedName xpath:nameItem ;
+    xpath:uniqueId "i1" ;
+    xpath:inScopeLanguage "en" ;
+    xpath:treeChild xpath:exTextX ;
+    rdfs:label "item element"@en .
+
+xpath:nameItem a xpath:ExpandedName ; xpath:localPart "item" .
+
+xpath:exItemNs a xpath:NamespaceNode ;
+    xpath:stringValue "http://www.w3.org/XML/1998/namespace" ;
+    xpath:documentOrder 10 ;
+    xpath:hasExpandedName xpath:nameItemNs ;
+    xpath:qualifierOwner xpath:exItem .
+
+xpath:nameItemNs a xpath:ExpandedName ; xpath:localPart "xml" .
+
+xpath:exItemId a xpath:AttributeNode ;
+    xpath:stringValue "i1" ;
+    xpath:documentOrder 11 ;
+    xpath:hasExpandedName xpath:nameId ;
+    xpath:qualifierOwner xpath:exItem .
+
+xpath:nameId a xpath:ExpandedName ; xpath:localPart "id" .
+
+xpath:exTextX a xpath:TextNode ;
+    xpath:stringValue "X" ;
+    xpath:documentOrder 12 .
+
+xpath:exPi a xpath:ProcessingInstructionNode ;
+    xpath:stringValue "href='a.css'" ;
+    xpath:documentOrder 13 ;
+    xpath:hasExpandedName xpath:namePi .
+
+xpath:namePi a xpath:ExpandedName ; xpath:localPart "xml-stylesheet" .
+
+xpath:exExterior a xpath:ExteriorCharacterData ;
+    xpath:stringValue " " ;
+    rdfs:label "whitespace outside the document element"@en .
+
+xpath:exRelativeName a xpath:RelativeNamespaceName ;
+    xpath:localPart "rel" ;
+    rdfs:label "expanded-name from a relative namespace name"@en .
+
+xpath:exDmImpl a xpath:XPathImplementation ;
+    xpath:lexicalRegime xpath:regimeXml10 ;
+    rdfs:label "implementation on the XML 1.0 regime"@en .
+
+xpath:exUndeclare a xpath:PrefixUndeclaration ;
+    xpath:admittedUnder xpath:regimeXml11 ;
+    rdfs:label "prefix undeclaration under Namespaces 1.1"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( xpath:exRoot xpath:exComment xpath:exDoc xpath:exPara
+                          xpath:exItem xpath:exTextHi xpath:exTextX xpath:exPi
+                          xpath:exDocNs xpath:exParaNs xpath:exItemNs
+                          xpath:exDocLang xpath:exParaAttr xpath:exItemId
+                          xpath:exSource xpath:exExterior ) .

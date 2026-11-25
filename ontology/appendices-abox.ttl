@@ -1,0 +1,22 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#appendices-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#appendices> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#data-model-abox> ;
+    dc:title "gUFO-XPath 1.0 appendix example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        The sample document element is an element node. The correspondence
+        does not type it as an information item. The DTD correspondence
+        produces no node.
+    """@en .
+
+xpath:exDoc xpath:notedBy xpath:corrElement .
+
+xpath:notedBy a owl:AnnotationProperty ;
+    rdfs:label "noted by"@en .

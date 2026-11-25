@@ -1,0 +1,102 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#functions-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#functions> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#foundational-abox> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#data-model-abox> ;
+    dc:title "gUFO-XPath 1.0 function example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        boolean() on NaN, zero, an empty node-set, and a non-empty string.
+        Two node-sets with the same string-value are equal and their nodes
+        are not the same node. An empty second argument makes starts-with
+        true. round of one half is one. floor of a number in (0, 1) is
+        positive zero.
+    """@en .
+
+xpath:boolTrue a xpath:BooleanValue ; rdfs:label "true"@en .
+xpath:boolFalse a xpath:BooleanValue ;
+    owl:differentFrom xpath:boolTrue ;
+    rdfs:label "false"@en .
+
+xpath:exImpl xpath:supportsLibrary xpath:coreLibrary .
+
+xpath:exBoolNan a xpath:FunctionCall ;
+    xpath:calls xpath:fn_boolean ;
+    xpath:operandValue xpath:nan ;
+    xpath:hasResult xpath:boolFalse .
+
+xpath:exBoolZero a xpath:FunctionCall ;
+    xpath:calls xpath:fn_boolean ;
+    xpath:operandValue xpath:positiveZero ;
+    xpath:hasResult xpath:boolFalse .
+
+xpath:exBoolOne a xpath:FunctionCall ;
+    xpath:calls xpath:fn_boolean ;
+    xpath:operandValue xpath:positiveOne ;
+    xpath:hasResult xpath:boolTrue .
+
+xpath:exBoolEmptySet a xpath:FunctionCall ;
+    xpath:calls xpath:fn_boolean ;
+    xpath:argNodeSet xpath:exNodeSet ;
+    xpath:hasResult xpath:boolFalse .
+
+xpath:exSetHi a xpath:NodeSet ;
+    xpath:hasMember xpath:exTextHi ;
+    rdfs:label "node-set of the Hi text"@en .
+
+xpath:exOtherHi a xpath:TextNode ;
+    xpath:stringValue "Hi" ;
+    owl:differentFrom xpath:exTextHi ;
+    rdfs:label "another text node whose string-value is Hi"@en .
+
+xpath:exSetOtherHi a xpath:NodeSet ;
+    xpath:hasMember xpath:exOtherHi ;
+    xpath:nodeSetEqual xpath:exSetHi ;
+    owl:differentFrom xpath:exSetHi ;
+    rdfs:label "node-set of a different Hi text"@en .
+
+xpath:exBoolHi a xpath:FunctionCall ;
+    xpath:calls xpath:fn_boolean ;
+    xpath:argNodeSet xpath:exSetHi ;
+    xpath:hasResult xpath:boolTrue .
+
+xpath:exStartsEmpty a xpath:FunctionCall ;
+    xpath:calls xpath:fn_starts_with ;
+    xpath:secondArgument "" ;
+    xpath:hasResult xpath:boolTrue ;
+    rdfs:label "starts-with with an empty second argument"@en .
+
+xpath:exBeforeEmpty a xpath:FunctionCall ;
+    xpath:calls xpath:fn_substring_before ;
+    xpath:secondArgument "" ;
+    xpath:stringResult "" ;
+    rdfs:label "substring-before with an empty second argument"@en .
+
+xpath:exAfterEmpty a xpath:FunctionCall ;
+    xpath:calls xpath:fn_substring_after ;
+    xpath:secondArgument "" ;
+    xpath:stringResult "Hi" ;
+    rdfs:label "substring-after with an empty second argument"@en .
+
+xpath:exRoundHalf a xpath:FunctionCall ;
+    xpath:calls xpath:fn_round ;
+    xpath:operandValue xpath:oneHalf ;
+    xpath:hasResult xpath:positiveOne ;
+    rdfs:label "round of one half"@en .
+
+xpath:exFloorSmall a xpath:FunctionCall ;
+    xpath:calls xpath:fn_floor ;
+    xpath:operandValue xpath:justUnderOne ;
+    xpath:hasResult xpath:positiveZero ;
+    rdfs:label "floor of a number between zero and one"@en .
+
+xpath:exSumHi a xpath:FunctionCall ;
+    xpath:calls xpath:fn_sum ;
+    xpath:argNodeSet xpath:exSetHi ;
+    rdfs:label "sum over the Hi text, converted with number()"@en .

@@ -1,0 +1,157 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 6. The
+# executable form of these questions (CqSpec records) lives in
+# ConformanceGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#conformance-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 Phase 6 Competency Questions"@en ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xpath:CQ-recommendation-has-no-independent-conformance a xpath:CompetencyQuestion ;
+    rdfs:label "recommendation-has-no-independent-conformance"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance false }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-independent-conformance-flag-is-not-true a xpath:CompetencyQuestion ;
+    rdfs:label "independent-conformance-flag-is-not-true"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance true }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-host-conformance-is-not-an-implementation a xpath:CompetencyQuestion ;
+    rdfs:label "host-conformance-is-not-an-implementation"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:HostSpecifiedConformance rdfs:subClassOf xpath:XPathImplementation }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-xslt-is-a-host a xpath:CompetencyQuestion ;
+    rdfs:label "xslt-is-a-host"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:xsltHost xpath:specifiesHost xpath:xsltConformance }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-status-does-not-amend a xpath:CompetencyQuestion ;
+    rdfs:label "status-does-not-amend"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:Status_2016 xpath:amends xpath:xpath10 }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-status-updates-status a xpath:CompetencyQuestion ;
+    rdfs:label "status-updates-status"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:Status_2016 xpath:updatesStatusOf xpath:xpath10 }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-errata-amend a xpath:CompetencyQuestion ;
+    rdfs:label "errata-amend"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+SELECT ?e WHERE { ?e xpath:amends xpath:xpath10 }
+""" ;
+    xpath:expectedAnswer "14" .
+
+xpath:CQ-xml-1998-is-modeled-by-gufo-xml a xpath:CompetencyQuestion ;
+    rdfs:label "xml-1998-is-modeled-by-gufo-xml"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:refXml1998 xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-host-specification-is-a-role a xpath:CompetencyQuestion ;
+    rdfs:label "host-specification-is-a-role"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xpath:HostSpecification a gufo:Role .
+    xpath:HostSpecification rdfs:subClassOf markup:NormativePublication .
+    xpath:HostSpecification owl:disjointWith xpath:XPathImplementation .
+    FILTER NOT EXISTS { xpath:HostSpecification a gufo:Kind }
+    {
+        xpath:HostSpecification owl:equivalentClass markup:HostSpecification
+    } UNION {
+        markup:HostSpecification owl:equivalentClass xpath:HostSpecification
+    }
+}
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-referenced-document-is-a-role a xpath:CompetencyQuestion ;
+    rdfs:label "referenced-document-is-a-role"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xpath:ReferencedDocument a gufo:Role .
+    xpath:NormativeReference a gufo:Role .
+    xpath:OtherReference a gufo:Role .
+    xpath:NormativeReference rdfs:subClassOf markup:NormativePublication .
+    xpath:OtherReference rdfs:subClassOf markup:NormativePublication .
+    FILTER NOT EXISTS { xpath:ReferencedDocument a gufo:Kind }
+    FILTER NOT EXISTS { xpath:NormativeReference rdfs:subClassOf xpath:ReferencedDocument }
+    FILTER NOT EXISTS { xpath:OtherReference rdfs:subClassOf xpath:ReferencedDocument }
+    {
+        xpath:ReferencedDocument owl:equivalentClass markup:ReferencedPublication
+    } UNION {
+        markup:ReferencedPublication owl:equivalentClass xpath:ReferencedDocument
+    }
+}
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-recommendation-defines-the-language a xpath:CompetencyQuestion ;
+    rdfs:label "recommendation-defines-the-language"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ASK WHERE {
+    xpath:xpath10 a markup:Recommendation .
+    xpath:xpath10 markup:defines xpath:xpath10Language .
+    xpath:xpath10Language a xpath:XPathLanguage .
+    FILTER NOT EXISTS { xpath:xpath10 owl:sameAs markup:xml10FifthEdition }
+}
+""" ;
+    xpath:expectedAnswer "1" .

@@ -1,0 +1,38 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#location-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#location> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#data-model-abox> ;
+    dc:title "gUFO-XPath 1.0 location example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        A context on the para node, an unprefixed name test that ignores
+        the default namespace, and a // step that is not a descendant:: step.
+    """@en .
+
+xpath:exCtx a xpath:EvaluationContext ;
+    xpath:contextNode xpath:exPara ;
+    xpath:contextPosition 1 ;
+    xpath:contextSize 2 ;
+    xpath:hasBinding xpath:exDefaultBinding ;
+    rdfs:label "context on para"@en .
+
+xpath:exNameTest a xpath:NameTest ;
+    xpath:hasExpandedName xpath:exUnprefixed ;
+    rdfs:label "unprefixed name test para"@en .
+
+xpath:exSlashSlash a xpath:AbbreviatedAxisSpecifier ;
+    xpath:expandsTo xpath:exExpandedSlash ;
+    rdfs:label "// abbreviation"@en .
+
+xpath:exExpandedSlash a xpath:FullStep ;
+    rdfs:label "descendant-or-self::node() followed by a child step"@en .
+
+xpath:exDescendantOnly a xpath:FullStep ;
+    owl:differentFrom xpath:exSlashSlash ;
+    rdfs:label "a descendant:: step, which // does not expand to"@en .

@@ -1,0 +1,108 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#appendices> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#data-model> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XPath 1.0 appendix B"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 7. Appendix B, as replaced on 1 November 2001. The mapping
+        to the XML Information Set is non-normative. This module does not
+        own infoset item classes and does not import gUFO-XML or gUFO-XMLNS.
+        Correspondence individuals name the item kind in a string.
+    """@en .
+
+xpath:InfosetCorrespondence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Infoset correspondence"@en ;
+    skos:definition "A non-normative pairing of an XPath node kind with an information-item kind. It does not make the node an information item."@en ;
+    cov:clauseNumber "B" .
+
+xpath:itemKind a owl:DatatypeProperty ;
+    rdfs:label "item kind"@en ;
+    rdfs:domain xpath:InfosetCorrespondence ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "B" .
+
+xpath:producesNode a owl:DatatypeProperty ;
+    rdfs:label "produces a node"@en ;
+    skos:definition "False when an information item is ignored by the XPath data model."@en ;
+    rdfs:domain xpath:InfosetCorrespondence ;
+    rdfs:range xsd:boolean ;
+    cov:clauseNumber "ERR-20011101-B" .
+
+xpath:forNodeKind a owl:ObjectProperty ;
+    rdfs:label "for node kind"@en ;
+    skos:definition "The XPath node class this correspondence talks about. No domain or range that would import an infoset ontology."@en ;
+    rdfs:domain xpath:InfosetCorrespondence ;
+    cov:clauseNumber "B" .
+
+xpath:corrRoot a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:RootNode ;
+    xpath:itemKind "document information item" ;
+    xpath:producesNode true ;
+    rdfs:label "root node"@en ;
+    skos:definition "The root node corresponds to the document information item. A child that is a DTD information item is not a node."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrElement a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:ElementNode ;
+    xpath:itemKind "element information item" ;
+    xpath:producesNode true ;
+    skos:definition "An element node corresponds to an element information item. Consecutive character information items are one text node. Unexpanded entity references are not nodes."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrAttribute a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:AttributeNode ;
+    xpath:itemKind "attribute information item" ;
+    xpath:producesNode true ;
+    skos:definition "Attribute nodes come from the attributes property. The string-value is the normalized value. Namespace declarations are not attribute nodes. The unique id is the normalized value of the attribute whose type is ID."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrText a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:TextNode ;
+    xpath:itemKind "character information item" ;
+    xpath:producesNode true ;
+    skos:definition "A text node corresponds to one or more consecutive character information items."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrPi a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:ProcessingInstructionNode ;
+    xpath:itemKind "processing instruction information item" ;
+    xpath:producesNode true ;
+    skos:definition "A processing-instruction node corresponds to a processing instruction information item that is not a child of a DTD information item. The expanded-name's local part is the target and its namespace URI is null."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrComment a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:CommentNode ;
+    xpath:itemKind "comment information item" ;
+    xpath:producesNode true ;
+    skos:definition "A comment node corresponds to a comment information item."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrNamespace a xpath:InfosetCorrespondence ;
+    xpath:forNodeKind xpath:NamespaceNode ;
+    xpath:itemKind "namespace information item" ;
+    xpath:producesNode true ;
+    skos:definition "Namespace nodes come from in-scope namespaces. The expanded-name's local part is the prefix, the namespace URI is null, and the string-value is the namespace name."@en ;
+    cov:clauseNumber "B" .
+
+xpath:corrDtd a xpath:InfosetCorrespondence ;
+    xpath:itemKind "DTD information item" ;
+    xpath:producesNode false ;
+    rdfs:label "DTD information item is ignored"@en ;
+    skos:definition "DTD information items and the other properties the mapping does not list are ignored. They do not produce nodes."@en ;
+    cov:clauseNumber "ERR-20011101-B" .
+
+xpath:Erratum_20011101_B a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 1 November 2001, appendix B"@en ;
+    skos:definition "Replaces appendix B with the mapping from root, element, attribute, text, processing instruction, comment, and namespace nodes onto information items, and lists what an implementation must expose. Anything else is ignored."@en ;
+    cov:clauseNumber "ERR-20011101-B" .

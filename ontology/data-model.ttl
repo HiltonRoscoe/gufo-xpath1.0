@@ -1,0 +1,314 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#data-model> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#> , <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XPath 1.0 data model"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 5. Section 5. This module owns the XPath data model.
+        It does not import gUFO-XML or gUFO-XMLNS. Reference choices
+        are the ones stated in the foundational module. Tree nodes and
+        qualifier nodes are two kinds under the node category. Attribute
+        nodes and namespace nodes are not children. Elements do not share
+        namespace nodes. The xml prefix is in scope on every element.
+        Whitespace outside the document element does not produce a text
+        node (erratum of 29 September 2000). A relative namespace name is
+        implementation-dependent (same erratum). Prefix undeclaration is
+        admitted only under the XML Names 1.1 lexical regime (erratum of
+        2 November 2005).
+    """@en .
+
+xpath:stringValue a owl:DatatypeProperty ;
+    rdfs:label "string-value"@en ;
+    skos:definition "The string computed for a node. For an element or the root it is the concatenation of descendant text in document order. For an attribute or a namespace node it is the bound value. For text, a comment, or a processing instruction it is that node's own character data."@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "5.0" .
+
+xpath:documentOrder a owl:DatatypeProperty ;
+    rdfs:label "document order"@en ;
+    skos:definition "An integer index of a node in document order. Namespace nodes of an element precede its attribute nodes, which precede its children. The relative order inside the namespace group and inside the attribute group is implementation-dependent."@en ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "5.0" .
+
+xpath:treeChild a owl:ObjectProperty ;
+    rdfs:label "tree child"@en ;
+    skos:definition "A child in the element-and-text tree. Attribute nodes and namespace nodes are not children."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath:RootNode xpath:ElementNode ) ] ;
+    rdfs:range xpath:TreeNode ;
+    cov:clauseNumber "5.1" .
+
+xpath:treeParent a owl:ObjectProperty ;
+    owl:inverseOf xpath:treeChild ;
+    rdfs:label "tree parent"@en ;
+    skos:definition "The inverse of tree child. The root node has no tree parent. The document element does."@en ;
+    cov:clauseNumber "5.1" .
+
+xpath:qualifierOwner a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "qualifier owner"@en ;
+    skos:definition "The element that is the XPath parent of an attribute node or a namespace node. The inverse is not tree child."@en ;
+    rdfs:domain xpath:QualifierNode ;
+    rdfs:range xpath:ElementNode ;
+    cov:clauseNumber "5.3" .
+
+xpath:hasExpandedName a owl:ObjectProperty ;
+    rdfs:label "has expanded-name"@en ;
+    rdfs:domain xpath:Node ;
+    rdfs:range xpath:ExpandedName ;
+    cov:clauseNumber "5.2.0" .
+
+xpath:uniqueId a owl:DatatypeProperty ;
+    rdfs:label "unique ID"@en ;
+    skos:definition "The normalized value of the element's ID attribute, when the document type declares one. An element has at most one."@en ;
+    rdfs:domain xpath:ElementNode ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "5.2.1" .
+
+xpath:inScopeLanguage a owl:DatatypeProperty ;
+    rdfs:label "in-scope language"@en ;
+    skos:definition "The language of an element from its own xml:lang attribute, or from the nearest ancestor element that has one."@en ;
+    rdfs:domain xpath:ElementNode ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4.3" .
+
+# --- two kinds --------------------------------------------------------------
+
+xpath:TreeNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf xpath:Node , gufo:FunctionalComplex ;
+    owl:disjointUnionOf ( xpath:RootNode xpath:ElementNode xpath:TextNode
+                          xpath:CommentNode xpath:ProcessingInstructionNode ) ;
+    rdfs:label "Tree node"@en ;
+    skos:definition "A node that participates in the child axis: the root, an element, text, a comment, or a processing instruction."@en ;
+    cov:clauseNumber "5.0" .
+
+xpath:QualifierNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf xpath:Node , gufo:IntrinsicMode ;
+    owl:disjointWith xpath:TreeNode ;
+    owl:disjointUnionOf ( xpath:AttributeNode xpath:NamespaceNode ) ;
+    rdfs:label "Qualifier node"@en ;
+    skos:definition "An attribute node or a namespace node. It inheres in one element and is not a child of that element."@en ;
+    cov:clauseNumber "5.3" .
+
+xpath:isStringValueOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "is string-value of"@en ;
+    skos:definition "Relates the string-value quality of a qualifier node to that node."@en ;
+    rdfs:domain xpath:QualifierStringValue ;
+    rdfs:range xpath:QualifierNode ;
+    cov:clauseNumber "5.3" .
+
+xpath:QualifierStringValue a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xpath:isStringValueOf ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:QualifierNode
+    ] ;
+    rdfs:label "Qualifier string-value"@en ;
+    skos:definition "The measurable string-value of one attribute node or namespace node. One quality class covers both qualifier kinds."@en ;
+    cov:clauseNumber "5.3" ;
+    rdfs:comment "A Kind of quality inhering in the qualifier node. Tree nodes stay functional complexes. xpath:qualifierOwner stays the inherence of the node in its element."@en .
+
+xpath:RootNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:TreeNode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeParent ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:hasExpandedName ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:treeChild ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:ElementNode ] ;
+    rdfs:label "Root node"@en ;
+    skos:definition "The first node of the tree. It is not the document element and not the source document. Its string-value concatenates every descendant text node. It has no expanded-name."@en ;
+    cov:clauseNumber "5.1" .
+
+xpath:ElementNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:TreeNode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:treeParent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:TreeNode ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:ExpandedName ] ;
+    rdfs:label "Element node"@en ;
+    skos:definition "A node for an element. It has one expanded-name, a tree parent, and its own namespace nodes, including one for the xml prefix. Its string-value concatenates descendant text nodes in document order."@en ;
+    cov:clauseNumber "5.2.0" ;
+    rdfs:comment "Not a subclass of xml1:Element. The document element node has a tree parent."@en .
+
+xpath:TextNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:TreeNode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeChild ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:hasExpandedName ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:treeParent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:TreeNode ] ;
+    rdfs:label "Text node"@en ;
+    skos:definition "A maximal run of character data. Adjacent text is one node. CDATA markers are not kept. A text node has at least one character, has no expanded-name, and is not produced for whitespace outside the document element."@en ;
+    cov:clauseNumber "5.7" ;
+    owl:disjointWith xpath:ExteriorCharacterData .
+
+xpath:CommentNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:TreeNode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeChild ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:hasExpandedName ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:treeParent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:TreeNode ] ;
+    rdfs:label "Comment node"@en ;
+    skos:definition "A node whose string-value is the comment's character data. It has no expanded-name."@en ;
+    cov:clauseNumber "5.6" .
+
+xpath:ProcessingInstructionNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:TreeNode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeChild ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:treeParent ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:TreeNode ] ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:ExpandedName ] ;
+    rdfs:label "Processing-instruction node"@en ;
+    skos:definition "A node whose expanded-name has a null namespace URI and whose local part is the target. The string-value is the instruction data, excluding the target."@en ;
+    cov:clauseNumber "5.5" .
+
+xpath:AttributeNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:QualifierNode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:ExpandedName ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeParent ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Attribute node"@en ;
+    skos:definition "A node for an attribute. Namespace declarations are not attribute nodes. The string-value is the normalized value. The expanded-name uses a null namespace URI when the attribute is unprefixed."@en ;
+    cov:clauseNumber "5.3" .
+
+xpath:NamespaceNode a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xpath:QualifierNode ;
+    owl:disjointWith xpath:AttributeNode ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:hasExpandedName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xpath:ExpandedName ] ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty xpath:treeParent ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Namespace node"@en ;
+    skos:definition "A per-element node for one in-scope prefix, or for the default namespace when one is in scope. The xml prefix is always in scope. The expanded-name's namespace URI is null and its local part is the prefix, empty for the default namespace. The string-value is the bound namespace name. Elements do not share these nodes."@en ;
+    cov:clauseNumber "5.4" ;
+    owl:disjointWith xpath:ExpressionNamespaceBinding .
+
+xpath:ExteriorCharacterData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Exterior character data"@en ;
+    skos:definition "Whitespace outside the document element. It does not produce a text node."@en ;
+    cov:clauseNumber "ERR-20000929-5.7" .
+
+xpath:RelativeNamespaceName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath:ExpandedName ;
+    rdfs:label "Relative namespace name"@en ;
+    skos:definition "An expanded-name whose namespace name in the document is a relative URI. The namespace URI component is implementation-dependent, and an expression that depends on it is not interoperable."@en ;
+    cov:clauseNumber "ERR-20000929-5" .
+
+xpath:LexicalRegime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( xpath:regimeXml10 xpath:regimeXml11 ) ] ;
+    rdfs:label "Lexical regime"@en ;
+    skos:definition "The host's choice of XML 1.0 plus Namespaces 1.0, or XML 1.1 plus Namespaces 1.1, for the lexical rules. URI references are the baseline. IRIs are optional."@en ;
+    cov:clauseNumber "ERR-20051102-1" ;
+    cov:clauseNumber "ERR-20051102-3.7" .
+
+xpath:regimeXml10 a xpath:LexicalRegime ;
+    rdfs:label "XML 1.0 and Namespaces 1.0 regime"@en .
+
+xpath:regimeXml11 a xpath:LexicalRegime ;
+    rdfs:label "XML 1.1 and Namespaces 1.1 regime"@en ;
+    owl:differentFrom xpath:regimeXml10 .
+
+xpath:PrefixUndeclaration a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "Prefix undeclaration"@en ;
+    skos:definition "An empty xmlns binding that removes a prefix. It occurs only in documents read under the Namespaces 1.1 regime."@en ;
+    cov:clauseNumber "ERR-20051102-5.4" .
+
+xpath:lexicalRegime a owl:ObjectProperty ;
+    rdfs:label "lexical regime"@en ;
+    skos:definition "The one lexical regime an implementation uses."@en ;
+    rdfs:domain xpath:XPathImplementation ;
+    rdfs:range xpath:LexicalRegime ;
+    cov:clauseNumber "ERR-20051102-1" .
+
+xpath:admittedUnder a owl:ObjectProperty ;
+    rdfs:label "admitted under"@en ;
+    rdfs:domain xpath:PrefixUndeclaration ;
+    rdfs:range xpath:LexicalRegime ;
+    cov:clauseNumber "ERR-20051102-5.4" .
+
+xpath:Erratum a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Erratum ;
+    rdfs:label "Erratum"@en ;
+    skos:definition "A known error recorded against the 16 November 1999 recommendation, with replacement wording. gUFO 1.0.0 has no UFO-C category, so this specializes gufo:Object."@en ;
+    cov:clauseNumber "A.0" ;
+    rdfs:comment "SubKind of markup:Erratum. Not its own Kind."@en .
+
+xpath:amends a owl:ObjectProperty ;
+    rdfs:subPropertyOf markup:amends ;
+    rdfs:label "amends"@en ;
+    skos:definition "Links an erratum of this recommendation to the recommendation individual. Not used for a citation of another standard."@en ;
+    rdfs:domain xpath:Erratum ;
+    rdfs:range xpath:Recommendation ;
+    cov:clauseNumber "A.0" .
+
+xpath:inForce a owl:DatatypeProperty ;
+    rdfs:label "in force"@en ;
+    rdfs:range xsd:boolean .
+
+xpath:Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "Recommendation"@en ;
+    skos:definition "The XPath 1.0 recommendation as a published document."@en ;
+    cov:clauseNumber "A.0" ;
+    rdfs:comment "SubKind of markup:Recommendation. Not its own Kind."@en .
+
+xpath:Erratum_20000929_5 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 5"@en ;
+    skos:definition "Replaces the advice to absolutize a relative namespace URI. The namespace URI component is implementation-dependent."@en ;
+    cov:clauseNumber "ERR-20000929-5" .
+
+xpath:Erratum_20000929_5_7 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 5.7"@en ;
+    skos:definition "Whitespace outside the document element does not produce text nodes."@en ;
+    cov:clauseNumber "ERR-20000929-5.7" .
+
+xpath:Erratum_20051102_5_4 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 2 November 2005, section 5.4"@en ;
+    skos:definition "Namespace nodes follow the nearest non-empty prefix binding. An empty binding undeclares a prefix only under Namespaces 1.1."@en ;
+    cov:clauseNumber "ERR-20051102-5.4" .
+
+xpath:Erratum_20051102_1 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 2 November 2005, section 1"@en ;
+    skos:definition "An implementation may follow the cited XML 1.0 and Namespaces 1.0 lexical rules, or the XML 1.1 and Namespaces 1.1 lexical rules. IRIs may be supported."@en ;
+    cov:clauseNumber "ERR-20051102-1" .
+
+xpath:Erratum_20051102_3_7 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 2 November 2005, section 3.7"@en ;
+    skos:definition "The host chooses which of the two lexical regimes the expression lexer follows."@en ;
+    cov:clauseNumber "ERR-20051102-3.7" .

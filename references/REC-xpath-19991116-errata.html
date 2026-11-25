@@ -1,0 +1,495 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html>
+<head>
+<title>Errata in REC-xpath-19991116</title>
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/base">
+
+<style type="text/css">code { font-family: monospace }</style>
+
+</head>
+<body>
+<div class="head">
+<a href="https://www.w3.org/"><img src="https://www.w3.org/Icons/WWW/w3c_home" alt="W3C" height="48" width="72"></a>
+<h1>XML Path Language (XPath) Version 1.0 Specification Errata</h1>
+<dl>
+<dt>This version:</dt>
+<dd>
+<a href="https://www.w3.org/1999/11/REC-xpath-19991116-errata">http://www.w3.org/1999/11/REC-xpath-19991116-errata</a>
+</dd>
+<dt>Last modified:</dt>
+<dd>
+1 November 2001 by <a href="mailto:jmarsh@microsoft.com">Jonathan Marsh</a>
+</dd>
+<dd>
+2 November 2005 by <a href="mailto:joannet@ca.ibm.com">Joanne Tong</a>
+</dd
+</dl>
+
+<dl>
+<dt>
+This document records known errors in the document:
+</dt>
+<dd>
+<a href="https://www.w3.org/TR/1999/REC-xpath-19991116">http://www.w3.org/TR/1999/REC-xpath-19991116</a>
+</dd>
+<dt>
+The latest version of the XML Path Language (XPath) Version 1.0 specification is at:
+</dt>
+<dd>
+<a href="https://www.w3.org/TR/xpath">http://www.w3.org/TR/xpath</a>
+</dd>
+</dl>
+</div>
+
+<p>Comments on this specification may be sent to <a href="mailto:www-xpath-comments@w3.org">www-xpath-comments@w3.org</a>.</p>
+
+<h2>Known errors as of 2 November 2005</h2>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-Introduction">Section 1</a></h3>
+
+<p>Append the following paragraph to this section:</p>
+
+<blockquote>In addition, XML 1.0 and XML Names 1.0 references are always used for convenience.  However, an implementation may choose to support <A href="https://www.w3.org/TR/1999/REC-xpath-19991116#XML">[XML]</A> and <A href="https://www.w3.org/TR/1999/REC-xpath-19991116#XMLNAMES">[XML Names]</A>., or <A href="#XML11">[XML 1.1]</A> and <A href="#XMLNames11">[XML Names 1.1]</A> lexical specification. Thus, 
+URI references are also always used though IRI may also be supported.  In 
+some cases, the XML 1.0 and XML 1.1 definitions may be exactly the same.</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#exprlex">Section 3.7</a></h3>
+
+<p>Append the following paragraph to this section:</p>
+
+<blockquote>A host language may choose whether the lexical rules of <A href="#XML">[XML]</A> and <A href="#XMLNAMES">[XML 
+Names]</A> are followed, or alternatively, the lexical rules of <A href="#XML11">[XML 1.1]</A> and 
+<A href="#XMLNames11">[XML Names 1.1]</A> are followed.
+</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#namespace-nodes">Section 5.4</a></h3>
+
+<p>Replace the first and second bullet:</p>
+
+<blockquote><UL>
+  <LI>
+  <P>for every attribute on the element whose name starts with 
+  <CODE>xmlns:</CODE>;</P>
+  <LI>
+  <P>for every attribute on an ancestor element whose name starts 
+  <CODE>xmlns:</CODE> unless the element itself or a nearer ancestor redeclares 
+  the prefix;</P></UL>
+</blockquote>
+
+<p>With:</p>
+
+<blockquote><UL>
+  <LI>
+  <P>for every attribute on the element or the nearest ancestor element 
+whose name starts with <CODE>xmlns:</CODE> and whose value is non-empty unless the 
+element itself or a nearer ancestor redeclares the prefix with an empty 
+value;</P>
+</UL>
+<blockquote><B>NOTE: </B>undeclaring prefixes can only occur in documents that 
+conform to <A href="#XMLNames11">[XML Names 1.1]</A>.</blockquote>
+</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-Normative-References">Appendix A.1</a></h3>
+
+<p>Add the following references:</p>
+
+<DL>
+  <DT><A name=XML11>XML 1.1</A>
+  <DD>World Wide Web Consortium. <I>Extensible Markup Language (XML) 1.1.</I> 
+  W3C Recommendation. See <A href="https://www.w3.org/TR/xml11/">http://www.w3.org/TR/xml11/</A>
+  <DT><A name=XMLNames11>XML Names 1.1</A>
+  <DD>World Wide Web Consortium. <I>Namespaces in XML 1.1.</I> 
+  W3C Recommendation. See <A href="https://www.w3.org/TR/xml-names11/">http://www.w3.org/TR/xml-names11/</A>
+</DL>
+
+<h2>Known errors as of 1 November 2001</h2>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-Other-References">Appendix A.2</a></h3>
+
+<p>Replace the XML Infoset reference with:</p>
+
+<blockquote>
+<DL>
+<DT><A name="XINFO">XML Infoset</A> 
+<DD>World Wide Web Consortium. <I>XML Information Set.</I> W3C Recommendation. 
+See <A href="https://www.w3.org/TR/xml-infoset">http://www.w3.org/TR/xml-infoset</A> 
+</DD>
+</DL>
+</blockquote>
+
+<h3 class="table-of-contents"><a href="https://www.w3.org/TR/xpath#infoset">Appendix B</a></h3>
+<p>Replace Appendix B with the following:</p>
+<blockquote>
+<div class="div1">
+<H2><A name=infoset></A>B XML Information Set Mapping (Non-Normative)</H2>
+<p>The nodes in the XPath data model can be derived from the
+information items provided by the XML Information Set <a href="#XINFO">[XML Infoset]</a> as follows:</p>
+<div class="div2">
+<h3>B.1. <a name="IDAUDAS">The Root Node</a></h3>
+<p>An instance of the XPath Data Model contains exactly one root node,
+  which corresponds to the unique <b>document 
+  information item</b> in an XML Information Set.</p>
+<ul>
+<li><p>The <i>children</i> of the root node are nodes corresponding
+      to the information items found in the 
+      <b>[children]</b> property, omitting 
+      any <b>document type declaration information 
+      items</b>.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.2. <a name="element-nodes">Element Nodes</a></h3>
+<p>An element node corresponds to an <b>element 
+  information item</b>.</p>
+<ul>
+<li><p>The <i>children</i> of the element node are nodes
+      corresponding to the information items appearing in the
+      <b>[children]</b> property.
+      This correspondence is not one-to-one, as consecutive
+      <b>character information item</b> children
+      are coalesced into a single text node.
+      Because the XPath data model requires that all general entities
+      be expanded, there will never be <b>unexpanded 
+      entity reference information item</b> children.</p>
+</li>
+<li><p>The <i>attributes</i> of the element node are nodes
+      corresponding to <b>attribute information 
+      items</b> appearing in the 
+      <b>[attributes]</b> property.</p>
+</li>
+<li><p>The <i>namespaces</i> of the element node are nodes
+      corresponding to <b>namespace information items</b>
+      appearing in the <b>[in-scope namespaces]</b>
+      property.</p>
+</li>
+<li><p>The local part of the <i>expanded-name</i> 
+      of the element node corresponds to the 
+      <b>[local name]</b> property.  
+      The namespace URI of the <i>expanded-name</i> of the element node
+      corresponds to the <b>[namespace name]</b>
+      property.</p>
+</li>
+<li><p>The <i>unique ID</i> of the element node corresponds to the 
+      <b>[normalized value]</b> property 
+      of the <b>attribute information item</b>
+      in the <b>[attributes]</b> 
+      property that has an <b>[attribute type]</b> 
+      property of <code>ID</code>, if such an attribute exists, otherwise
+      null.</p>
+</li>
+<li><p>The <i>parent</i> of the element node corresponds to the 
+      <b>[parent]</b> property.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.3. <a name="IDAOHAS">Attribute Nodes</a></h3>
+<p>An attribute node corresponds to an 
+  <b>attribute information item</b>.
+  Namespace declarations are not modelled as attributes.</p>
+<ul>
+<li><p>The local part of the <i>expanded-name</i> of the 
+      attribute node corresponds to the <b>[local name]</b>
+      property. The namespace URI of the <i>expanded-name</i> 
+      of an attribute node corresponds to the 
+      <b>[namespace name]</b> property.</p>
+</li>
+<li><p>The <i>string-value</i> of the attribute node corresponds to 
+      the <b>[normalized value]</b> property.</p>
+</li>
+<li><p>The <i>parent</i> of the attribute node corresponds to 
+      the <b>[owner element]</b> property.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.4. <a name="IDA1IAS">Text Nodes</a></h3>
+<p>A text node corresponds to a sequence of one or more consecutive
+  <b>character information items</b>.</p>
+<ul>
+<li><p>The <i>string-value</i> of the node text corresponds to
+      the concatenated <b>[character code]</b>
+      properties of each of the <b>character information 
+      items</b>.</p>
+</li>
+<li><p>The <i>parent</i> of the text node corresponds to 
+      the <b>[parent]</b> property of 
+      any one of the consecutive <b>character 
+      information items</b> (consecutive characters always have 
+      the same parent).</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.5. <a name="IDA4JAS">Processing Instruction Nodes</a></h3>
+<p>A processing instruction node corresponds to a <b>processing
+  instruction information item</b>.  There are no processing instruction 
+  nodes for processing instructions that are children of a 
+  <b>document type declaration information item</b>.</p>
+<ul>
+<li><p>The local part of the <i>expanded-name</i> of the
+      processing instruction node corresponds to the 
+      <b>[target]</b> 
+      property.  The namespace URI part of the <i>expanded-name</i>
+      of a processing instruction node is null.</p>
+</li>
+<li><p>The <i>string-value</i> of the processing instruction node 
+      corresponds to the <b>[content]</b> 
+      property.</p>
+</li>
+<li><p>The <i>parent</i> of the processing instruction node 
+      corresponds to the <b>[parent]</b> 
+      property.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.6. <a name="IDAILAS">Comment Nodes</a></h3>
+<p>A comment node corresponds to a <b>comment 
+  information item</b>.</p>
+<ul>
+<li><p>The <i>string-value</i> of the comment node corresponds to 
+      the <b>[content]</b> property.</p>
+</li>
+<li><p>The <i>parent</i> of the comment node 
+      corresponds to the <b>[parent]</b> 
+      property of the <b>comment
+      information item</b>.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.7. <a name="IDAHMAS">Namespace Nodes</a></h3>
+<p>A namespace node corresponds to a <b>namespace 
+  information item</b>.</p>
+<ul>
+<li><p>The local part of the <i>expanded-name</i> of the namespace node 
+      corresponds to the <b>[prefix]</b> 
+      property.  The namespace URI part of the <i>expanded-name</i>
+      of the namespace node is null.</p>
+</li>
+<li><p>The <i>string-value</i> of the namespace node corresponds to 
+      the <b>[namespace name]</b> property.</p>
+</li>
+<li><p>The <i>parent</i> of the namespace node is the 
+      element node in whose namespaces collection this node appears.</p>
+</li>
+</ul>
+</div>
+<div class="div2">
+<h3>B.8. <a name="IDAJNAS">XML Information Set Conformance</a></h3>
+<p>This specification conforms to the XML Information Set <a href="#XINFO">[XML Infoset]</a>.
+  The following information items must be exposed by the infoset producer 
+  to construct an instance of the data model:</p>
+<ul>
+<li><p>The <b>Document Information Item</b> with
+             <b>[children]</b> properties.</p>
+</li>
+<li><p><b>Element Information Items</b> with
+             <b>[children]</b>,
+             <b>[attributes]</b>,
+             <b>[in-scope namespaces]</b>,
+             <b>[local name]</b>,
+             <b>[namespace name]</b> and
+             <b>[parent]</b> properties.</p>
+</li>
+<li><p><b>Attribute Information Items</b> with
+             <b>[namespace name]</b>,
+             <b>[local name]</b>,
+             <b>[normalized value]</b>,
+             <b>[owner element]</b> and
+             <b>[attribute type]</b> properties.</p>
+</li>
+<li><p><b>Character Information Items</b> with
+             <b>[character code]</b> and
+             <b>[parent]</b> properties.</p>
+</li>
+<li><p><b>Processing Instruction Information Items</b> with
+             <b>[target]</b>,
+             <b>[content]</b> and
+             <b>[parent]</b> properties.</p>
+</li>
+<li><p><b>Comment Information Items</b> with
+             <b>[content]</b> and
+             <b>[parent]</b> properties.</p>
+</li>
+<li><p><b>Namespace Information Items</b> with
+             <b>[prefix]</b> and
+             <b>[namespace name]</b> properties.</p>
+</li>
+</ul>
+<p>Any other information items and properties made available by the
+  Infoset processor are ignored.</p>
+</div>
+</div>
+</blockquote>
+
+<hr>
+<h2>Known errors as of 29 September 2000</h2>
+
+<h3><a href="https://www.w3.org/TR/xpath#axes">Section 2.2</a></h3>
+
+<p>In the last bullet change "ancestor axis" to "ancestor-or-self
+axis".</p>
+
+<h3><a href="https://www.w3.org/TR/xpath#path-abbrev">Section
+2.5</a></h3>
+
+<p>In the fourth unbulleted paragraph,
+<code>div/descendant-or-self::node()/child::para</code> should be
+<code>child::div/descendant-or-self::node()/child::para</code>.</p>
+
+<h3><a href="https://www.w3.org/TR/xpath#numbers">Section 3.5</a></h3>
+
+<p>The semantics of unary minus were unspecified. Replace the fourth
+paragraph by the following:</p>
+
+<blockquote>The binary <code>-</code> operator performs subtraction.
+The unary <code>-</code> operator performs negation.  Note that
+<code>-0</code> evaluates to negative zero.</blockquote>
+
+<p>The semantics of the <code>*</code> operator were unspecified. Add
+the following paragraph immediately before the paragraph specifying
+the <code>div</code> operator:</p>
+
+<blockquote>The <code>*</code> operator performs floating-point
+multiplication according to IEEE 754.  Note that, if the result is not
+NaN, the result is positive if and only if both operands have the same
+sign.</blockquote>
+
+<p>Add the following sentence to the paragraph describing the
+<code>div</code> operator:</p>
+
+<blockquote>Note that, if the result is not NaN, the result is
+positive if and only if both operands have the same sign.</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#exprlex">Section 3.7</a></h3>
+
+<p>Replace:</p>
+
+<blockquote><a href="https://www.w3.org/TR/xpath#NT-ExprWhitespace">ExprWhitespace</a>
+may be freely added within patterns before or after any <a href="https://www.w3.org/TR/xpath#NT-ExprToken">ExprToken</a></blockquote>
+
+<p>by:</p>
+
+<blockquote><a href="https://www.w3.org/TR/xpath#NT-ExprWhitespace">ExprWhitespace</a>
+may be freely added within expressions before or after any <a href="https://www.w3.org/TR/xpath#NT-ExprToken>ExprToken</a>, but not
+in the middle of an <a
+href=" http: www.w3.org TR xpath#NT-ExprToken>ExprToken</a></blockquote>
+
+<p>Since <a href="https://www.w3.org/TR/xpath#NT-FunctionName">FunctionName</a> can
+have a prefix, the second bullet should be changed to refer to <a href="https://www.w3.org/TR/REC-xml-names#NT-QName">QName</a>s rather
+than <a href="https://www.w3.org/TR/REC-xml-names#NT-QName">NCName</a>s.</p>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-String-Functions">Section 4.2</a></h3>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-starts-with"><code>starts-with</code></a> function:</p>
+
+<blockquote>If the second argument string is the empty string,
+then true is returned.</blockquote>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-contains"><code>contains</code></a>
+function:</p>
+
+<blockquote>If the second argument string is the empty string,
+then true is returned.</blockquote>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-substring-before"><code>substring-before</code></a>
+function:</p>
+
+<blockquote>If the second argument string is the empty string,
+then the empty string is returned.</blockquote>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-substring-after"><code>substring-after</code></a>
+function:</p>
+
+<blockquote>If the second argument string is the empty string,
+then the first argument string is returned.</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-Number-Functions">Section 4.4</a></h3>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-floor"><code>floor</code></a>
+function:</p>
+
+<blockquote>If the argument is NaN, then NaN is returned. If the
+argument is positive infinity, then positive infinity is returned.  If
+the argument is negative infinity, then negative infinity is
+returned. If the argument is positive zero, then positive zero is
+returned.  If the argument is negative zero, then negative zero is
+returned.  If the argument is greater than zero, but less than 1, then
+positive zero is returned.</blockquote>
+
+<p>Add the following to the description of the <a href="https://www.w3.org/TR/xpath#function-ceiling"><code>ceiling</code></a>
+function:</p>
+
+<blockquote>If the argument is NaN, then NaN is returned. If the
+argument is positive infinity, then positive infinity is returned.  If
+the argument is negative infinity, then negative infinity is
+returned. If the argument is positive zero, then positive zero is
+returned.  If the argument is negative zero, then negative zero is
+returned.  If the argument is less than zero, but greater than -1,
+then negative zero is returned.</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#data-model">Section 5</a></h3>
+
+<p>The treatment of namespace names that are relative URIs is
+implementation-dependent, in accordance with the W3C XML Plenary <a
+href="http://lists.w3.org/Archives/Public/xml-uri/2000Sep/0083.html"
+>decision</a>.</p>
+
+<p>Replace:</p>
+
+<blockquote>The namespace URI specified in the XML document can be a
+URI reference as defined in <a href="https://www.w3.org/TR/xpath#RFC2396">[RFC2396]</a>; this means it
+can have a fragment identifier and can be relative. A relative URI
+should be resolved into an absolute URI during namespace processing:
+the namespace URIs of <a href="https://www.w3.org/TR/xpath#dt-expanded-name">expanded-name</a>s
+of nodes in the data model should be absolute.</blockquote>
+
+<p>with:</p>
+
+<blockquote>A <a href="https://www.w3.org/TR/REC-xml-names#dt-NSName">namespace name</a>
+specified in a namespace declaration in an XML document is a URI
+reference as defined in <a href="https://www.w3.org/TR/xpath#RFC2396">[RFC2396]</a>; this implies
+it can have a fragment identifier and can be relative. The namespace
+URI component of an <a href="https://www.w3.org/TR/xpath#dt-expanded-name">expanded-name</a>
+is implementation-dependent if the <a href="https://www.w3.org/TR/xpath#dt-expanded-name">expanded-name</a>
+is expanded from a <a href="https://www.w3.org/TR/REC-xml-names#NT-QName">QName</a> whose
+prefix is declared by a namespace declaration with a namespace name
+that is a relative URI (with or without a fragment identifier).  An
+XPath expression that depends on the value of the namespace URI
+component of such <a href="https://www.w3.org/TR/xpath#dt-expanded-name">expanded-name</a>s
+is not interoperable.</blockquote>
+
+<p>Similarly in <a href="https://www.w3.org/TR/xpath#namespace-nodes">section 5.4</a>,
+replace:</p>
+
+<blockquote>The <a href="https://www.w3.org/TR/xpath#dt-string-value">string-value</a> of
+a namespace node is the namespace URI that is being bound to the
+namespace prefix; if it is relative, it must be resolved just like a
+namespace URI in an <a href="https://www.w3.org/TR/xpath#dt-expanded-name">expanded-name</a>.
+</blockquote>
+
+<p>with:</p>
+
+<blockquote>The <a href="https://www.w3.org/TR/xpath#dt-string-value">string-value</a> of
+a namespace node is the namespace URI that is being bound to the
+namespace prefix; if the namespace name occurring in the namespace
+declaration in the XML document is a relative URI (with or without a
+fragment identifier), then the <a href="https://www.w3.org/TR/xpath#dt-string-value">string-value</a> is
+implementation-dependent.  An XPath expression that depends on the <a href="https://www.w3.org/TR/xpath#dt-string-value">string-value</a> of
+such namespace nodes is not interoperable.</blockquote>
+
+<h3><a href="https://www.w3.org/TR/xpath#section-Text-Nodes">Section 5.7</a></h3>
+
+<p>Add the following to the penultimate paragraph:</p>
+
+<blockquote>Whitespace outside the document element does not produce
+text nodes.</blockquote>
+
+<hr>
+<address><a href="mailto:webmaster@w3.org">Webmaster</a></address>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#smoke> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XPath 1.0 smoke test"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 0. One class, so the gate can run before the clause modules.
+        This file is not the XPath ontology. It does not import gUFO-XML
+        or gUFO-XMLNS. Do not load it together with the foundational module.
+    """@en .
+
+xpath:ProbeNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Probe node"@en ;
+    rdfs:comment "Smoke-test stand-in. The foundational module is a different ontology IRI."@en .

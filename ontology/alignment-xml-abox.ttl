@@ -1,0 +1,23 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#alignment-xml-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#alignment-xml> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#data-model-abox> ;
+    dc:title "gUFO-XPath 1.0 alignment probe"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        The sample source document aligns by class and is not an XML 1.0
+        Fifth Edition document. The sample element node is not an XML element.
+    """@en .
+
+xpath:exSource xpath:alignedIndividual xml1:Document .
+xpath:exDoc xpath:alignedIndividual xml1:Element .
+
+xpath:alignedIndividual a owl:AnnotationProperty ;
+    rdfs:label "aligned individual note"@en .

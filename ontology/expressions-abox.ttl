@@ -1,0 +1,67 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#expressions-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#expressions> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath10#foundational-abox> ;
+    dc:title "gUFO-XPath 1.0 expression example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        A literal is not a string value. The multiply star is not a
+        name-test star. Negating positive zero yields negative zero.
+        Dividing one by positive zero yields positive infinity.
+        A prefixed function name is a QName and not an NCName.
+    """@en .
+
+xpath:exStringHi a xpath:StringValue ;
+    rdfs:label "string value Hi"@en .
+
+xpath:exLiteralHi a xpath:Literal ;
+    xpath:denotes xpath:exStringHi ;
+    xpath:tokenText "\"Hi\"" ;
+    rdfs:label "literal Hi"@en .
+
+xpath:exNumberOne a xpath:Number ;
+    xpath:denotes xpath:positiveOne ;
+    xpath:tokenText "1" ;
+    rdfs:label "number token 1"@en .
+
+xpath:exStarOp a xpath:MultiplyOperator ;
+    xpath:tokenText "*" ;
+    rdfs:label "multiply operator"@en .
+
+xpath:exStarWildcard a xpath:NameTest ;
+    xpath:tokenText "*" ;
+    owl:differentFrom xpath:exStarOp ;
+    rdfs:label "name-test wildcard"@en .
+
+xpath:exNegateZero a xpath:UnaryExpr ;
+    xpath:operandValue xpath:positiveZero ;
+    xpath:hasResult xpath:negativeZero ;
+    rdfs:label "negation of positive zero"@en .
+
+xpath:exDivByZero a xpath:MultiplicativeExpr ;
+    xpath:operandValue xpath:positiveOne , xpath:positiveZero ;
+    xpath:hasResult xpath:positiveInfinity ;
+    xpath:sameSign true ;
+    xpath:resultPositive true ;
+    rdfs:label "one divided by positive zero"@en .
+
+xpath:exProductSigns a xpath:MultiplicativeExpr ;
+    xpath:operandValue xpath:positiveOne , xpath:negativeOne ;
+    xpath:hasResult xpath:negativeOne ;
+    xpath:sameSign false ;
+    xpath:resultPositive false ;
+    rdfs:label "product of opposite signs"@en .
+
+xpath:exPrefixedFn a xpath:FunctionName , xpath:PrefixedQName ;
+    xpath:tokenText "fn:string" ;
+    rdfs:label "prefixed function name"@en .
+
+xpath:exWs a xpath:ExprWhitespace ;
+    xpath:tokenText " " ;
+    rdfs:label "expression whitespace"@en .

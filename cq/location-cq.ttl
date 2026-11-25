@@ -1,0 +1,86 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 2. The
+# executable form of these questions (CqSpec records) lives in
+# LocationGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#location-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 Phase 2 Competency Questions"@en ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xpath:CQ-thirteen-axes a xpath:CompetencyQuestion ;
+    rdfs:label "thirteen-axes"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+SELECT ?a WHERE { ?a a xpath:Axis }
+""" ;
+    xpath:expectedAnswer "13" .
+
+xpath:CQ-ancestor-or-self-includes-root a xpath:CompetencyQuestion ;
+    rdfs:label "ancestor-or-self-includes-root"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:axisAncestorOrSelf xpath:includesRoot true }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-ancestor-does-not-include-root a xpath:CompetencyQuestion ;
+    rdfs:label "ancestor-does-not-include-root"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:axisAncestor xpath:includesRoot true }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-parent-is-reverse a xpath:CompetencyQuestion ;
+    rdfs:label "parent-is-reverse"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:axisParent xpath:direction xpath:reverse }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-slash-slash-expands a xpath:CompetencyQuestion ;
+    rdfs:label "slash-slash-expands"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exSlashSlash xpath:expandsTo xpath:exExpandedSlash }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-slash-slash-is-not-descendant a xpath:CompetencyQuestion ;
+    rdfs:label "slash-slash-is-not-descendant"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ASK WHERE { xpath:exSlashSlash owl:sameAs xpath:exDescendantOnly }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-unprefixed-ignores-default-namespace a xpath:CompetencyQuestion ;
+    rdfs:label "unprefixed-ignores-default-namespace"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exUnprefixed xpath:namespaceUri "http://example.com/ns" }
+""" ;
+    xpath:expectedAnswer "0" .

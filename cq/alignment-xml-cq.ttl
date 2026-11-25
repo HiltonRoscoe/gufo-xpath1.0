@@ -1,0 +1,117 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for the XML
+# alignment module. The executable form of these questions (CqSpec records)
+# lives in AlignmentGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#alignment-xml-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 XML Alignment Competency Questions"@en ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xpath:CQ-source-aligns-with-document a xpath:CompetencyQuestion ;
+    rdfs:label "source-aligns-with-document"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xpath:SourceDocument xpath:alignsWith xml1:Document }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-element-node-aligns-with-element a xpath:CompetencyQuestion ;
+    rdfs:label "element-node-aligns-with-element"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xpath:ElementNode xpath:alignsWith xml1:Element }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-text-aligns-with-character-data a xpath:CompetencyQuestion ;
+    rdfs:label "text-aligns-with-character-data"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xpath:TextNode xpath:alignsWith xml1:CharacterData }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-element-node-is-not-subclass a xpath:CompetencyQuestion ;
+    rdfs:label "element-node-is-not-subclass"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:ElementNode rdfs:subClassOf xml1:Element }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-source-is-not-subclass-of-document a xpath:CompetencyQuestion ;
+    rdfs:label "source-is-not-subclass-of-document"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:SourceDocument rdfs:subClassOf xml1:Document }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-namespace-node-is-not-an-attribute a xpath:CompetencyQuestion ;
+    rdfs:label "namespace-node-is-not-an-attribute"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE {
+    xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode .
+    xpath:NamespaceNode rdfs:subClassOf xml1:Attribute
+}
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-root-is-not-an-xml-document a xpath:CompetencyQuestion ;
+    rdfs:label "root-is-not-an-xml-document"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:RootNode rdfs:subClassOf xml1:Document }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-sample-source-is-not-an-xml-document a xpath:CompetencyQuestion ;
+    rdfs:label "sample-source-is-not-an-xml-document"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xpath:exSource a xml1:Document }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-sample-element-is-not-an-xml-element a xpath:CompetencyQuestion ;
+    rdfs:label "sample-element-is-not-an-xml-element"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+ASK WHERE { xpath:exDoc a xml1:Element }
+""" ;
+    xpath:expectedAnswer "0" .

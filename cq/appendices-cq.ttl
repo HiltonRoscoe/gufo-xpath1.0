@@ -1,0 +1,58 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 7. The
+# executable form of these questions (CqSpec records) lives in
+# AppendicesGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#appendices-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 Phase 7 Competency Questions"@en ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xpath:CQ-root-corresponds-to-document-item a xpath:CompetencyQuestion ;
+    rdfs:label "root-corresponds-to-document-item"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE {
+    xpath:corrRoot xpath:producesNode true .
+    xpath:corrRoot xpath:itemKind "document information item" .
+}
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-dtd-item-produces-no-node a xpath:CompetencyQuestion ;
+    rdfs:label "dtd-item-produces-no-node"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:corrDtd xpath:producesNode true }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-correspondence-is-abstract a xpath:CompetencyQuestion ;
+    rdfs:label "correspondence-is-abstract"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX gufo: <http://purl.org/nemo/gufo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:InfosetCorrespondence rdfs:subClassOf gufo:AbstractIndividual }
+""" ;
+    xpath:expectedAnswer "1" .

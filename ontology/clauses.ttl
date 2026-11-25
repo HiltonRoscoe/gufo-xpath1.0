@@ -1,0 +1,1154 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#clauses> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration of XPath 1.0 (16 November 1999) plus in-force errata through 2 November 2005 and the October 2016 status update. Factual numbers and names only. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+
+xpath:Clause_2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Location Paths"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Location Paths"@en .
+
+xpath:Clause_3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Expressions"@en .
+
+xpath:Clause_4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Core Function Library"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Core Function Library"@en .
+
+xpath:Clause_5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Data Model"@en .
+
+xpath:Clause_5_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Element Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "5.2 Element Nodes"@en .
+
+xpath:Clause_A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf false ;
+    rdfs:label "A References"@en .
+
+xpath:Clause_1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xpath:Clause_2_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.0" ;
+    cov:clauseTitle "Location Paths"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.0 Location Paths"@en .
+
+xpath:Clause_2_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Location Steps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Location Steps"@en .
+
+xpath:Clause_2_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Axes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Axes"@en .
+
+xpath:Clause_2_2_partition a cov:Clause ;
+    cov:parentClause xpath:Clause_2_2 ;
+    cov:clauseNumber "2.2-partition" ;
+    cov:clauseTitle "Context partition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2-partition Context partition"@en .
+
+xpath:Clause_2_3 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Node Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Node Tests"@en .
+
+xpath:Clause_2_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Predicates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Predicates"@en .
+
+xpath:Clause_2_4_position a cov:Clause ;
+    cov:parentClause xpath:Clause_2_4 ;
+    cov:clauseNumber "2.4-position" ;
+    cov:clauseTitle "Context position"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4-position Context position"@en .
+
+xpath:Clause_2_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Abbreviated Syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Abbreviated Syntax"@en .
+
+xpath:Clause_NT_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-1" ;
+    cov:clauseTitle "Production 1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-1 Production 1"@en .
+
+xpath:Clause_NT_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-2" ;
+    cov:clauseTitle "Production 2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-2 Production 2"@en .
+
+xpath:Clause_NT_3 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-3" ;
+    cov:clauseTitle "Production 3"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-3 Production 3"@en .
+
+xpath:Clause_NT_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-4" ;
+    cov:clauseTitle "Production 4"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-4 Production 4"@en .
+
+xpath:Clause_NT_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-5" ;
+    cov:clauseTitle "Production 5"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-5 Production 5"@en .
+
+xpath:Clause_NT_6 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-6" ;
+    cov:clauseTitle "Production 6"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-6 Production 6"@en .
+
+xpath:Clause_NT_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-7" ;
+    cov:clauseTitle "Production 7"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-7 Production 7"@en .
+
+xpath:Clause_NT_8 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-8" ;
+    cov:clauseTitle "Production 8"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-8 Production 8"@en .
+
+xpath:Clause_NT_9 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-9" ;
+    cov:clauseTitle "Production 9"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-9 Production 9"@en .
+
+xpath:Clause_NT_10 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-10" ;
+    cov:clauseTitle "Production 10"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-10 Production 10"@en .
+
+xpath:Clause_NT_11 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-11" ;
+    cov:clauseTitle "Production 11"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-11 Production 11"@en .
+
+xpath:Clause_NT_12 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-12" ;
+    cov:clauseTitle "Production 12"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-12 Production 12"@en .
+
+xpath:Clause_NT_13 a cov:Clause ;
+    cov:parentClause xpath:Clause_2 ;
+    cov:clauseNumber "NT-13" ;
+    cov:clauseTitle "Production 13"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-13 Production 13"@en .
+
+xpath:Clause_ERR_20000929_2_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_2_2 ;
+    cov:clauseNumber "ERR-20000929-2.2" ;
+    cov:clauseTitle "Erratum 29 September 2000, 2.2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-2.2 Erratum 29 September 2000, 2.2"@en .
+
+xpath:Clause_ERR_20000929_2_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_2_5 ;
+    cov:clauseNumber "ERR-20000929-2.5" ;
+    cov:clauseTitle "Erratum 29 September 2000, 2.5"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-2.5 Erratum 29 September 2000, 2.5"@en .
+
+xpath:Clause_3_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.0" ;
+    cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.0 Expressions"@en .
+
+xpath:Clause_3_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Basics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Basics"@en .
+
+xpath:Clause_3_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Function Calls"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Function Calls"@en .
+
+xpath:Clause_3_3 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Node-sets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Node-sets"@en .
+
+xpath:Clause_3_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Booleans"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Booleans"@en .
+
+xpath:Clause_3_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Numbers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5 Numbers"@en .
+
+xpath:Clause_3_5_ieee a cov:Clause ;
+    cov:parentClause xpath:Clause_3_5 ;
+    cov:clauseNumber "3.5-ieee" ;
+    cov:clauseTitle "IEEE 754 operations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5-ieee IEEE 754 operations"@en .
+
+xpath:Clause_3_6 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6 Strings"@en .
+
+xpath:Clause_3_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "Lexical Structure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 Lexical Structure"@en .
+
+xpath:Clause_3_7_lex a cov:Clause ;
+    cov:parentClause xpath:Clause_3_7 ;
+    cov:clauseNumber "3.7-lex" ;
+    cov:clauseTitle "Lexical disambiguation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7-lex Lexical disambiguation"@en .
+
+xpath:Clause_NT_14 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-14" ;
+    cov:clauseTitle "Production 14"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-14 Production 14"@en .
+
+xpath:Clause_NT_15 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-15" ;
+    cov:clauseTitle "Production 15"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-15 Production 15"@en .
+
+xpath:Clause_NT_16 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-16" ;
+    cov:clauseTitle "Production 16"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-16 Production 16"@en .
+
+xpath:Clause_NT_17 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-17" ;
+    cov:clauseTitle "Production 17"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-17 Production 17"@en .
+
+xpath:Clause_NT_18 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-18" ;
+    cov:clauseTitle "Production 18"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-18 Production 18"@en .
+
+xpath:Clause_NT_19 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-19" ;
+    cov:clauseTitle "Production 19"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-19 Production 19"@en .
+
+xpath:Clause_NT_20 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-20" ;
+    cov:clauseTitle "Production 20"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-20 Production 20"@en .
+
+xpath:Clause_NT_21 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-21" ;
+    cov:clauseTitle "Production 21"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-21 Production 21"@en .
+
+xpath:Clause_NT_22 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-22" ;
+    cov:clauseTitle "Production 22"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-22 Production 22"@en .
+
+xpath:Clause_NT_23 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-23" ;
+    cov:clauseTitle "Production 23"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-23 Production 23"@en .
+
+xpath:Clause_NT_24 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-24" ;
+    cov:clauseTitle "Production 24"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-24 Production 24"@en .
+
+xpath:Clause_NT_25 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-25" ;
+    cov:clauseTitle "Production 25"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-25 Production 25"@en .
+
+xpath:Clause_NT_26 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-26" ;
+    cov:clauseTitle "Production 26"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-26 Production 26"@en .
+
+xpath:Clause_NT_27 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-27" ;
+    cov:clauseTitle "Production 27"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-27 Production 27"@en .
+
+xpath:Clause_NT_28 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-28" ;
+    cov:clauseTitle "Production 28"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-28 Production 28"@en .
+
+xpath:Clause_NT_29 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-29" ;
+    cov:clauseTitle "Production 29"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-29 Production 29"@en .
+
+xpath:Clause_NT_30 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-30" ;
+    cov:clauseTitle "Production 30"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-30 Production 30"@en .
+
+xpath:Clause_NT_31 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-31" ;
+    cov:clauseTitle "Production 31"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-31 Production 31"@en .
+
+xpath:Clause_NT_32 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-32" ;
+    cov:clauseTitle "Production 32"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-32 Production 32"@en .
+
+xpath:Clause_NT_33 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-33" ;
+    cov:clauseTitle "Production 33"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-33 Production 33"@en .
+
+xpath:Clause_NT_34 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-34" ;
+    cov:clauseTitle "Production 34"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-34 Production 34"@en .
+
+xpath:Clause_NT_35 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-35" ;
+    cov:clauseTitle "Production 35"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-35 Production 35"@en .
+
+xpath:Clause_NT_36 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-36" ;
+    cov:clauseTitle "Production 36"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-36 Production 36"@en .
+
+xpath:Clause_NT_37 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-37" ;
+    cov:clauseTitle "Production 37"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-37 Production 37"@en .
+
+xpath:Clause_NT_38 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-38" ;
+    cov:clauseTitle "Production 38"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-38 Production 38"@en .
+
+xpath:Clause_NT_39 a cov:Clause ;
+    cov:parentClause xpath:Clause_3 ;
+    cov:clauseNumber "NT-39" ;
+    cov:clauseTitle "Production 39"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "NT-39 Production 39"@en .
+
+xpath:Clause_ERR_20000929_3_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_3_5 ;
+    cov:clauseNumber "ERR-20000929-3.5" ;
+    cov:clauseTitle "Erratum 29 September 2000, 3.5"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-3.5 Erratum 29 September 2000, 3.5"@en .
+
+xpath:Clause_ERR_20000929_3_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_3_7 ;
+    cov:clauseNumber "ERR-20000929-3.7" ;
+    cov:clauseTitle "Erratum 29 September 2000, 3.7"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-3.7 Erratum 29 September 2000, 3.7"@en .
+
+xpath:Clause_4_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "4.0" ;
+    cov:clauseTitle "Core Function Library"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.0 Core Function Library"@en .
+
+xpath:Clause_4_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "Node Set Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 Node Set Functions"@en .
+
+xpath:Clause_4_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "String Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 String Functions"@en .
+
+xpath:Clause_4_3 a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Boolean Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Boolean Functions"@en .
+
+xpath:Clause_4_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Number Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4 Number Functions"@en .
+
+xpath:Clause_FN_last a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-last" ;
+    cov:clauseTitle "last"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-last last"@en .
+
+xpath:Clause_FN_position a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-position" ;
+    cov:clauseTitle "position"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-position position"@en .
+
+xpath:Clause_FN_count a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-count" ;
+    cov:clauseTitle "count"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-count count"@en .
+
+xpath:Clause_FN_id a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-id" ;
+    cov:clauseTitle "id"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-id id"@en .
+
+xpath:Clause_FN_local_name a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-local-name" ;
+    cov:clauseTitle "local-name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-local-name local-name"@en .
+
+xpath:Clause_FN_namespace_uri a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-namespace-uri" ;
+    cov:clauseTitle "namespace-uri"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-namespace-uri namespace-uri"@en .
+
+xpath:Clause_FN_name a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-name" ;
+    cov:clauseTitle "name"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-name name"@en .
+
+xpath:Clause_FN_string a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-string" ;
+    cov:clauseTitle "string"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-string string"@en .
+
+xpath:Clause_FN_concat a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-concat" ;
+    cov:clauseTitle "concat"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-concat concat"@en .
+
+xpath:Clause_FN_starts_with a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-starts-with" ;
+    cov:clauseTitle "starts-with"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-starts-with starts-with"@en .
+
+xpath:Clause_FN_contains a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-contains" ;
+    cov:clauseTitle "contains"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-contains contains"@en .
+
+xpath:Clause_FN_substring_before a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-substring-before" ;
+    cov:clauseTitle "substring-before"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-substring-before substring-before"@en .
+
+xpath:Clause_FN_substring_after a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-substring-after" ;
+    cov:clauseTitle "substring-after"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-substring-after substring-after"@en .
+
+xpath:Clause_FN_substring a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-substring" ;
+    cov:clauseTitle "substring"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-substring substring"@en .
+
+xpath:Clause_FN_string_length a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-string-length" ;
+    cov:clauseTitle "string-length"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-string-length string-length"@en .
+
+xpath:Clause_FN_normalize_space a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-normalize-space" ;
+    cov:clauseTitle "normalize-space"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-normalize-space normalize-space"@en .
+
+xpath:Clause_FN_translate a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-translate" ;
+    cov:clauseTitle "translate"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-translate translate"@en .
+
+xpath:Clause_FN_boolean a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-boolean" ;
+    cov:clauseTitle "boolean"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-boolean boolean"@en .
+
+xpath:Clause_FN_not a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-not" ;
+    cov:clauseTitle "not"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-not not"@en .
+
+xpath:Clause_FN_true a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-true" ;
+    cov:clauseTitle "true"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-true true"@en .
+
+xpath:Clause_FN_false a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-false" ;
+    cov:clauseTitle "false"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-false false"@en .
+
+xpath:Clause_FN_lang a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-lang" ;
+    cov:clauseTitle "lang"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-lang lang"@en .
+
+xpath:Clause_FN_number a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-number" ;
+    cov:clauseTitle "number"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-number number"@en .
+
+xpath:Clause_FN_sum a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-sum" ;
+    cov:clauseTitle "sum"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-sum sum"@en .
+
+xpath:Clause_FN_floor a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-floor" ;
+    cov:clauseTitle "floor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-floor floor"@en .
+
+xpath:Clause_FN_ceiling a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-ceiling" ;
+    cov:clauseTitle "ceiling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-ceiling ceiling"@en .
+
+xpath:Clause_FN_round a cov:Clause ;
+    cov:parentClause xpath:Clause_4 ;
+    cov:clauseNumber "FN-round" ;
+    cov:clauseTitle "round"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "FN-round round"@en .
+
+xpath:Clause_ERR_20000929_4_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_4_2 ;
+    cov:clauseNumber "ERR-20000929-4.2" ;
+    cov:clauseTitle "Erratum 29 September 2000, 4.2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-4.2 Erratum 29 September 2000, 4.2"@en .
+
+xpath:Clause_ERR_20000929_4_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_4_4 ;
+    cov:clauseNumber "ERR-20000929-4.4" ;
+    cov:clauseTitle "Erratum 29 September 2000, 4.4"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-4.4 Erratum 29 September 2000, 4.4"@en .
+
+xpath:Clause_5_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.0" ;
+    cov:clauseTitle "Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.0 Data Model"@en .
+
+xpath:Clause_5_docorder a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5-docorder" ;
+    cov:clauseTitle "Document order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5-docorder Document order"@en .
+
+xpath:Clause_5_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Root Node"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Root Node"@en .
+
+xpath:Clause_5_2_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_5_2 ;
+    cov:clauseNumber "5.2.0" ;
+    cov:clauseTitle "Element Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.0 Element Nodes"@en .
+
+xpath:Clause_5_2_sv a cov:Clause ;
+    cov:parentClause xpath:Clause_5_2 ;
+    cov:clauseNumber "5.2-sv" ;
+    cov:clauseTitle "Element and root string-value"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2-sv Element and root string-value"@en .
+
+xpath:Clause_5_2_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_5_2 ;
+    cov:clauseNumber "5.2.1" ;
+    cov:clauseTitle "Unique IDs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2.1 Unique IDs"@en .
+
+xpath:Clause_5_3 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "Attribute Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3 Attribute Nodes"@en .
+
+xpath:Clause_5_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Namespace Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 Namespace Nodes"@en .
+
+xpath:Clause_5_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "Processing Instruction Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5 Processing Instruction Nodes"@en .
+
+xpath:Clause_5_6 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "Comment Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6 Comment Nodes"@en .
+
+xpath:Clause_5_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "Text Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7 Text Nodes"@en .
+
+xpath:Clause_5_adjacent_text a cov:Clause ;
+    cov:parentClause xpath:Clause_5_7 ;
+    cov:clauseNumber "5-adjacent-text" ;
+    cov:clauseTitle "Adjacent text"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "5-adjacent-text Adjacent text"@en .
+
+xpath:Clause_ERR_20000929_5 a cov:Clause ;
+    cov:parentClause xpath:Clause_5 ;
+    cov:clauseNumber "ERR-20000929-5" ;
+    cov:clauseTitle "Erratum 29 September 2000, 5"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-5 Erratum 29 September 2000, 5"@en .
+
+xpath:Clause_ERR_20000929_5_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_5_7 ;
+    cov:clauseNumber "ERR-20000929-5.7" ;
+    cov:clauseTitle "Erratum 29 September 2000, 5.7"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20000929-5.7 Erratum 29 September 2000, 5.7"@en .
+
+xpath:Clause_ERR_20051102_5_4 a cov:Clause ;
+    cov:parentClause xpath:Clause_5_4 ;
+    cov:clauseNumber "ERR-20051102-5.4" ;
+    cov:clauseTitle "Erratum 2 November 2005, 5.4"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20051102-5.4 Erratum 2 November 2005, 5.4"@en .
+
+xpath:Clause_6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "6 Conformance"@en .
+
+xpath:Clause_A_0 a cov:Clause ;
+    cov:parentClause xpath:Clause_A ;
+    cov:clauseNumber "A.0" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "A.0 References"@en .
+
+xpath:Clause_A_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Normative References"@en .
+
+xpath:Clause_A_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Other References"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Other References"@en .
+
+xpath:Clause_ERR_20011101_A_2 a cov:Clause ;
+    cov:parentClause xpath:Clause_A_2 ;
+    cov:clauseNumber "ERR-20011101-A.2" ;
+    cov:clauseTitle "Erratum 1 November 2001, A.2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20011101-A.2 Erratum 1 November 2001, A.2"@en .
+
+xpath:Clause_ERR_20051102_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_1 ;
+    cov:clauseNumber "ERR-20051102-1" ;
+    cov:clauseTitle "Erratum 2 November 2005, 1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20051102-1 Erratum 2 November 2005, 1"@en .
+
+xpath:Clause_ERR_20051102_3_7 a cov:Clause ;
+    cov:parentClause xpath:Clause_3_7 ;
+    cov:clauseNumber "ERR-20051102-3.7" ;
+    cov:clauseTitle "Erratum 2 November 2005, 3.7"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20051102-3.7 Erratum 2 November 2005, 3.7"@en .
+
+xpath:Clause_ERR_20051102_A_1 a cov:Clause ;
+    cov:parentClause xpath:Clause_A_1 ;
+    cov:clauseNumber "ERR-20051102-A.1" ;
+    cov:clauseTitle "Erratum 2 November 2005, A.1"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20051102-A.1 Erratum 2 November 2005, A.1"@en .
+
+xpath:Clause_STATUS_2016 a cov:Clause ;
+    cov:clauseNumber "STATUS-2016" ;
+    cov:clauseTitle "Status update October 2016"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P6" ;
+    cov:isLeaf true ;
+    rdfs:label "STATUS-2016 Status update October 2016"@en .
+
+xpath:Clause_B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "XML Information Set Mapping"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    rdfs:label "B XML Information Set Mapping"@en .
+
+xpath:Clause_ERR_20011101_B a cov:Clause ;
+    cov:parentClause xpath:Clause_B ;
+    cov:clauseNumber "ERR-20011101-B" ;
+    cov:clauseTitle "Erratum 1 November 2001, B"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P7" ;
+    cov:isLeaf true ;
+    rdfs:label "ERR-20011101-B Erratum 1 November 2001, B"@en .
+

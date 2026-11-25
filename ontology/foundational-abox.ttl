@@ -1,0 +1,64 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    dc:title "gUFO-XPath 1.0 foundational example"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        A node-set that is not an ordered sequence, and a NaN that is not
+        numerically equal to itself. The default namespace binding is not
+        used by an unprefixed name test.
+    """@en .
+
+xpath:exNodeSet a xpath:NodeSet ;
+    rdfs:label "example node-set"@en .
+
+xpath:exOrdered a xpath:OrderedSequence ;
+    rdfs:label "rejected ordered sequence"@en .
+
+xpath:positiveOne a xpath:NumberValue ;
+    xpath:numericEqual xpath:positiveOne ;
+    rdfs:label "positive one"@en .
+
+xpath:nan a xpath:NumberValue ;
+    rdfs:label "NaN"@en .
+
+xpath:positiveZero a xpath:NumberValue ;
+    rdfs:label "positive zero"@en .
+
+xpath:negativeZero a xpath:NumberValue ;
+    owl:differentFrom xpath:positiveZero ;
+    rdfs:label "negative zero"@en .
+
+xpath:negativeOne a xpath:NumberValue ;
+    rdfs:label "negative one"@en .
+
+xpath:oneHalf a xpath:NumberValue ;
+    rdfs:label "one half"@en .
+
+xpath:justUnderOne a xpath:NumberValue ;
+    rdfs:label "a number in the open interval from zero to one"@en .
+
+xpath:positiveInfinity a xpath:NumberValue ;
+    rdfs:label "positive infinity"@en .
+
+xpath:negativeInfinity a xpath:NumberValue ;
+    owl:differentFrom xpath:positiveInfinity ;
+    rdfs:label "negative infinity"@en .
+
+xpath:exDefaultBinding a xpath:ExpressionNamespaceBinding ;
+    xpath:bindingPrefix "" ;
+    xpath:bindingUri "http://example.com/ns" ;
+    rdfs:label "default namespace binding in the expression context"@en .
+
+xpath:exUnprefixed a xpath:ExpandedName ;
+    xpath:localPart "para" ;
+    rdfs:label "expanded-name of an unprefixed name test"@en .
+
+xpath:exImpl a xpath:XPathImplementation ;
+    rdfs:label "example implementation"@en .

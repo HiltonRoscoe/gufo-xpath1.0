@@ -1,0 +1,113 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+# Human- and machine-readable competency-question catalog for Phase 3. The
+# executable form of these questions (CqSpec records) lives in
+# ExpressionsGateTest; this file is the authoritative catalog (question,
+# SPARQL, expected answer) for review and the LLM ground-truth use case. It is
+# a documentation artifact, not part of the reasoned OWL ontology.
+<https://hiltonroscoe.com/ns/gufo/xpath10#expressions-cq> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 Phase 3 Competency Questions"@en ;
+    dct:created "2026-11-19"^^xsd:date .
+
+# CQ-catalog support constructs (plain OWL; not gUFO-mapped — see policy).
+xpath:CompetencyQuestion a owl:Class ;
+    rdfs:label "Competency Question"@en ;
+    rdfs:comment "A competency question for the ontology, with its SPARQL form and expected answer."@en .
+
+xpath:sparqlQuery a owl:AnnotationProperty ;
+    rdfs:label "SPARQL query"@en ;
+    rdfs:comment "The executable SPARQL form of a competency question."@en .
+
+xpath:expectedAnswer a owl:AnnotationProperty ;
+    rdfs:label "expected answer"@en ;
+    rdfs:comment "The expected answer to a competency question (a true/false statement for ASK, or an expected row count for SELECT)."@en .
+
+xpath:CQ-primary-is-expr a xpath:CompetencyQuestion ;
+    rdfs:label "primary-is-expr"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:PrimaryExpr rdfs:subClassOf* xpath:Expr }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-location-path-is-path-expr a xpath:CompetencyQuestion ;
+    rdfs:label "location-path-is-path-expr"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:LocationPath rdfs:subClassOf xpath:PathExpr }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-filter-is-not-a-location-path a xpath:CompetencyQuestion ;
+    rdfs:label "filter-is-not-a-location-path"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ASK WHERE { xpath:FilterExpr rdfs:subClassOf xpath:LocationPath }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-literal-denotes-a-string a xpath:CompetencyQuestion ;
+    rdfs:label "literal-denotes-a-string"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exLiteralHi xpath:denotes xpath:exStringHi }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-literal-is-not-a-string-value a xpath:CompetencyQuestion ;
+    rdfs:label "literal-is-not-a-string-value"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exLiteralHi a xpath:StringValue }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-stars-differ a xpath:CompetencyQuestion ;
+    rdfs:label "stars-differ"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ASK WHERE { xpath:exStarOp owl:sameAs xpath:exStarWildcard }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-prefixed-function-name-is-qname a xpath:CompetencyQuestion ;
+    rdfs:label "prefixed-function-name-is-qname"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exPrefixedFn a xpath:QName }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-prefixed-function-name-is-not-ncname a xpath:CompetencyQuestion ;
+    rdfs:label "prefixed-function-name-is-not-ncname"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exPrefixedFn a xpath:NCName }
+""" ;
+    xpath:expectedAnswer "0" .
+
+xpath:CQ-negation-of-zero-is-negative-zero a xpath:CompetencyQuestion ;
+    rdfs:label "negation-of-zero-is-negative-zero"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:negativeZero }
+""" ;
+    xpath:expectedAnswer "1" .
+
+xpath:CQ-negation-of-zero-is-not-positive-zero a xpath:CompetencyQuestion ;
+    rdfs:label "negation-of-zero-is-not-positive-zero"@en ;
+    xpath:sparqlQuery """
+PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:positiveZero }
+""" ;
+    xpath:expectedAnswer "0" .

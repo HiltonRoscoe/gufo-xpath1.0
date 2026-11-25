@@ -1,0 +1,176 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#functions> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#expressions> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XPath 1.0 core functions"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 4. Section 4. The core library is twenty-seven functions.
+        Does not import gUFO-XML or gUFO-XMLNS. Every implementation
+        supports this library. boolean() is false for NaN, for both
+        signed zeros, for an empty node-set, and for a zero-length string.
+        Node-set equality is existential over string-values, not node
+        identity. round halves toward positive infinity. The empty-string
+        second argument and the floor and ceiling special cases are the
+        29 September 2000 errata. An empty node-set is not given a sum
+        here, because the recommendation does not state one.
+    """@en .
+
+xpath:CoreFunction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        xpath:fn_last xpath:fn_position xpath:fn_count xpath:fn_id
+        xpath:fn_local_name xpath:fn_namespace_uri xpath:fn_name
+        xpath:fn_string xpath:fn_concat xpath:fn_starts_with xpath:fn_contains
+        xpath:fn_substring_before xpath:fn_substring_after xpath:fn_substring
+        xpath:fn_string_length xpath:fn_normalize_space xpath:fn_translate
+        xpath:fn_boolean xpath:fn_not xpath:fn_true xpath:fn_false xpath:fn_lang
+        xpath:fn_number xpath:fn_sum xpath:fn_floor xpath:fn_ceiling xpath:fn_round
+    ) ] ;
+    rdfs:label "Core function"@en ;
+    skos:definition "One of the twenty-seven functions every implementation provides. A host may add further functions."@en ;
+    cov:clauseNumber "4.0" .
+
+xpath:NodeSetFunction a owl:Class ;
+    rdfs:subClassOf xpath:CoreFunction ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        xpath:fn_last xpath:fn_position xpath:fn_count xpath:fn_id
+        xpath:fn_local_name xpath:fn_namespace_uri xpath:fn_name
+    ) ] ;
+    rdfs:label "Node-set function"@en ;
+    skos:definition "A core function whose specification is grouped with the node-set functions: last, position, count, id, local-name, namespace-uri, and name."@en ;
+    cov:clauseNumber "4.1" .
+
+xpath:StringFunction a owl:Class ;
+    rdfs:subClassOf xpath:CoreFunction ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        xpath:fn_string xpath:fn_concat xpath:fn_starts_with xpath:fn_contains
+        xpath:fn_substring_before xpath:fn_substring_after xpath:fn_substring
+        xpath:fn_string_length xpath:fn_normalize_space xpath:fn_translate
+    ) ] ;
+    rdfs:label "String function"@en ;
+    skos:definition "A core function grouped with the string functions. string() is also the conversion used by other functions."@en ;
+    cov:clauseNumber "4.2" .
+
+xpath:BooleanFunction a owl:Class ;
+    rdfs:subClassOf xpath:CoreFunction ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        xpath:fn_boolean xpath:fn_not xpath:fn_true xpath:fn_false xpath:fn_lang
+    ) ] ;
+    rdfs:label "Boolean function"@en ;
+    skos:definition "A core function grouped with the boolean functions. lang uses the context node's xml:lang or the nearest ancestor's, including a sublanguage match."@en ;
+    cov:clauseNumber "4.3" .
+
+xpath:NumberFunction a owl:Class ;
+    rdfs:subClassOf xpath:CoreFunction ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf (
+        xpath:fn_number xpath:fn_sum xpath:fn_floor xpath:fn_ceiling xpath:fn_round
+    ) ] ;
+    rdfs:label "Number function"@en ;
+    skos:definition "A core function grouped with the number functions. sum converts each node's string-value with number(). round halves toward positive infinity."@en ;
+    cov:clauseNumber "4.4" .
+
+xpath:coreLibrary a xpath:FunctionLibrary ;
+    rdfs:label "core function library"@en ;
+    cov:clauseNumber "4.0" .
+
+xpath:supportsLibrary a owl:ObjectProperty ;
+    rdfs:label "supports library"@en ;
+    skos:definition "An implementation supports a function library. Section 1 requires the core library."@en ;
+    rdfs:domain xpath:XPathImplementation ;
+    rdfs:range xpath:FunctionLibrary ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "4.0" .
+
+xpath:calls a owl:ObjectProperty ;
+    rdfs:label "calls"@en ;
+    rdfs:domain xpath:FunctionCall ;
+    rdfs:range xpath:CoreFunction ;
+    cov:clauseNumber "3.2" .
+
+xpath:argNodeSet a owl:ObjectProperty ;
+    rdfs:label "argument node-set"@en ;
+    rdfs:domain xpath:FunctionCall ;
+    rdfs:range xpath:NodeSet ;
+    cov:clauseNumber "4.1" .
+
+xpath:secondArgument a owl:DatatypeProperty ;
+    rdfs:label "second argument"@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4.2" .
+
+xpath:stringResult a owl:DatatypeProperty ;
+    rdfs:label "string result"@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "4.2" .
+
+xpath:nodeSetEqual a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "node-set equality"@en ;
+    skos:definition "Two node-sets compare equal when some member of one has the same string-value as some member of the other. Equality is not node identity."@en ;
+    rdfs:domain xpath:NodeSet ;
+    rdfs:range xpath:NodeSet ;
+    cov:clauseNumber "3.4" .
+
+xpath:fn_last a xpath:NodeSetFunction ; rdfs:label "last"@en ; cov:clauseNumber "FN-last" .
+xpath:fn_position a xpath:NodeSetFunction ; rdfs:label "position"@en ; cov:clauseNumber "FN-position" .
+xpath:fn_count a xpath:NodeSetFunction ; rdfs:label "count"@en ; cov:clauseNumber "FN-count" .
+xpath:fn_id a xpath:NodeSetFunction ; rdfs:label "id"@en ; cov:clauseNumber "FN-id" ;
+    skos:definition "Returns elements by unique id. A node-set argument is the union of the results for each node. Any other argument is converted to a string and split on whitespace."@en .
+xpath:fn_local_name a xpath:NodeSetFunction ; rdfs:label "local-name"@en ; cov:clauseNumber "FN-local-name" .
+xpath:fn_namespace_uri a xpath:NodeSetFunction ; rdfs:label "namespace-uri"@en ; cov:clauseNumber "FN-namespace-uri" .
+xpath:fn_name a xpath:NodeSetFunction ; rdfs:label "name"@en ; cov:clauseNumber "FN-name" .
+xpath:fn_string a xpath:StringFunction ; rdfs:label "string"@en ; cov:clauseNumber "FN-string" .
+xpath:fn_concat a xpath:StringFunction ; rdfs:label "concat"@en ; cov:clauseNumber "FN-concat" .
+xpath:fn_starts_with a xpath:StringFunction ; rdfs:label "starts-with"@en ; cov:clauseNumber "FN-starts-with" ; cov:clauseNumber "ERR-20000929-4.2" .
+xpath:fn_contains a xpath:StringFunction ; rdfs:label "contains"@en ; cov:clauseNumber "FN-contains" ; cov:clauseNumber "ERR-20000929-4.2" .
+xpath:fn_substring_before a xpath:StringFunction ; rdfs:label "substring-before"@en ; cov:clauseNumber "FN-substring-before" ; cov:clauseNumber "ERR-20000929-4.2" .
+xpath:fn_substring_after a xpath:StringFunction ; rdfs:label "substring-after"@en ; cov:clauseNumber "FN-substring-after" ; cov:clauseNumber "ERR-20000929-4.2" .
+xpath:fn_substring a xpath:StringFunction ; rdfs:label "substring"@en ; cov:clauseNumber "FN-substring" .
+xpath:fn_string_length a xpath:StringFunction ; rdfs:label "string-length"@en ; cov:clauseNumber "FN-string-length" .
+xpath:fn_normalize_space a xpath:StringFunction ; rdfs:label "normalize-space"@en ; cov:clauseNumber "FN-normalize-space" .
+xpath:fn_translate a xpath:StringFunction ; rdfs:label "translate"@en ; cov:clauseNumber "FN-translate" .
+xpath:fn_boolean a xpath:BooleanFunction ; rdfs:label "boolean"@en ; cov:clauseNumber "FN-boolean" ;
+    skos:definition "A number is true when it is not positive zero, negative zero, or NaN. A node-set is true when it is non-empty. A string is true when its length is not zero."@en .
+xpath:fn_not a xpath:BooleanFunction ; rdfs:label "not"@en ; cov:clauseNumber "FN-not" .
+xpath:fn_true a xpath:BooleanFunction ; rdfs:label "true"@en ; cov:clauseNumber "FN-true" .
+xpath:fn_false a xpath:BooleanFunction ; rdfs:label "false"@en ; cov:clauseNumber "FN-false" .
+xpath:fn_lang a xpath:BooleanFunction ; rdfs:label "lang"@en ; cov:clauseNumber "FN-lang" ;
+    skos:definition "True when the context node's language, from its own xml:lang or the nearest ancestor's, equals the argument or is a sublanguage of it."@en .
+xpath:fn_number a xpath:NumberFunction ; rdfs:label "number"@en ; cov:clauseNumber "FN-number" .
+xpath:fn_sum a xpath:NumberFunction ; rdfs:label "sum"@en ; cov:clauseNumber "FN-sum" ;
+    skos:definition "The sum of the numbers produced by converting each node in the argument node-set with number()."@en .
+xpath:fn_floor a xpath:NumberFunction ; rdfs:label "floor"@en ; cov:clauseNumber "FN-floor" ; cov:clauseNumber "ERR-20000929-4.4" .
+xpath:fn_ceiling a xpath:NumberFunction ; rdfs:label "ceiling"@en ; cov:clauseNumber "FN-ceiling" ; cov:clauseNumber "ERR-20000929-4.4" .
+xpath:fn_round a xpath:NumberFunction ; rdfs:label "round"@en ; cov:clauseNumber "FN-round" ;
+    skos:definition "The integer closest to the argument. A tie goes toward positive infinity. NaN, the infinities, and the signed zeros are preserved. A number greater than -0.5 and less than zero rounds to negative zero."@en .
+
+xpath:Erratum_20000929_4_2 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 4.2"@en ;
+    skos:definition "An empty second argument makes starts-with and contains return true, substring-before return the empty string, and substring-after return the first argument."@en ;
+    cov:clauseNumber "ERR-20000929-4.2" .
+
+xpath:Erratum_20000929_4_4 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 4.4"@en ;
+    skos:definition "floor and ceiling preserve NaN, the infinities, and the signed zeros. floor of a number in (0, 1) is positive zero. ceiling of a number in (-1, 0) is negative zero."@en ;
+    cov:clauseNumber "ERR-20000929-4.4" .
+
+[] a owl:AllDifferent ;
+    owl:members (
+        xpath:fn_last xpath:fn_position xpath:fn_count xpath:fn_id
+        xpath:fn_local_name xpath:fn_namespace_uri xpath:fn_name
+        xpath:fn_string xpath:fn_concat xpath:fn_starts_with xpath:fn_contains
+        xpath:fn_substring_before xpath:fn_substring_after xpath:fn_substring
+        xpath:fn_string_length xpath:fn_normalize_space xpath:fn_translate
+        xpath:fn_boolean xpath:fn_not xpath:fn_true xpath:fn_false xpath:fn_lang
+        xpath:fn_number xpath:fn_sum xpath:fn_floor xpath:fn_ceiling xpath:fn_round
+    ) .

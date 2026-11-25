@@ -1,0 +1,283 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XPath 1.0 foundational alignment"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 1 spine for XPath 1.0, W3C Recommendation 16 November 1999.
+        Errata through 2 November 2005 amend this recommendation.
+        The October 2016 status note ends maintenance and does not amend
+        the language. Definitions are original wording.
+
+        REFERENCE DECISIONS, fixed before the axioms below.
+        This module imports gUFO and the markup middle ontology.
+        It does not import XML, XMLNS, or SGML.
+
+        1. XML document (appendix A cites the 10 February 1998 XML 1.0
+           recommendation; gUFO-XML models the Fifth Edition).
+           Related, different identity. xpath:SourceDocument is a new IRI.
+           It is not a subclass of xml1:Document. The 2 November 2005
+           erratum lets a host follow XML 1.1 lexical rules, and an XML 1.1
+           document is not a Fifth Edition document. Alignment is
+           xpath:alignsWith in ontology/alignment-xml.ttl.
+
+        2. Element, attribute, comment, processing instruction, text.
+           Related, different identity. XPath nodes are the data-model
+           tree, not surface syntax. The document element node has a
+           parent (the root node). xml1:RootElement has no parent, so
+           an element node is not a subclass of xml1:Element. Namespace
+           declarations are not attribute nodes. CDATA sections are not
+           a node kind. Alignment only, in ontology/alignment-xml.ttl.
+
+        3. Expanded-name, QName, NCName (appendix A cites Namespaces in
+           XML, 14 January 1999). gUFO-XMLNS models the Third Edition of
+           8 December 2009 and publishes xmlns:ExpandedName, xmlns:QName,
+           and xmlns:NCName. Related, different identity. New IRIs here.
+           Not a subclass and not an import. The xmlns QName and NCName
+           classes specialize xml1:Name, and the 2 November 2005 erratum
+           lets a host use Namespaces in XML 1.1 lexical rules, so an
+           XPath name is not a Fifth Edition XML name. The xmlns
+           expanded-name requires one namespace-slot individual and one
+           local-name individual. Here the local part is a string, and a
+           null namespace URI is the absence of xpath:namespaceUri.
+           Unprefixed name tests do not use the default namespace. The
+           29 September 2000 erratum makes a relative namespace name
+           implementation-dependent. xpath:modeledBy points at
+           https://hiltonroscoe.com/ns/gufo/xmlns#. Namespace nodes are not
+           namespace declarations and are not shared between elements.
+
+        4. The XPath data model is owned here (section 5). XSLT and
+           XPointer cite it; they are not imported. The XML Information
+           Set is a non-normative mapping in appendix B. This ontology
+           does not own infoset item classes.
+
+        5. gUFO 1.0.0 has no UFO-C categories. The XPath language is an
+           abstract individual type under markup:FormalLanguage. The
+           recommendation is a SubKind of markup:Recommendation and defines
+           that language. A host specification is the publication role
+           markup:HostSpecification. An implementation is software, a Kind
+           of object, and is not a host specification.
+
+        TYPE/TOKEN. There is no schema powertype. An expanded-name is a
+        pair, not an element type. Node is a gufo:Category because tree
+        nodes are objects and qualifier nodes (attributes, namespaces)
+        are aspects: one rigid non-sortal over two kinds. The seven node
+        kinds are declared in the data-model module.
+    """@en .
+
+cov:clauseNumber a owl:AnnotationProperty ;
+    rdfs:label "clause number"@en ;
+    rdfs:comment "Factual reference to a section, production, function, or erratum of XPath 1.0."@en .
+
+xpath:tokenName a owl:AnnotationProperty ;
+    rdfs:label "token name"@en ;
+    rdfs:comment "Factual grammar-symbol or function name."@en .
+
+xpath:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quote"@en ;
+    rdfs:comment "Development-only quote slot. Never used in committed files."@en .
+
+xpath:modeledBy a owl:AnnotationProperty ;
+    rdfs:label "modeled by"@en ;
+    rdfs:comment "Points at another ontology that models a cited edition. Not an import."@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Section 1. The language and the four value types.
+# ---------------------------------------------------------------------------
+
+xpath:XPathLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XPath language"@en ;
+    skos:definition "The language that addresses parts of an XML document by expressions over a tree of nodes, and that also computes booleans, numbers, and strings. A host specification supplies the conformance criteria for an implementation."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Abstract individual type under markup:FormalLanguage. Not a Kind of object. The recommendation defines an instance of this class; the class itself is not that instance."@en .
+
+xpath:Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Expression"@en ;
+    skos:definition "The primary syntactic construct. Evaluating an expression yields a node-set, a boolean, a number, or a string, relative to an evaluation context."@en ;
+    cov:clauseNumber "1" .
+
+xpath:Node a owl:Class , gufo:Category ;
+    rdfs:label "Node"@en ;
+    skos:definition "A rigid category of the seven data-model node kinds. Tree nodes are objects. Attribute nodes and namespace nodes are aspects of an element. The category does not import an XML element class."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Spec-specific. Not a subclass of xml1:Element. The seven kinds are in the data-model module."@en .
+
+xpath:ExpandedName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Expanded-name"@en ;
+    skos:definition "A pair of a local part and a namespace URI. The namespace URI may be null. This is not a Fifth Edition element type and not a namespace declaration."@en ;
+    cov:clauseNumber "1" ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+xpath:localPart a owl:DatatypeProperty ;
+    rdfs:label "local part"@en ;
+    skos:definition "The local part of an expanded-name."@en ;
+    rdfs:domain xpath:ExpandedName ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "1" .
+
+xpath:namespaceUri a owl:DatatypeProperty ;
+    rdfs:label "namespace URI"@en ;
+    skos:definition "The namespace URI of an expanded-name, when it is not null. Absence of this property is the null namespace URI."@en ;
+    rdfs:domain xpath:ExpandedName ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "1" .
+
+xpath:NodeSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Node-set"@en ;
+    skos:definition "An unordered collection of nodes with no duplicates. It is not an ordered sequence."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "3.3" ;
+    owl:disjointWith xpath:OrderedSequence .
+
+xpath:OrderedSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Ordered sequence"@en ;
+    skos:definition "A rejected reading of a node-set in which members have a sequence position. XPath 1.0 node-sets are unordered. Document order is a property of nodes in a tree, not of membership in a node-set."@en ;
+    cov:clauseNumber "1" .
+
+xpath:BooleanValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xpath:NodeSet ;
+    rdfs:label "Boolean"@en ;
+    skos:definition "One of the two truth values, true or false."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "3.4" .
+
+xpath:NumberValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xpath:NodeSet , xpath:BooleanValue ;
+    rdfs:label "Number"@en ;
+    skos:definition "An IEEE 754 double-precision value, including NaN, the infinities, and the signed zeros."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "3.5" .
+
+xpath:StringValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith xpath:NodeSet , xpath:BooleanValue , xpath:NumberValue ;
+    rdfs:label "String"@en ;
+    skos:definition "A sequence of UCS characters."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "3.6" .
+
+xpath:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    skos:definition "Membership of a node in a node-set. Membership is unordered."@en ;
+    rdfs:domain xpath:NodeSet ;
+    rdfs:range xpath:Node ;
+    cov:clauseNumber "3.3" .
+
+xpath:EvaluationContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "Evaluation context"@en ;
+    skos:definition "The context node, a context position and a context size, the variable bindings, the function library, and the namespace bindings in scope for the expression. The position is a positive integer and is at most the size."@en ;
+    cov:clauseNumber "1" .
+
+xpath:contextNode a owl:ObjectProperty ;
+    rdfs:label "context node"@en ;
+    rdfs:domain xpath:EvaluationContext ;
+    rdfs:range xpath:Node ;
+    cov:clauseNumber "1" .
+
+xpath:contextPosition a owl:DatatypeProperty ;
+    rdfs:label "context position"@en ;
+    rdfs:domain xpath:EvaluationContext ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "2.4" .
+
+xpath:contextSize a owl:DatatypeProperty ;
+    rdfs:label "context size"@en ;
+    rdfs:domain xpath:EvaluationContext ;
+    rdfs:range xsd:integer ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "2.4" .
+
+xpath:ExpressionNamespaceBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Expression namespace binding"@en ;
+    skos:definition "A prefix-to-namespace-URI pair in the expression context. It is not a namespace node of an element. An unprefixed name test does not use the default binding."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "2.3" ;
+    owl:disjointWith xpath:Node .
+
+xpath:bindingPrefix a owl:DatatypeProperty ;
+    rdfs:label "binding prefix"@en ;
+    rdfs:domain xpath:ExpressionNamespaceBinding ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "1" .
+
+xpath:bindingUri a owl:DatatypeProperty ;
+    rdfs:label "binding URI"@en ;
+    rdfs:domain xpath:ExpressionNamespaceBinding ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "1" .
+
+xpath:hasBinding a owl:ObjectProperty ;
+    rdfs:label "has binding"@en ;
+    rdfs:domain xpath:EvaluationContext ;
+    rdfs:range xpath:ExpressionNamespaceBinding ;
+    cov:clauseNumber "1" .
+
+xpath:VariableBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Variable binding"@en ;
+    skos:definition "A mapping from a variable name to a value. The value is one of the four types, or a host-defined type."@en ;
+    cov:clauseNumber "1" ;
+    cov:clauseNumber "3.1" .
+
+xpath:FunctionLibrary a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "Function library"@en ;
+    skos:definition "A mapping from function names to functions. Every implementation supports the core library. A host may add functions."@en ;
+    cov:clauseNumber "1" .
+
+xpath:XPathImplementation a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "XPath implementation"@en ;
+    skos:definition "Software that evaluates expressions. Section 1 requires it to support the core function library. Section 6 does not turn that requirement into an independent conformance test."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "gUFO 1.0.0 has no UFO-C category. This class specializes gufo:Object."@en .
+
+xpath:EvaluationError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "Evaluation error"@en ;
+    skos:definition "A situation in which expression evaluation has no result defined by this recommendation, such as a prefixed name with no binding in the expression context."@en ;
+    cov:clauseNumber "2.3" .
+
+xpath:UnboundPrefix a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xpath:EvaluationError ;
+    rdfs:label "Unbound prefix"@en ;
+    skos:definition "The error of expanding a QName whose prefix has no namespace binding in the expression context."@en ;
+    cov:clauseNumber "2.3" .
+
+xpath:numericEqual a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:label "numerically equal"@en ;
+    skos:definition "IEEE equality of two numbers. It does not hold between NaN and itself."@en ;
+    rdfs:domain xpath:NumberValue ;
+    rdfs:range xpath:NumberValue ;
+    cov:clauseNumber "3.5" .
+
+xpath:SourceDocument a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Source document"@en ;
+    skos:definition "The XML document a tree is built from. It must be namespace-conformant under the lexical regime the implementation chose. It is not itself the root node."@en ;
+    cov:clauseNumber "5.0" ;
+    owl:disjointWith xpath:Node ;
+    rdfs:comment "Aligned with xml1:Document in the alignment module. Not a subclass."@en .

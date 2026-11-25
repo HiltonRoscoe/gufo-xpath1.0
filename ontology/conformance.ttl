@@ -1,0 +1,220 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#data-model> , <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XPath 1.0 conformance and references"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 6. Section 6 and appendix A. Does not import gUFO-XML or
+        gUFO-XMLNS. Section 6 defines no conformance criteria for an
+        implementation by itself. XSLT and XPointer are host specifications.
+        Errata through 2 November 2005 amend the 16 November 1999
+        recommendation. The October 2016 status update ends maintenance
+        and does not amend the language. The 1998 XML recommendation and
+        the 1999 Namespaces recommendation are citations. gUFO-XML models
+        the Fifth Edition and gUFO-XMLNS models the Third Edition of
+        8 December 2009, so both citations use modeledBy and not a subclass.
+        Erratum and Recommendation are declared in the data-model module
+        and are not redeclared here.
+    """@en .
+
+xpath:HostSpecification a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:equivalentClass markup:HostSpecification ;
+    owl:disjointWith xpath:XPathImplementation ;
+    rdfs:label "Host specification"@en ;
+    skos:definition "A specification that uses XPath and states how an implementation conforms. XSLT and XPointer are host specifications."@en ;
+    cov:clauseNumber "6" ;
+    rdfs:comment "The host-specification role of a publication. Not a Kind. Disjoint from an implementation, which is software."@en .
+
+xpath:HostSpecifiedConformance a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "Host-specified conformance"@en ;
+    skos:definition "Conformance criteria given by a host specification. This recommendation does not turn an XPath implementation into such a situation by itself."@en ;
+    cov:clauseNumber "6" .
+
+xpath:specifiesHost a owl:ObjectProperty ;
+    rdfs:label "specifies host conformance"@en ;
+    rdfs:domain xpath:HostSpecification ;
+    rdfs:range xpath:HostSpecifiedConformance ;
+    cov:clauseNumber "6" .
+
+xpath:definesIndependentConformance a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "defines independent conformance"@en ;
+    skos:definition "True when this recommendation states conformance criteria for an implementation that has no host. XPath 1.0 does not."@en ;
+    rdfs:domain xpath:Recommendation ;
+    rdfs:range xsd:boolean ;
+    cov:clauseNumber "6" .
+
+xpath:ReferencedDocument a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:equivalentClass markup:ReferencedPublication ;
+    rdfs:label "Referenced document"@en ;
+    skos:definition "A document cited by the recommendation or by an erratum."@en ;
+    cov:clauseNumber "A.0" ;
+    rdfs:comment "The cited-publication role. Not a Kind. The asserted superclass is the publication Kind."@en .
+
+xpath:NormativeReference a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    rdfs:label "Normative reference"@en ;
+    skos:definition "A reference the recommendation requires. The 1.1 lexical documents are normative only when the host chooses that regime."@en ;
+    cov:clauseNumber "A.1" ;
+    rdfs:comment "A role of the publication Kind. Not a SubKind of the referenced-publication role."@en .
+
+xpath:OtherReference a owl:Class , gufo:Role ;
+    rdfs:subClassOf markup:NormativePublication ;
+    owl:disjointWith xpath:NormativeReference ;
+    rdfs:label "Other reference"@en ;
+    skos:definition "A non-normative reference."@en ;
+    cov:clauseNumber "A.2" ;
+    rdfs:comment "A role of the publication Kind. Direct superclass is not another role."@en .
+
+xpath:citationUri a owl:DatatypeProperty ;
+    rdfs:label "citation URI"@en ;
+    rdfs:domain xpath:ReferencedDocument ;
+    rdfs:range xsd:anyURI ;
+    cov:clauseNumber "A.1" .
+
+xpath:chosenUnder a owl:ObjectProperty ;
+    rdfs:label "chosen under"@en ;
+    skos:definition "The lexical regime in which a reference is the one the host follows."@en ;
+    rdfs:domain xpath:ReferencedDocument ;
+    rdfs:range xpath:LexicalRegime ;
+    cov:clauseNumber "ERR-20051102-A.1" .
+
+xpath:StatusUpdate a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "Status update"@en ;
+    skos:definition "A status banner on the technical report page. It is not an erratum and it does not amend the language."@en ;
+    cov:clauseNumber "STATUS-2016" ;
+    rdfs:comment "gUFO 1.0.0 has no UFO-C category. This class specializes gufo:Object."@en .
+
+xpath:updatesStatusOf a owl:ObjectProperty ;
+    rdfs:label "updates status of"@en ;
+    rdfs:domain xpath:StatusUpdate ;
+    rdfs:range xpath:Recommendation ;
+    cov:clauseNumber "STATUS-2016" .
+
+xpath:xpath10Language a xpath:XPathLanguage ;
+    rdfs:label "XPath 1.0 language"@en ;
+    skos:definition "The rule-set stated by the XPath 1.0 recommendation. A change of rules would be a different abstract individual."@en ;
+    cov:clauseNumber "1" .
+
+xpath:xpath10 a xpath:Recommendation , markup:Recommendation ;
+    markup:defines xpath:xpath10Language ;
+    xpath:definesIndependentConformance false ;
+    rdfs:label "XPath 1.0, 16 November 1999"@en ;
+    skos:definition "The W3C Recommendation of 16 November 1999. Errata through 2 November 2005 amend it. The October 2016 status update does not."@en ;
+    cov:clauseNumber "A.0" .
+
+xpath:xsltHost a xpath:HostSpecification ;
+    rdfs:label "XSLT"@en ;
+    cov:clauseNumber "6" .
+
+xpath:xpointerHost a xpath:HostSpecification ;
+    rdfs:label "XPointer"@en ;
+    cov:clauseNumber "6" .
+
+xpath:xsltConformance a xpath:HostSpecifiedConformance ;
+    rdfs:label "XSLT conformance"@en .
+xpath:xpointerConformance a xpath:HostSpecifiedConformance ;
+    rdfs:label "XPointer conformance"@en .
+xpath:xsltHost xpath:specifiesHost xpath:xsltConformance .
+xpath:xpointerHost xpath:specifiesHost xpath:xpointerConformance .
+
+xpath:Status_2016 a xpath:StatusUpdate ;
+    xpath:updatesStatusOf xpath:xpath10 ;
+    rdfs:label "Status update of October 2016"@en ;
+    skos:definition "Maintenance of this recommendation has stopped. Reported errors will not be corrected further. This banner does not amend the language."@en ;
+    cov:clauseNumber "STATUS-2016" .
+
+xpath:refIeee754 a xpath:NormativeReference ;
+    xpath:citationUri "https://standards.ieee.org/standard/754-1985.html"^^xsd:anyURI ;
+    rdfs:label "IEEE 754-1985"@en ;
+    cov:clauseNumber "A.1" .
+xpath:refRfc2396 a xpath:NormativeReference ;
+    xpath:citationUri "https://www.rfc-editor.org/rfc/rfc2396"^^xsd:anyURI ;
+    rdfs:label "RFC 2396"@en ;
+    cov:clauseNumber "A.1" .
+xpath:refXml1998 a xpath:NormativeReference ;
+    xpath:citationUri "http://www.w3.org/TR/1998/REC-xml-19980210"^^xsd:anyURI ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:label "XML 1.0, 10 February 1998"@en ;
+    skos:definition "The XML recommendation cited by XPath 1.0. gUFO-XML models the Fifth Edition, which is a different edition, so this citation is not a subclass."@en ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseNumber "ERR-20051102-1" .
+xpath:refXmlns1999 a xpath:NormativeReference ;
+    xpath:citationUri "http://www.w3.org/TR/REC-xml-names"^^xsd:anyURI ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML, 14 January 1999"@en ;
+    skos:definition "The Namespaces recommendation cited by XPath 1.0. A later edition, when published as gUFO-XMLNS, is not imported."@en ;
+    cov:clauseNumber "A.1" .
+xpath:refXml11 a xpath:NormativeReference ;
+    xpath:citationUri "http://www.w3.org/TR/xml11/"^^xsd:anyURI ;
+    xpath:chosenUnder xpath:regimeXml11 ;
+    rdfs:label "XML 1.1"@en ;
+    skos:definition "An optional lexical reference. The host may follow it instead of the 1998 XML recommendation."@en ;
+    cov:clauseNumber "ERR-20051102-A.1" .
+xpath:refXmlns11 a xpath:NormativeReference ;
+    xpath:citationUri "http://www.w3.org/TR/xml-names11/"^^xsd:anyURI ;
+    xpath:chosenUnder xpath:regimeXml11 ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:label "Namespaces in XML 1.1"@en ;
+    cov:clauseNumber "ERR-20051102-A.1" .
+
+xpath:refCharmod a xpath:OtherReference ; rdfs:label "Character Model"@en ; cov:clauseNumber "A.2" .
+xpath:refDom a xpath:OtherReference ; rdfs:label "DOM Level 1"@en ; cov:clauseNumber "A.2" .
+xpath:refJls a xpath:OtherReference ; rdfs:label "Java Language Specification"@en ; cov:clauseNumber "A.2" .
+xpath:refIso10646 a xpath:OtherReference ; rdfs:label "ISO/IEC 10646-1:1993"@en ; cov:clauseNumber "A.2" .
+xpath:refTei a xpath:OtherReference ; rdfs:label "TEI Guidelines"@en ; cov:clauseNumber "A.2" .
+xpath:refUnicode a xpath:OtherReference ; rdfs:label "Unicode"@en ; cov:clauseNumber "A.2" .
+xpath:refXinfo a xpath:OtherReference ;
+    xpath:citationUri "http://www.w3.org/TR/xml-infoset"^^xsd:anyURI ;
+    rdfs:label "XML Information Set"@en ;
+    skos:definition "The 1 November 2001 erratum cites the Information Set recommendation in place of the earlier working draft. This ontology does not own infoset item classes."@en ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseNumber "ERR-20011101-A.2" .
+xpath:refXptr a xpath:OtherReference ; rdfs:label "XPointer"@en ; cov:clauseNumber "A.2" .
+xpath:refXql a xpath:OtherReference ; rdfs:label "XQL"@en ; cov:clauseNumber "A.2" .
+xpath:refXslt a xpath:OtherReference ;
+    xpath:citationUri "http://www.w3.org/TR/xslt"^^xsd:anyURI ;
+    rdfs:label "XSLT"@en ;
+    cov:clauseNumber "A.2" .
+
+xpath:Erratum_20011101_A_2 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 1 November 2001, appendix A.2"@en ;
+    skos:definition "The information-set citation points at the recommendation rather than the working draft."@en ;
+    cov:clauseNumber "ERR-20011101-A.2" .
+
+xpath:Erratum_20051102_A_1 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 2 November 2005, appendix A.1"@en ;
+    skos:definition "Adds XML 1.1 and Namespaces in XML 1.1 as the references used when the host chooses that lexical regime."@en ;
+    cov:clauseNumber "ERR-20051102-A.1" .
+
+xpath:Erratum_20000929_2_2 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_2_5 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_3_5 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_3_7 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_4_2 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_4_4 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_5 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20000929_5_7 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20051102_5_4 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20051102_1 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20051102_3_7 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20011101_A_2 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20051102_A_1 xpath:amends xpath:xpath10 ; xpath:inForce true .
+xpath:Erratum_20011101_B xpath:amends xpath:xpath10 ; xpath:inForce true .
+

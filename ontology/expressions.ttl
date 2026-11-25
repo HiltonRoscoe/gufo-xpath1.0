@@ -1,0 +1,327 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#expressions> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath10#location> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-XPath 1.0 expressions"@en ;
+    dct:created "2026-11-19"^^xsd:date ;
+    rdfs:comment """
+        Phase 3. Section 3 and productions 14-39. Imports location paths.
+        Does not import gUFO-XML or gUFO-XMLNS. QName, NCName, and the
+        XML whitespace production S are cited. The subclass chain follows
+        language inclusion: a primary expression is a filter expression,
+        a path expression, a union expression, and so on up to Expr.
+        A location path is a path expression and is not a filter expression.
+        A numeric token denotes a number and is not itself a number value.
+        The multiply operator is not the name-test wildcard. Errata of
+        29 September 2000 fix unary minus, the sign of * and div, where
+        whitespace may occur, and the function-name bullet (QName, not NCName).
+        IEEE 754 tables stay recorded. The longest-match lexer stays recorded.
+    """@en .
+
+# --- language inclusion -----------------------------------------------------
+
+xpath:Expr a owl:Class ;
+    rdfs:subClassOf xpath:Expression ;
+    rdfs:label "Expr"@en ;
+    skos:definition "The top expression production. Every operator expression, path, and primary is an Expr."@en ;
+    cov:clauseNumber "3.0" ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseNumber "NT-14" ;
+    xpath:tokenName "Expr" .
+
+xpath:OrExpr a owl:Class ;
+    rdfs:subClassOf xpath:Expr ;
+    rdfs:label "Or expression"@en ;
+    skos:definition "An and-expression, or an or-expression combined with another by 'or'."@en ;
+    cov:clauseNumber "NT-21" ;
+    xpath:tokenName "OrExpr" .
+
+xpath:AndExpr a owl:Class ;
+    rdfs:subClassOf xpath:OrExpr ;
+    rdfs:label "And expression"@en ;
+    skos:definition "An equality expression, or an and-expression combined with another by 'and'."@en ;
+    cov:clauseNumber "NT-22" ;
+    xpath:tokenName "AndExpr" .
+
+xpath:EqualityExpr a owl:Class ;
+    rdfs:subClassOf xpath:AndExpr ;
+    rdfs:label "Equality expression"@en ;
+    skos:definition "A relational expression, or an equality expression compared with '=' or '!='."@en ;
+    cov:clauseNumber "NT-23" ;
+    xpath:tokenName "EqualityExpr" .
+
+xpath:RelationalExpr a owl:Class ;
+    rdfs:subClassOf xpath:EqualityExpr ;
+    rdfs:label "Relational expression"@en ;
+    skos:definition "An additive expression, or a relational expression compared with a relational operator."@en ;
+    cov:clauseNumber "NT-24" ;
+    xpath:tokenName "RelationalExpr" .
+
+xpath:AdditiveExpr a owl:Class ;
+    rdfs:subClassOf xpath:RelationalExpr ;
+    rdfs:label "Additive expression"@en ;
+    skos:definition "A multiplicative expression, or an additive expression combined by '+' or '-'."@en ;
+    cov:clauseNumber "NT-25" ;
+    xpath:tokenName "AdditiveExpr" .
+
+xpath:MultiplicativeExpr a owl:Class ;
+    rdfs:subClassOf xpath:AdditiveExpr ;
+    rdfs:label "Multiplicative expression"@en ;
+    skos:definition "A unary expression, or a multiplicative expression combined by '*', 'div', or 'mod'."@en ;
+    cov:clauseNumber "NT-26" ;
+    xpath:tokenName "MultiplicativeExpr" .
+
+xpath:UnaryExpr a owl:Class ;
+    rdfs:subClassOf xpath:MultiplicativeExpr ;
+    rdfs:label "Unary expression"@en ;
+    skos:definition "A union expression, or the negation of a unary expression. Negation of zero is negative zero."@en ;
+    cov:clauseNumber "NT-27" ;
+    cov:clauseNumber "ERR-20000929-3.5" ;
+    xpath:tokenName "UnaryExpr" .
+
+xpath:UnionExpr a owl:Class ;
+    rdfs:subClassOf xpath:UnaryExpr ;
+    rdfs:label "Union expression"@en ;
+    skos:definition "A path expression, or a union of path expressions. The operator is '|'."@en ;
+    cov:clauseNumber "NT-18" ;
+    xpath:tokenName "UnionExpr" .
+
+xpath:PathExpr a owl:Class ;
+    rdfs:subClassOf xpath:UnionExpr ;
+    rdfs:label "Path expression"@en ;
+    skos:definition "A location path, a filter expression, or a filter expression followed by a location path."@en ;
+    cov:clauseNumber "NT-19" ;
+    xpath:tokenName "PathExpr" .
+
+xpath:LocationPath rdfs:subClassOf xpath:PathExpr .
+
+xpath:FilterExpr a owl:Class ;
+    rdfs:subClassOf xpath:PathExpr ;
+    owl:disjointWith xpath:LocationPath ;
+    rdfs:label "Filter expression"@en ;
+    skos:definition "A primary expression, or a filter expression with a predicate. It is not a location path."@en ;
+    cov:clauseNumber "NT-20" ;
+    xpath:tokenName "FilterExpr" .
+
+xpath:PrimaryExpr a owl:Class ;
+    rdfs:subClassOf xpath:FilterExpr ;
+    rdfs:label "Primary expression"@en ;
+    skos:definition "A variable reference, a parenthesized expression, a literal, a number, or a function call."@en ;
+    cov:clauseNumber "NT-15" ;
+    xpath:tokenName "PrimaryExpr" .
+
+xpath:PredicateExpr rdfs:subClassOf xpath:Expr .
+
+# --- calls, variables, literals, numbers ------------------------------------
+
+xpath:VariableReference a owl:Class ;
+    rdfs:subClassOf xpath:PrimaryExpr ;
+    rdfs:label "Variable reference"@en ;
+    skos:definition "A reference to a variable bound in the evaluation context."@en ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseNumber "NT-36" ;
+    xpath:tokenName "VariableReference" .
+
+xpath:FunctionCall a owl:Class ;
+    rdfs:subClassOf xpath:PrimaryExpr ;
+    rdfs:label "Function call"@en ;
+    skos:definition "A function name and its arguments. The name is a QName that is not a node-type keyword."@en ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseNumber "NT-16" ;
+    xpath:tokenName "FunctionCall" .
+
+xpath:Argument a owl:Class ;
+    rdfs:subClassOf xpath:Expr ;
+    rdfs:label "Argument"@en ;
+    skos:definition "An expression passed to a function call."@en ;
+    cov:clauseNumber "NT-17" ;
+    xpath:tokenName "Argument" .
+
+xpath:Literal a owl:Class ;
+    rdfs:subClassOf xpath:PrimaryExpr ;
+    owl:disjointWith xpath:StringValue ;
+    rdfs:label "Literal"@en ;
+    skos:definition "A quoted string token. It denotes a string value and is not itself that value."@en ;
+    cov:clauseNumber "NT-29" ;
+    xpath:tokenName "Literal" .
+
+xpath:Number a owl:Class ;
+    rdfs:subClassOf xpath:PrimaryExpr ;
+    owl:disjointWith xpath:NumberValue , xpath:Literal ;
+    rdfs:label "Number token"@en ;
+    skos:definition "A numeric token. It denotes an IEEE 754 number and is not itself that number."@en ;
+    cov:clauseNumber "NT-30" ;
+    xpath:tokenName "Number" .
+
+xpath:Digits a owl:Class ;
+    rdfs:subClassOf xpath:Expression ;
+    rdfs:label "Digits"@en ;
+    skos:definition "A run of digit characters inside a number token."@en ;
+    cov:clauseNumber "NT-31" ;
+    xpath:tokenName "Digits" .
+
+xpath:denotes a owl:ObjectProperty ;
+    rdfs:label "denotes"@en ;
+    skos:definition "Relates a literal or number token to the value it stands for."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath:Literal xpath:Number ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( xpath:StringValue xpath:NumberValue ) ] ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseNumber "3.6" .
+
+# --- names cited from Namespaces in XML, 14 January 1999 --------------------
+
+xpath:QName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "QName"@en ;
+    skos:definition "A qualified name, prefixed or not, as cited from the 14 January 1999 Namespaces recommendation. It is not a subclass of the Third Edition QName, because that class specializes an XML 1.0 name and a host may choose Namespaces in XML 1.1."@en ;
+    cov:clauseNumber "3.7" ;
+    xpath:tokenName "QName" ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+xpath:NCName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "NCName"@en ;
+    skos:definition "A name with no colon, cited from the 1999 Namespaces recommendation. A function name may be a prefixed QName, so it is not limited to NCName."@en ;
+    cov:clauseNumber "3.7" ;
+    xpath:tokenName "NCName" ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+
+xpath:PrefixedQName a owl:Class ;
+    rdfs:subClassOf xpath:QName ;
+    owl:disjointWith xpath:NCName ;
+    rdfs:label "Prefixed QName"@en ;
+    skos:definition "A QName with a prefix and a local part. It is not an NCName."@en ;
+    cov:clauseNumber "ERR-20000929-3.7" .
+
+xpath:FunctionName a owl:Class ;
+    rdfs:subClassOf xpath:QName ;
+    owl:disjointWith xpath:NodeTypeName ;
+    rdfs:label "Function name"@en ;
+    skos:definition "A QName that is not one of the node-type keywords. The 29 September 2000 erratum states the lexical bullet in terms of QName, not NCName."@en ;
+    cov:clauseNumber "NT-35" ;
+    cov:clauseNumber "ERR-20000929-3.7" ;
+    xpath:tokenName "FunctionName" .
+
+xpath:NodeType a owl:Class ;
+    owl:equivalentClass xpath:NodeTypeName ;
+    rdfs:label "Node type"@en ;
+    skos:definition "One of the keywords comment, text, processing-instruction, and node."@en ;
+    cov:clauseNumber "NT-38" ;
+    xpath:tokenName "NodeType" .
+
+# --- operators --------------------------------------------------------------
+
+xpath:Operator a owl:Class ;
+    rdfs:subClassOf xpath:Expression ;
+    rdfs:label "Operator"@en ;
+    skos:definition "An operator token, including symbolic operators and operator names."@en ;
+    cov:clauseNumber "NT-32" ;
+    xpath:tokenName "Operator" .
+
+xpath:OperatorName a owl:Class ;
+    rdfs:subClassOf xpath:Operator ;
+    rdfs:label "Operator name"@en ;
+    skos:definition "The operator names and, or, mod, and div."@en ;
+    cov:clauseNumber "NT-33" ;
+    xpath:tokenName "OperatorName" .
+
+xpath:MultiplyOperator a owl:Class ;
+    rdfs:subClassOf xpath:Operator ;
+    owl:disjointWith xpath:NameTest , xpath:OperatorName ;
+    rdfs:label "Multiply operator"@en ;
+    skos:definition "The '*' operator. It is not the name-test wildcard. When the product is not NaN, it is positive if and only if both operands have the same sign."@en ;
+    cov:clauseNumber "NT-34" ;
+    cov:clauseNumber "ERR-20000929-3.5" ;
+    xpath:tokenName "MultiplyOperator" .
+
+xpath:leftOperand a owl:ObjectProperty ;
+    rdfs:label "left operand"@en ;
+    rdfs:domain xpath:Expr ;
+    rdfs:range xpath:Expr ;
+    cov:clauseNumber "3.5" .
+
+xpath:rightOperand a owl:ObjectProperty ;
+    rdfs:label "right operand"@en ;
+    rdfs:domain xpath:Expr ;
+    rdfs:range xpath:Expr ;
+    cov:clauseNumber "3.5" .
+
+xpath:operandValue a owl:ObjectProperty ;
+    rdfs:label "operand value"@en ;
+    skos:definition "A number value used as an operand in a stated arithmetic case. The value is not an expression token."@en ;
+    rdfs:domain xpath:Expr ;
+    rdfs:range xpath:NumberValue ;
+    cov:clauseNumber "3.5" .
+
+xpath:hasResult a owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    skos:definition "The value an expression evaluates to in a stated case."@en ;
+    rdfs:domain xpath:Expr ;
+    cov:clauseNumber "3.5" .
+
+xpath:sameSign a owl:DatatypeProperty ;
+    rdfs:label "same sign"@en ;
+    skos:definition "True when two numeric operands have the same sign."@en ;
+    rdfs:range xsd:boolean ;
+    cov:clauseNumber "ERR-20000929-3.5" .
+
+xpath:resultPositive a owl:DatatypeProperty ;
+    rdfs:label "result positive"@en ;
+    skos:definition "True when a product or quotient is positive. Not used when the result is NaN."@en ;
+    rdfs:range xsd:boolean ;
+    cov:clauseNumber "ERR-20000929-3.5" .
+
+# --- lexical structure ------------------------------------------------------
+
+xpath:ExprToken a owl:Class ;
+    rdfs:subClassOf xpath:Expression ;
+    rdfs:label "Expression token"@en ;
+    skos:definition "A lexical token of an expression."@en ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseNumber "NT-28" ;
+    xpath:tokenName "ExprToken" .
+
+xpath:ExprWhitespace a owl:Class ;
+    rdfs:subClassOf xpath:Expression ;
+    rdfs:subClassOf [ a owl:Restriction ;
+        owl:onProperty xpath:occursInsideToken ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
+    rdfs:label "Expression whitespace"@en ;
+    skos:definition "Whitespace that may be placed before or after an expression token and not inside one. It follows the S production of the cited XML recommendation under the host's lexical regime. The errata page's replacement sentence is garbled; this is that rule."@en ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseNumber "NT-39" ;
+    cov:clauseNumber "ERR-20000929-3.7" ;
+    xpath:tokenName "ExprWhitespace" ;
+    xpath:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+
+xpath:occursInsideToken a owl:ObjectProperty ;
+    rdfs:label "occurs inside token"@en ;
+    skos:definition "Would place whitespace in the middle of a token. Expression whitespace has none."@en ;
+    rdfs:domain xpath:ExprWhitespace ;
+    rdfs:range xpath:ExprToken ;
+    cov:clauseNumber "ERR-20000929-3.7" .
+
+xpath:tokenText a owl:DatatypeProperty ;
+    rdfs:label "token text"@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "3.7" .
+
+xpath:Erratum_20000929_3_5 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 3.5"@en ;
+    skos:definition "Unary minus is negation, and -0 is negative zero. Multiplication and division follow IEEE 754. A non-NaN result is positive if and only if both operands have the same sign."@en ;
+    cov:clauseNumber "ERR-20000929-3.5" .
+
+xpath:Erratum_20000929_3_7 a xpath:Erratum ;
+    xpath:inForce true ;
+    rdfs:label "Erratum 29 September 2000, section 3.7"@en ;
+    skos:definition "Expression whitespace may be added before or after a token, not inside one. The function-name lexical bullet refers to QName, not NCName."@en ;
+    cov:clauseNumber "ERR-20000929-3.7" .

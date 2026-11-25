@@ -1,0 +1,743 @@
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#coverage> a owl:Ontology ;
+    dc:title "gUFO-XPath 1.0 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+
+xpath:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#XPathLanguage> ;
+    rdfs:label "1 coverage"@en .
+
+xpath:Coverage-2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#LocationPath> ;
+    rdfs:label "2.0 coverage"@en .
+
+xpath:Coverage-2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Step> ;
+    rdfs:label "2.1 coverage"@en .
+
+xpath:Coverage-2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Axis> ;
+    rdfs:label "2.2 coverage"@en .
+
+xpath:Coverage-2_2_partition a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2-partition" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The five-way split into ancestors, descendants, preceding, following, and self is defined only relative to a context node, and it ignores attribute and namespace nodes. The thirteen axes are the encoded enumeration. One OWL partition of the document would freeze a single context node into the terminology." ;
+    rdfs:label "2.2-partition coverage"@en .
+
+xpath:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NodeTest> ;
+    rdfs:label "2.3 coverage"@en .
+
+xpath:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Predicate> ;
+    rdfs:label "2.4 coverage"@en .
+
+xpath:Coverage-2_4_position a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4-position" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ContextPositionShape> ;
+    rdfs:label "2.4-position coverage"@en .
+
+xpath:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedStep> ;
+    rdfs:label "2.5 coverage"@en .
+
+xpath:Coverage-NT_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#LocationPath> ;
+    rdfs:label "NT-1 coverage"@en .
+
+xpath:Coverage-NT_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath> ;
+    rdfs:label "NT-2 coverage"@en .
+
+xpath:Coverage-NT_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath> ;
+    rdfs:label "NT-3 coverage"@en .
+
+xpath:Coverage-NT_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Step> ;
+    rdfs:label "NT-4 coverage"@en .
+
+xpath:Coverage-NT_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AxisSpecifier> ;
+    rdfs:label "NT-5 coverage"@en .
+
+xpath:Coverage-NT_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Axis> ;
+    rdfs:label "NT-6 coverage"@en .
+
+xpath:Coverage-NT_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NodeTest> ;
+    rdfs:label "NT-7 coverage"@en .
+
+xpath:Coverage-NT_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-8" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Predicate> ;
+    rdfs:label "NT-8 coverage"@en .
+
+xpath:Coverage-NT_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-9" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#PredicateExpr> ;
+    rdfs:label "NT-9 coverage"@en .
+
+xpath:Coverage-NT_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-10" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedAbsoluteLocationPath> ;
+    rdfs:label "NT-10 coverage"@en .
+
+xpath:Coverage-NT_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-11" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedRelativeLocationPath> ;
+    rdfs:label "NT-11 coverage"@en .
+
+xpath:Coverage-NT_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-12" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedStep> ;
+    rdfs:label "NT-12 coverage"@en .
+
+xpath:Coverage-NT_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-13" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedAxisSpecifier> ;
+    rdfs:label "NT-13 coverage"@en .
+
+xpath:Coverage-ERR_20000929_2_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_2_2> ;
+    rdfs:label "ERR-20000929-2.2 coverage"@en .
+
+xpath:Coverage-ERR_20000929_2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_2_5> ;
+    rdfs:label "ERR-20000929-2.5 coverage"@en .
+
+xpath:Coverage-3_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Expr> ;
+    rdfs:label "3.0 coverage"@en .
+
+xpath:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Expr> ;
+    rdfs:label "3.1 coverage"@en .
+
+xpath:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall> ;
+    rdfs:label "3.2 coverage"@en .
+
+xpath:Coverage-3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NodeSet> ;
+    rdfs:label "3.3 coverage"@en .
+
+xpath:Coverage-3_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue> ;
+    rdfs:label "3.4 coverage"@en .
+
+xpath:Coverage-3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue> ;
+    rdfs:label "3.5 coverage"@en .
+
+xpath:Coverage-3_5_ieee a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5-ieee" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The IEEE 754-1985 operation tables, including the full treatment of signed zero, infinities, and NaN, are an external arithmetic. The number type, the operators, NaN inequality, signed zero, unary negation, and the sign rule for multiplication and division are encoded. The operation tables themselves are not re-axiomatized." ;
+    rdfs:label "3.5-ieee coverage"@en .
+
+xpath:Coverage-3_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#StringValue> ;
+    rdfs:label "3.6 coverage"@en .
+
+xpath:Coverage-3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken> ;
+    rdfs:label "3.7 coverage"@en .
+
+xpath:Coverage-3_7_lex a cov:ClauseCoverage ;
+    cov:clauseNumber "3.7-lex" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Longest-match tokenization and the context-sensitive choice among the multiply operator, a name-test wildcard, and a QName that is a function name depend on the token stream. The token classes and the separation of those two stars are encoded. A lexer is not an OWL theory." ;
+    rdfs:label "3.7-lex coverage"@en .
+
+xpath:Coverage-NT_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-14" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Expr> ;
+    rdfs:label "NT-14 coverage"@en .
+
+xpath:Coverage-NT_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-15" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#PrimaryExpr> ;
+    rdfs:label "NT-15 coverage"@en .
+
+xpath:Coverage-NT_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-16" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall> ;
+    rdfs:label "NT-16 coverage"@en .
+
+xpath:Coverage-NT_17 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-17" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Argument> ;
+    rdfs:label "NT-17 coverage"@en .
+
+xpath:Coverage-NT_18 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-18" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr> ;
+    rdfs:label "NT-18 coverage"@en .
+
+xpath:Coverage-NT_19 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-19" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr> ;
+    rdfs:label "NT-19 coverage"@en .
+
+xpath:Coverage-NT_20 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-20" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr> ;
+    rdfs:label "NT-20 coverage"@en .
+
+xpath:Coverage-NT_21 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-21" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr> ;
+    rdfs:label "NT-21 coverage"@en .
+
+xpath:Coverage-NT_22 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-22" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr> ;
+    rdfs:label "NT-22 coverage"@en .
+
+xpath:Coverage-NT_23 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-23" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#EqualityExpr> ;
+    rdfs:label "NT-23 coverage"@en .
+
+xpath:Coverage-NT_24 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-24" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#RelationalExpr> ;
+    rdfs:label "NT-24 coverage"@en .
+
+xpath:Coverage-NT_25 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-25" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AdditiveExpr> ;
+    rdfs:label "NT-25 coverage"@en .
+
+xpath:Coverage-NT_26 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-26" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#MultiplicativeExpr> ;
+    rdfs:label "NT-26 coverage"@en .
+
+xpath:Coverage-NT_27 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-27" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#UnaryExpr> ;
+    rdfs:label "NT-27 coverage"@en .
+
+xpath:Coverage-NT_28 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-28" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken> ;
+    rdfs:label "NT-28 coverage"@en .
+
+xpath:Coverage-NT_29 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-29" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Literal> ;
+    rdfs:label "NT-29 coverage"@en .
+
+xpath:Coverage-NT_30 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-30" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Number> ;
+    rdfs:label "NT-30 coverage"@en .
+
+xpath:Coverage-NT_31 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-31" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Digits> ;
+    rdfs:label "NT-31 coverage"@en .
+
+xpath:Coverage-NT_32 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-32" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Operator> ;
+    rdfs:label "NT-32 coverage"@en .
+
+xpath:Coverage-NT_33 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-33" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#OperatorName> ;
+    rdfs:label "NT-33 coverage"@en .
+
+xpath:Coverage-NT_34 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-34" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#MultiplyOperator> ;
+    rdfs:label "NT-34 coverage"@en .
+
+xpath:Coverage-NT_35 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-35" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#FunctionName> ;
+    rdfs:label "NT-35 coverage"@en .
+
+xpath:Coverage-NT_36 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-36" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference> ;
+    rdfs:label "NT-36 coverage"@en .
+
+xpath:Coverage-NT_37 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-37" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NameTest> ;
+    rdfs:label "NT-37 coverage"@en .
+
+xpath:Coverage-NT_38 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-38" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NodeType> ;
+    rdfs:label "NT-38 coverage"@en .
+
+xpath:Coverage-NT_39 a cov:ClauseCoverage ;
+    cov:clauseNumber "NT-39" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ExprWhitespace> ;
+    rdfs:label "NT-39 coverage"@en .
+
+xpath:Coverage-ERR_20000929_3_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_3_5> ;
+    rdfs:label "ERR-20000929-3.5 coverage"@en .
+
+xpath:Coverage-ERR_20000929_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_3_7> ;
+    rdfs:label "ERR-20000929-3.7 coverage"@en .
+
+xpath:Coverage-4_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#CoreFunction> ;
+    rdfs:label "4.0 coverage"@en .
+
+xpath:Coverage-4_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NodeSetFunction> ;
+    rdfs:label "4.1 coverage"@en .
+
+xpath:Coverage-4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#StringFunction> ;
+    rdfs:label "4.2 coverage"@en .
+
+xpath:Coverage-4_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#BooleanFunction> ;
+    rdfs:label "4.3 coverage"@en .
+
+xpath:Coverage-4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NumberFunction> ;
+    rdfs:label "4.4 coverage"@en .
+
+xpath:Coverage-FN_last a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-last" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_last> ;
+    rdfs:label "FN-last coverage"@en .
+
+xpath:Coverage-FN_position a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-position" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_position> ;
+    rdfs:label "FN-position coverage"@en .
+
+xpath:Coverage-FN_count a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-count" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_count> ;
+    rdfs:label "FN-count coverage"@en .
+
+xpath:Coverage-FN_id a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-id" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_id> ;
+    rdfs:label "FN-id coverage"@en .
+
+xpath:Coverage-FN_local_name a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-local-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_local_name> ;
+    rdfs:label "FN-local-name coverage"@en .
+
+xpath:Coverage-FN_namespace_uri a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-namespace-uri" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_namespace_uri> ;
+    rdfs:label "FN-namespace-uri coverage"@en .
+
+xpath:Coverage-FN_name a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_name> ;
+    rdfs:label "FN-name coverage"@en .
+
+xpath:Coverage-FN_string a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-string" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_string> ;
+    rdfs:label "FN-string coverage"@en .
+
+xpath:Coverage-FN_concat a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-concat" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_concat> ;
+    rdfs:label "FN-concat coverage"@en .
+
+xpath:Coverage-FN_starts_with a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-starts-with" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_starts_with> ;
+    rdfs:label "FN-starts-with coverage"@en .
+
+xpath:Coverage-FN_contains a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-contains" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_contains> ;
+    rdfs:label "FN-contains coverage"@en .
+
+xpath:Coverage-FN_substring_before a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-substring-before" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_substring_before> ;
+    rdfs:label "FN-substring-before coverage"@en .
+
+xpath:Coverage-FN_substring_after a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-substring-after" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_substring_after> ;
+    rdfs:label "FN-substring-after coverage"@en .
+
+xpath:Coverage-FN_substring a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-substring" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_substring> ;
+    rdfs:label "FN-substring coverage"@en .
+
+xpath:Coverage-FN_string_length a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-string-length" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_string_length> ;
+    rdfs:label "FN-string-length coverage"@en .
+
+xpath:Coverage-FN_normalize_space a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-normalize-space" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_normalize_space> ;
+    rdfs:label "FN-normalize-space coverage"@en .
+
+xpath:Coverage-FN_translate a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-translate" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_translate> ;
+    rdfs:label "FN-translate coverage"@en .
+
+xpath:Coverage-FN_boolean a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-boolean" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_boolean> ;
+    rdfs:label "FN-boolean coverage"@en .
+
+xpath:Coverage-FN_not a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-not" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_not> ;
+    rdfs:label "FN-not coverage"@en .
+
+xpath:Coverage-FN_true a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-true" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_true> ;
+    rdfs:label "FN-true coverage"@en .
+
+xpath:Coverage-FN_false a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-false" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_false> ;
+    rdfs:label "FN-false coverage"@en .
+
+xpath:Coverage-FN_lang a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-lang" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy <https://hiltonroscoe.com/ns/gufo/xpath10#LangInheritanceShape> ;
+    rdfs:label "FN-lang coverage"@en .
+
+xpath:Coverage-FN_number a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-number" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_number> ;
+    rdfs:label "FN-number coverage"@en .
+
+xpath:Coverage-FN_sum a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-sum" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_sum> ;
+    rdfs:label "FN-sum coverage"@en .
+
+xpath:Coverage-FN_floor a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-floor" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_floor> ;
+    rdfs:label "FN-floor coverage"@en .
+
+xpath:Coverage-FN_ceiling a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-ceiling" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_ceiling> ;
+    rdfs:label "FN-ceiling coverage"@en .
+
+xpath:Coverage-FN_round a cov:ClauseCoverage ;
+    cov:clauseNumber "FN-round" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#fn_round> ;
+    rdfs:label "FN-round coverage"@en .
+
+xpath:Coverage-ERR_20000929_4_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_4_2> ;
+    rdfs:label "ERR-20000929-4.2 coverage"@en .
+
+xpath:Coverage-ERR_20000929_4_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-4.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_4_4> ;
+    rdfs:label "ERR-20000929-4.4 coverage"@en .
+
+xpath:Coverage-5_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Node> ;
+    rdfs:label "5.0 coverage"@en .
+
+xpath:Coverage-5_docorder a cov:ClauseCoverage ;
+    cov:clauseNumber "5-docorder" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy <https://hiltonroscoe.com/ns/gufo/xpath10#DocumentOrderShape> ;
+    rdfs:label "5-docorder coverage"@en .
+
+xpath:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#RootNode> ;
+    rdfs:label "5.1 coverage"@en .
+
+xpath:Coverage-5_2_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode> ;
+    rdfs:label "5.2.0 coverage"@en .
+
+xpath:Coverage-5_2_sv a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2-sv" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ElementStringValueShape> ;
+    rdfs:label "5.2-sv coverage"@en .
+
+xpath:Coverage-5_2_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#uniqueId> ;
+    rdfs:label "5.2.1 coverage"@en .
+
+xpath:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AttributeNode> ;
+    rdfs:label "5.3 coverage"@en .
+
+xpath:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode> ;
+    rdfs:label "5.4 coverage"@en .
+
+xpath:Coverage-5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ProcessingInstructionNode> ;
+    rdfs:label "5.5 coverage"@en .
+
+xpath:Coverage-5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#CommentNode> ;
+    rdfs:label "5.6 coverage"@en .
+
+xpath:Coverage-5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#TextNode> ;
+    rdfs:label "5.7 coverage"@en .
+
+xpath:Coverage-5_adjacent_text a cov:ClauseCoverage ;
+    cov:clauseNumber "5-adjacent-text" ;
+    cov:status "shacl-encoded" ;
+    cov:shaclValidatedBy <https://hiltonroscoe.com/ns/gufo/xpath10#AdjacentTextShape> ;
+    rdfs:label "5-adjacent-text coverage"@en .
+
+xpath:Coverage-ERR_20000929_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_5> ;
+    rdfs:label "ERR-20000929-5 coverage"@en .
+
+xpath:Coverage-ERR_20000929_5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20000929-5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20000929_5_7> ;
+    rdfs:label "ERR-20000929-5.7 coverage"@en .
+
+xpath:Coverage-ERR_20051102_5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20051102-5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20051102_5_4> ;
+    rdfs:label "ERR-20051102-5.4 coverage"@en .
+
+xpath:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#HostSpecifiedConformance> ;
+    rdfs:label "6 coverage"@en .
+
+xpath:Coverage-A_0 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.0" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#ReferencedDocument> ;
+    rdfs:label "A.0 coverage"@en .
+
+xpath:Coverage-A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#NormativeReference> ;
+    rdfs:label "A.1 coverage"@en .
+
+xpath:Coverage-A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#OtherReference> ;
+    rdfs:label "A.2 coverage"@en .
+
+xpath:Coverage-ERR_20011101_A_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20011101-A.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20011101_A_2> ;
+    rdfs:label "ERR-20011101-A.2 coverage"@en .
+
+xpath:Coverage-ERR_20051102_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20051102-1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20051102_1> ;
+    rdfs:label "ERR-20051102-1 coverage"@en .
+
+xpath:Coverage-ERR_20051102_3_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20051102-3.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20051102_3_7> ;
+    rdfs:label "ERR-20051102-3.7 coverage"@en .
+
+xpath:Coverage-ERR_20051102_A_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20051102-A.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20051102_A_1> ;
+    rdfs:label "ERR-20051102-A.1 coverage"@en .
+
+xpath:Coverage-STATUS_2016 a cov:ClauseCoverage ;
+    cov:clauseNumber "STATUS-2016" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Status_2016> ;
+    rdfs:label "STATUS-2016 coverage"@en .
+
+xpath:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#InfosetCorrespondence> ;
+    rdfs:label "B coverage"@en .
+
+xpath:Coverage-ERR_20011101_B a cov:ClauseCoverage ;
+    cov:clauseNumber "ERR-20011101-B" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xpath10#Erratum_20011101_B> ;
+    rdfs:label "ERR-20011101-B coverage"@en .
+

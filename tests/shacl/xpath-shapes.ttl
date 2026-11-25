@@ -1,0 +1,272 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+
+# Order, string-value, and language constraints that OWL 2 DL does not state.
+# Targets use the asserted graph. treeChild is asserted; treeParent is its inverse.
+
+xpath:ContextPositionShape a sh:NodeShape ;
+    sh:targetClass xpath:EvaluationContext ;
+    xpath:clauseNumber "2.4-position" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Context position must be an integer from 1 through the context size." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this xpath:contextPosition ?p ;
+                      xpath:contextSize ?s .
+                FILTER(?p < 1 || ?p > ?s)
+            }
+        """ ;
+    ] .
+
+xpath:DocumentOrderShape a sh:NodeShape ;
+    sh:targetClass xpath:ElementNode ;
+    xpath:clauseNumber "5-docorder" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Namespace nodes precede attribute nodes, which precede children." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                {
+                    ?ns xpath:qualifierOwner $this ;
+                        a xpath:NamespaceNode ;
+                        xpath:documentOrder ?ni .
+                    ?at xpath:qualifierOwner $this ;
+                        a xpath:AttributeNode ;
+                        xpath:documentOrder ?ai .
+                    FILTER(?ni >= ?ai)
+                }
+                UNION
+                {
+                    ?at xpath:qualifierOwner $this ;
+                        a xpath:AttributeNode ;
+                        xpath:documentOrder ?ai .
+                    $this xpath:treeChild ?ch .
+                    ?ch xpath:documentOrder ?ci .
+                    FILTER(?ai >= ?ci)
+                }
+                UNION
+                {
+                    ?ns xpath:qualifierOwner $this ;
+                        a xpath:NamespaceNode ;
+                        xpath:documentOrder ?ni .
+                    $this xpath:treeChild ?ch .
+                    ?ch xpath:documentOrder ?ci .
+                    FILTER(?ni >= ?ci)
+                }
+            }
+        """ ;
+    ] .
+
+xpath:ElementStringValueShape a sh:NodeShape ;
+    sh:targetClass xpath:ElementNode ;
+    sh:targetClass xpath:RootNode ;
+    xpath:clauseNumber "5.2-sv" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The string-value must be the descendant text nodes in document order, and nothing else." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                {
+                    $this xpath:stringValue ?sv .
+                    FILTER NOT EXISTS {
+                        $this xpath:treeChild+ ?t .
+                        ?t a xpath:TextNode .
+                    }
+                    FILTER(?sv != "")
+                }
+                UNION
+                {
+                    $this xpath:stringValue ?sv .
+                    $this xpath:treeChild+ ?t .
+                    ?t a xpath:TextNode ;
+                        xpath:stringValue ?tv ;
+                        xpath:documentOrder ?ord .
+                    FILTER NOT EXISTS {
+                        $this xpath:treeChild+ ?earlier .
+                        ?earlier a xpath:TextNode ;
+                                 xpath:documentOrder ?eo .
+                        FILTER(?eo < ?ord)
+                    }
+                    FILTER(!STRSTARTS(?sv, ?tv))
+                }
+                UNION
+                {
+                    $this xpath:stringValue ?sv .
+                    $this xpath:treeChild+ ?t .
+                    ?t a xpath:TextNode ;
+                        xpath:stringValue ?tv .
+                    FILTER(!CONTAINS(?sv, ?tv))
+                }
+                UNION
+                {
+                    SELECT $this WHERE {
+                        {
+                            SELECT $this (SUM(STRLEN(?tv)) AS ?total) (SAMPLE(?raw) AS ?joined) WHERE {
+                                $this xpath:stringValue ?raw .
+                                $this xpath:treeChild+ ?t .
+                                ?t a xpath:TextNode ;
+                                    xpath:stringValue ?tv .
+                            }
+                            GROUP BY $this
+                        }
+                        FILTER(STRLEN(?joined) != ?total)
+                    }
+                }
+            }
+        """ ;
+    ] .
+
+xpath:AdjacentTextShape a sh:NodeShape ;
+    sh:targetClass xpath:TreeNode ;
+    xpath:clauseNumber "5-adjacent-text" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Two text children must not be adjacent." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this xpath:treeChild ?t1, ?t2 .
+                ?t1 a xpath:TextNode ;
+                    xpath:documentOrder ?o1 .
+                ?t2 a xpath:TextNode ;
+                    xpath:documentOrder ?o2 .
+                FILTER(?o1 < ?o2)
+                FILTER NOT EXISTS {
+                    $this xpath:treeChild ?mid .
+                    ?mid xpath:documentOrder ?om .
+                    FILTER(?o1 < ?om && ?om < ?o2)
+                }
+            }
+        """ ;
+    ] .
+
+xpath:LangInheritanceShape a sh:NodeShape ;
+    sh:targetClass xpath:ElementNode ;
+    xpath:clauseNumber "FN-lang" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "In-scope language must be the element's own xml:lang, or the nearest ancestor's." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this a xpath:ElementNode ;
+                      xpath:inScopeLanguage ?got .
+                {
+                    ?attr xpath:qualifierOwner $this ;
+                          xpath:stringValue ?expected ;
+                          xpath:hasExpandedName ?en .
+                    ?en xpath:localPart "lang" ;
+                        xpath:namespaceUri "http://www.w3.org/XML/1998/namespace" .
+                }
+                UNION
+                {
+                    FILTER NOT EXISTS {
+                        ?own xpath:qualifierOwner $this ;
+                             xpath:hasExpandedName ?oe .
+                        ?oe xpath:localPart "lang" ;
+                            xpath:namespaceUri "http://www.w3.org/XML/1998/namespace" .
+                    }
+                    ?anc xpath:treeChild+ $this .
+                    ?attr xpath:qualifierOwner ?anc ;
+                          xpath:stringValue ?expected ;
+                          xpath:hasExpandedName ?en .
+                    ?en xpath:localPart "lang" ;
+                        xpath:namespaceUri "http://www.w3.org/XML/1998/namespace" .
+                    FILTER NOT EXISTS {
+                        ?mid xpath:treeChild+ $this .
+                        ?anc xpath:treeChild+ ?mid .
+                        ?closer xpath:qualifierOwner ?mid ;
+                                 xpath:hasExpandedName ?ce .
+                        ?ce xpath:localPart "lang" ;
+                            xpath:namespaceUri "http://www.w3.org/XML/1998/namespace" .
+                    }
+                }
+                FILTER(?got != ?expected)
+            }
+        """ ;
+    ] .
+
+xpath:ElementAcyclicityShape a sh:NodeShape ;
+    sh:targetClass xpath:TreeNode ;
+    xpath:clauseNumber "5.1" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A node must not be a descendant of itself." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE { $this xpath:treeChild+ $this . }
+        """ ;
+    ] .
+
+xpath:XmlPrefixNamespaceShape a sh:NodeShape ;
+    sh:targetClass xpath:ElementNode ;
+    xpath:clauseNumber "5.4" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Every element has its own namespace node for the xml prefix, with a null namespace URI on that node's expanded-name." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS {
+                    ?ns a xpath:NamespaceNode ;
+                        xpath:qualifierOwner $this ;
+                        xpath:stringValue "http://www.w3.org/XML/1998/namespace" ;
+                        xpath:hasExpandedName ?en .
+                    ?en xpath:localPart "xml" .
+                    FILTER NOT EXISTS { ?en xpath:namespaceUri ?any }
+                }
+            }
+        """ ;
+    ] .
+
+xpath:NamespaceNotSharedShape a sh:NodeShape ;
+    sh:targetClass xpath:NamespaceNode ;
+    xpath:clauseNumber "5.4" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A namespace node belongs to one element." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this xpath:qualifierOwner ?e1, ?e2 .
+                FILTER(?e1 != ?e2)
+            }
+        """ ;
+    ] .
+
+xpath:TextNonEmptyShape a sh:NodeShape ;
+    sh:targetClass xpath:TextNode ;
+    xpath:clauseNumber "5.7" ;
+    sh:property [
+        sh:path xpath:stringValue ;
+        sh:minLength 1 ;
+        sh:minCount 1 ;
+        sh:message "A text node has at least one character." ;
+    ] .
+
+xpath:QualifierNotChildShape a sh:NodeShape ;
+    sh:targetClass xpath:RootNode ;
+    sh:targetClass xpath:ElementNode ;
+    xpath:clauseNumber "5.3" ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Attribute nodes and namespace nodes are not children." ;
+        sh:prefixes xpath:shapePrefixes ;
+        sh:select """
+            SELECT $this WHERE {
+                $this xpath:treeChild ?c .
+                ?c a xpath:QualifierNode .
+            }
+        """ ;
+    ] .
+
+xpath:shapePrefixes a sh:PrefixDeclaration ;
+    sh:declare [
+        sh:prefix "xpath" ;
+        sh:namespace "https://hiltonroscoe.com/ns/gufo/xpath10#"^^xsd:anyURI
+    ] .

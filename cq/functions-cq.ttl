@@ -70,12 +70,8 @@ ASK WHERE { xpath:exSetOtherHi xpath:nodeSetEqual xpath:exSetHi }
 
 xpath:CQ-equal-node-sets-are-not-the-same-node a xpath:CompetencyQuestion ;
     rdfs:label "equal-node-sets-are-not-the-same-node"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-ASK WHERE { xpath:exTextHi owl:sameAs xpath:exOtherHi }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exTextHi owl:sameAs xpath:exOtherHi" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-empty-second-argument-starts-with a xpath:CompetencyQuestion ;
     rdfs:label "empty-second-argument-starts-with"@en ;

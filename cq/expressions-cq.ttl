@@ -48,12 +48,8 @@ ASK WHERE { xpath:LocationPath rdfs:subClassOf xpath:PathExpr }
 
 xpath:CQ-filter-is-not-a-location-path a xpath:CompetencyQuestion ;
     rdfs:label "filter-is-not-a-location-path"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:FilterExpr rdfs:subClassOf xpath:LocationPath }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:FilterExpr owl:disjointWith xpath:LocationPath" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-literal-denotes-a-string a xpath:CompetencyQuestion ;
     rdfs:label "literal-denotes-a-string"@en ;
@@ -65,20 +61,13 @@ ASK WHERE { xpath:exLiteralHi xpath:denotes xpath:exStringHi }
 
 xpath:CQ-literal-is-not-a-string-value a xpath:CompetencyQuestion ;
     rdfs:label "literal-is-not-a-string-value"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exLiteralHi a xpath:StringValue }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exLiteralHi a xpath:StringValue" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-stars-differ a xpath:CompetencyQuestion ;
     rdfs:label "stars-differ"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-ASK WHERE { xpath:exStarOp owl:sameAs xpath:exStarWildcard }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exStarOp owl:sameAs xpath:exStarWildcard" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-prefixed-function-name-is-qname a xpath:CompetencyQuestion ;
     rdfs:label "prefixed-function-name-is-qname"@en ;
@@ -90,11 +79,8 @@ ASK WHERE { xpath:exPrefixedFn a xpath:QName }
 
 xpath:CQ-prefixed-function-name-is-not-ncname a xpath:CompetencyQuestion ;
     rdfs:label "prefixed-function-name-is-not-ncname"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exPrefixedFn a xpath:NCName }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exPrefixedFn a xpath:NCName" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-negation-of-zero-is-negative-zero a xpath:CompetencyQuestion ;
     rdfs:label "negation-of-zero-is-negative-zero"@en ;
@@ -106,8 +92,5 @@ ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:negativeZero }
 
 xpath:CQ-negation-of-zero-is-not-positive-zero a xpath:CompetencyQuestion ;
     rdfs:label "negation-of-zero-is-not-positive-zero"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:positiveZero }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exNegateZero xpath:hasResult xpath:positiveZero" ;
+    xpath:expectedAnswer "inconsistent" .

@@ -41,6 +41,7 @@ xpath:HostSpecification a owl:Class , gufo:Role ;
 
 xpath:HostSpecifiedConformance a owl:Class , gufo:SituationType ;
     rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith xpath:XPathImplementation ;
     rdfs:label "Host-specified conformance"@en ;
     skos:definition "Conformance criteria given by a host specification. This recommendation does not turn an XPath implementation into such a situation by itself."@en ;
     cov:clauseNumber "6" .
@@ -139,6 +140,11 @@ xpath:Status_2016 a xpath:StatusUpdate ;
     rdfs:label "Status update of October 2016"@en ;
     skos:definition "Maintenance of this recommendation has stopped. Reported errors will not be corrected further. This banner does not amend the language."@en ;
     cov:clauseNumber "STATUS-2016" .
+
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xpath:Status_2016 ;
+    owl:assertionProperty xpath:amends ;
+    owl:targetIndividual xpath:xpath10 .
 
 xpath:refIeee754 a xpath:NormativeReference ;
     xpath:citationUri "https://standards.ieee.org/standard/754-1985.html"^^xsd:anyURI ;

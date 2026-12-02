@@ -30,27 +30,28 @@ class DataModelGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exRoot xpath:treeChild xpath:exDoc }
                         """, 1),
-                new CqSpec("namespace-node-is-not-attribute", """
+                CqSpec.disjoint(
+                        "namespace-node-is-not-attribute",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#AttributeNode"),
+                CqSpec.inconsistency("exterior-whitespace-is-not-text", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode }
-                        """, 0),
-                new CqSpec("exterior-whitespace-is-not-text", """
+                        xpath:exExterior a xpath:TextNode .
+                        """),
+                CqSpec.inconsistency("text-is-not-exterior", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exExterior a xpath:TextNode }
-                        """, 0),
-                new CqSpec("text-is-not-exterior", """
+                        xpath:exTextHi a xpath:ExteriorCharacterData .
+                        """),
+                CqSpec.inconsistency("undeclaration-only-under-names-1-1", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exTextHi a xpath:ExteriorCharacterData }
-                        """, 0),
-                new CqSpec("undeclaration-only-under-names-1-1", """
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:admittedUnder a owl:ObjectProperty .
+                        xpath:exUndeclare xpath:admittedUnder xpath:regimeXml10 .
+                        """),
+                CqSpec.inconsistency("source-is-not-a-node", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exUndeclare xpath:admittedUnder xpath:regimeXml10 }
-                        """, 0),
-                new CqSpec("source-is-not-a-node", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exSource a xpath:Node }
-                        """, 0),
+                        xpath:exSource a xpath:Node .
+                        """),
                 new CqSpec("qualifier-string-value-is-a-quality", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX gufo: <http://purl.org/nemo/gufo#>

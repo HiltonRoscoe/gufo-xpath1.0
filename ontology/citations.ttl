@@ -7,8 +7,10 @@
 @prefix dc:   <http://purl.org/dc/elements/1.1/> .
 
 # Citation records. This is the only module that imports the citation
-# vocabulary. The reasoned spine does not. The three properties are not
-# redeclared here. markup:alignsWith is not a citation and is not used here.
+# vocabulary. The reasoned spine does not. Domains and ranges stay in that
+# vocabulary. citedEdition is functional here. The name classes and expression
+# whitespace carry no modeledBy pointer. markup:alignsWith is not a citation
+# and is not used here.
 # This module does not import gUFO-XML or gUFO-XMLNS. modeledBy is not an import.
 
 <https://hiltonroscoe.com/ns/gufo/xpath10#citations> a owl:Ontology ;
@@ -44,6 +46,13 @@ xpath:refXmlns11
     cit:citedEdition "1.1" ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
     rdfs:comment "The 2 November 2005 erratum names Namespaces in XML 1.1 and does not date it. The same ontology document models the 1.0 Third Edition, not 1.1."@en .
+
+cit:citedEdition a owl:FunctionalProperty .
+
+xpath:ExpandedName a [ a owl:Restriction ; owl:onProperty cit:modeledBy ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] .
+xpath:QName a [ a owl:Restriction ; owl:onProperty cit:modeledBy ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] .
+xpath:NCName a [ a owl:Restriction ; owl:onProperty cit:modeledBy ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] .
+xpath:ExprWhitespace a [ a owl:Restriction ; owl:onProperty cit:modeledBy ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] .
 
 <https://hiltonroscoe.com/ns/gufo/xmlns#>
     cit:modeledEdition "Third Edition" ;

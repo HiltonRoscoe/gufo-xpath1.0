@@ -34,11 +34,11 @@ class FunctionsGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exSetOtherHi xpath:nodeSetEqual xpath:exSetHi }
                         """, 1),
-                new CqSpec("equal-node-sets-are-not-the-same-node", """
+                CqSpec.inconsistency("equal-node-sets-are-not-the-same-node", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>
-                        ASK WHERE { xpath:exTextHi owl:sameAs xpath:exOtherHi }
-                        """, 0),
+                        xpath:exTextHi owl:sameAs xpath:exOtherHi .
+                        """),
                 new CqSpec("empty-second-argument-starts-with", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exStartsEmpty xpath:hasResult xpath:boolTrue }

@@ -47,43 +47,33 @@ class AlignmentGateTest {
                         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
                         ASK WHERE { xpath:TextNode markup:alignsWith xml1:CharacterData }
                         """, 1),
-                new CqSpec("element-node-is-not-subclass", """
+                CqSpec.disjoint(
+                        "element-node-is-not-subclass",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Element"),
+                CqSpec.disjoint(
+                        "source-is-not-subclass-of-document",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#SourceDocument",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document"),
+                CqSpec.inconsistency("namespace-node-is-not-an-attribute", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:ElementNode rdfs:subClassOf xml1:Element }
-                        """, 0),
-                new CqSpec("source-is-not-subclass-of-document", """
+                        xpath:exDocNs a xpath:AttributeNode , xml1:Attribute .
+                        """),
+                CqSpec.disjoint(
+                        "root-is-not-an-xml-document",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#RootNode",
+                        "https://hiltonroscoe.com/ns/gufo/xml#Document"),
+                CqSpec.inconsistency("sample-source-is-not-an-xml-document", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:SourceDocument rdfs:subClassOf xml1:Document }
-                        """, 0),
-                new CqSpec("namespace-node-is-not-an-attribute", """
+                        xpath:exSource a xml1:Document .
+                        """),
+                CqSpec.inconsistency("sample-element-is-not-an-xml-element", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE {
-                            xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode .
-                            xpath:NamespaceNode rdfs:subClassOf xml1:Attribute
-                        }
-                        """, 0),
-                new CqSpec("root-is-not-an-xml-document", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:RootNode rdfs:subClassOf xml1:Document }
-                        """, 0),
-                new CqSpec("sample-source-is-not-an-xml-document", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xpath:exSource a xml1:Document }
-                        """, 0),
-                new CqSpec("sample-element-is-not-an-xml-element", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-                        ASK WHERE { xpath:exDoc a xml1:Element }
-                        """, 0)
+                        xpath:exDoc a xml1:Element .
+                        """)
         );
         var support = new ArrayList<>(OntologyLayout.support("data-model"));
         support.add(new SupportOntology("https://hiltonroscoe.com/ns/gufo/xml#", XML));

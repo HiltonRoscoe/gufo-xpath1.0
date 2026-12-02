@@ -48,28 +48,10 @@ WHERE {
 
 xpath:CQ-cited-edition-differs-from-modeled-edition a xpath:CompetencyQuestion ;
     rdfs:label "cited-edition-differs-from-modeled-edition"@en ;
-    xpath:sparqlQuery """
-PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
-SELECT ?publication ?citedEdition ?modeledEdition
-WHERE {
-    ?publication cit:citedEdition ?citedEdition ;
-                 cit:modeledBy ?ontology .
-    ?ontology cit:modeledEdition ?modeledEdition .
-    FILTER ( STR(?citedEdition) = STR(?modeledEdition) )
-}
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: citedEdition set to the modeled edition of the same record" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-classes-do-not-carry-the-pointer a xpath:CompetencyQuestion ;
     rdfs:label "classes-do-not-carry-the-pointer"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
-ASK WHERE {
-    { xpath:ExpandedName cit:modeledBy ?ontology }
-    UNION { xpath:QName cit:modeledBy ?ontology }
-    UNION { xpath:NCName cit:modeledBy ?ontology }
-    UNION { xpath:ExprWhitespace cit:modeledBy ?ontology }
-}
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: ExpandedName, QName, NCName, and ExprWhitespace cit:modeledBy an ontology" ;
+    xpath:expectedAnswer "inconsistent" .

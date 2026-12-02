@@ -28,6 +28,11 @@ xpath:positiveOne a xpath:NumberValue ;
 xpath:nan a xpath:NumberValue ;
     rdfs:label "NaN"@en .
 
+[] a owl:NegativePropertyAssertion ;
+    owl:sourceIndividual xpath:nan ;
+    owl:assertionProperty xpath:numericEqual ;
+    owl:targetIndividual xpath:nan .
+
 xpath:positiveZero a xpath:NumberValue ;
     rdfs:label "positive zero"@en .
 
@@ -57,6 +62,9 @@ xpath:exDefaultBinding a xpath:ExpressionNamespaceBinding ;
     rdfs:label "default namespace binding in the expression context"@en .
 
 xpath:exUnprefixed a xpath:ExpandedName ;
+    a [ a owl:Restriction ;
+        owl:onProperty xpath:namespaceUri ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger ] ;
     xpath:localPart "para" ;
     rdfs:label "expanded-name of an unprefixed name test"@en .
 

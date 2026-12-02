@@ -31,7 +31,7 @@ xpath:itemKind a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     cov:clauseNumber "B" .
 
-xpath:producesNode a owl:DatatypeProperty ;
+xpath:producesNode a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:label "produces a node"@en ;
     skos:definition "False when an information item is ignored by the XPath data model."@en ;
     rdfs:domain xpath:InfosetCorrespondence ;

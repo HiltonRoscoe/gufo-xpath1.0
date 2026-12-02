@@ -22,10 +22,12 @@ class LocationGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:axisAncestorOrSelf xpath:includesRoot true }
                         """, 1),
-                new CqSpec("ancestor-does-not-include-root", """
+                CqSpec.inconsistency("ancestor-does-not-include-root", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:axisAncestor xpath:includesRoot true }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:includesRoot a owl:DatatypeProperty .
+                        xpath:axisAncestor xpath:includesRoot true .
+                        """),
                 new CqSpec("parent-is-reverse", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:axisParent xpath:direction xpath:reverse }
@@ -34,15 +36,17 @@ class LocationGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exSlashSlash xpath:expandsTo xpath:exExpandedSlash }
                         """, 1),
-                new CqSpec("slash-slash-is-not-descendant", """
+                CqSpec.inconsistency("slash-slash-is-not-descendant", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>
-                        ASK WHERE { xpath:exSlashSlash owl:sameAs xpath:exDescendantOnly }
-                        """, 0),
-                new CqSpec("unprefixed-ignores-default-namespace", """
+                        xpath:exSlashSlash owl:sameAs xpath:exDescendantOnly .
+                        """),
+                CqSpec.inconsistency("unprefixed-ignores-default-namespace", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exUnprefixed xpath:namespaceUri "http://example.com/ns" }
-                        """, 0)
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:namespaceUri a owl:DatatypeProperty .
+                        xpath:exUnprefixed xpath:namespaceUri "http://example.com/ns" .
+                        """)
         );
         OntologyLayout.check(
                 List.of(

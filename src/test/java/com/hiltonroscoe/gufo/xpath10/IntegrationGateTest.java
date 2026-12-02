@@ -51,27 +51,32 @@ class IntegrationGateTest {
                             xpath:exSlashSlash xpath:expandsTo xpath:exExpandedSlash .
                         }
                         """, 1),
-                new CqSpec("no-independent-conformance", """
+                CqSpec.inconsistency("no-independent-conformance", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance true }
-                        """, 0),
-                new CqSpec("status-does-not-amend", """
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:definesIndependentConformance a owl:DatatypeProperty .
+                        xpath:xpath10 xpath:definesIndependentConformance true .
+                        """),
+                CqSpec.inconsistency("status-does-not-amend", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:Status_2016 xpath:amends xpath:xpath10 }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:amends a owl:ObjectProperty .
+                        xpath:Status_2016 xpath:amends xpath:xpath10 .
+                        """),
                 new CqSpec("errata-amend", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         SELECT ?e WHERE { ?e xpath:amends xpath:xpath10 }
                         """, 14),
-                new CqSpec("namespace-node-is-not-attribute", """
+                CqSpec.disjoint(
+                        "namespace-node-is-not-attribute",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#AttributeNode"),
+                CqSpec.inconsistency("dtd-item-produces-no-node", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode }
-                        """, 0),
-                new CqSpec("dtd-item-produces-no-node", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:corrDtd xpath:producesNode true }
-                        """, 0)
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:producesNode a owl:DatatypeProperty .
+                        xpath:corrDtd xpath:producesNode true .
+                        """)
         );
         var result = new Gate(
                 OntologyLayout.ONTOLOGY_IRI,

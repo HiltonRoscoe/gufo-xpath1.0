@@ -18,23 +18,26 @@ class ConformanceGateTest {
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance false }
                         """, 1),
-                new CqSpec("independent-conformance-flag-is-not-true", """
+                CqSpec.inconsistency("independent-conformance-flag-is-not-true", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance true }
-                        """, 0),
-                new CqSpec("host-conformance-is-not-an-implementation", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:HostSpecifiedConformance rdfs:subClassOf xpath:XPathImplementation }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:definesIndependentConformance a owl:DatatypeProperty .
+                        xpath:xpath10 xpath:definesIndependentConformance true .
+                        """),
+                CqSpec.disjoint(
+                        "host-conformance-is-not-an-implementation",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#HostSpecifiedConformance",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#XPathImplementation"),
                 new CqSpec("xslt-is-a-host", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:xsltHost xpath:specifiesHost xpath:xsltConformance }
                         """, 1),
-                new CqSpec("status-does-not-amend", """
+                CqSpec.inconsistency("status-does-not-amend", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:Status_2016 xpath:amends xpath:xpath10 }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:amends a owl:ObjectProperty .
+                        xpath:Status_2016 xpath:amends xpath:xpath10 .
+                        """),
                 new CqSpec("status-updates-status", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:Status_2016 xpath:updatesStatusOf xpath:xpath10 }

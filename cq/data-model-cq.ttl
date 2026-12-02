@@ -58,44 +58,28 @@ ASK WHERE { xpath:exRoot xpath:treeChild xpath:exDoc }
 
 xpath:CQ-namespace-node-is-not-attribute a xpath:CompetencyQuestion ;
     rdfs:label "namespace-node-is-not-attribute"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:NamespaceNode owl:disjointWith xpath:AttributeNode" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-exterior-whitespace-is-not-text a xpath:CompetencyQuestion ;
     rdfs:label "exterior-whitespace-is-not-text"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exExterior a xpath:TextNode }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exExterior a xpath:TextNode" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-text-is-not-exterior a xpath:CompetencyQuestion ;
     rdfs:label "text-is-not-exterior"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exTextHi a xpath:ExteriorCharacterData }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exTextHi a xpath:ExteriorCharacterData" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-undeclaration-only-under-names-1-1 a xpath:CompetencyQuestion ;
     rdfs:label "undeclaration-only-under-names-1-1"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exUndeclare xpath:admittedUnder xpath:regimeXml10 }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exUndeclare xpath:admittedUnder xpath:regimeXml10" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-source-is-not-a-node a xpath:CompetencyQuestion ;
     rdfs:label "source-is-not-a-node"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exSource a xpath:Node }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exSource a xpath:Node" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-qualifier-string-value-is-a-quality a xpath:CompetencyQuestion ;
     rdfs:label "qualifier-string-value-is-a-quality"@en ;

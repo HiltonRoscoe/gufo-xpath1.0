@@ -21,10 +21,12 @@ class AppendicesGateTest {
                             xpath:corrRoot xpath:itemKind "document information item" .
                         }
                         """, 1),
-                new CqSpec("dtd-item-produces-no-node", """
+                CqSpec.inconsistency("dtd-item-produces-no-node", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:corrDtd xpath:producesNode true }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:producesNode a owl:DatatypeProperty .
+                        xpath:corrDtd xpath:producesNode true .
+                        """),
                 new CqSpec("correspondence-is-abstract", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX gufo: <http://purl.org/nemo/gufo#>

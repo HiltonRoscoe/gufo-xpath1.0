@@ -49,3 +49,8 @@ xpath:AttributeNode markup:alignsWith xml1:Attribute .
 xpath:CommentNode markup:alignsWith xml1:Comment .
 xpath:ProcessingInstructionNode markup:alignsWith xml1:ProcessingInstruction .
 xpath:TextNode markup:alignsWith xml1:CharacterData .
+
+xpath:ElementNode owl:disjointWith xml1:Element .
+xpath:SourceDocument owl:disjointWith xml1:Document .
+xpath:RootNode owl:disjointWith xml1:Document .
+xpath:NamespaceNode owl:disjointWith xpath:AttributeNode , xml1:Attribute .

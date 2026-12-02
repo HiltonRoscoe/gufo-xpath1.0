@@ -39,26 +39,25 @@ class CitationGateTest {
                             ?ontology cit:modeledEdition ?modeledEdition .
                         }
                         """, 3),
-                new CqSpec("cited-edition-differs-from-modeled-edition", """
-                        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
-                        SELECT ?publication ?citedEdition ?modeledEdition
-                        WHERE {
-                            ?publication cit:citedEdition ?citedEdition ;
-                                         cit:modeledBy ?ontology .
-                            ?ontology cit:modeledEdition ?modeledEdition .
-                            FILTER ( STR(?citedEdition) = STR(?modeledEdition) )
-                        }
-                        """, 0),
-                new CqSpec("classes-do-not-carry-the-pointer", """
+                CqSpec.inconsistency("cited-edition-differs-from-modeled-edition", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
-                        ASK WHERE {
-                            { xpath:ExpandedName cit:modeledBy ?ontology }
-                            UNION { xpath:QName cit:modeledBy ?ontology }
-                            UNION { xpath:NCName cit:modeledBy ?ontology }
-                            UNION { xpath:ExprWhitespace cit:modeledBy ?ontology }
-                        }
-                        """, 0)
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        cit:citedEdition a owl:DatatypeProperty .
+                        xpath:refXml1998 cit:citedEdition "Fifth Edition" .
+                        xpath:refXmlns1999 cit:citedEdition "Third Edition" .
+                        xpath:refXmlns11 cit:citedEdition "Third Edition" .
+                        """),
+                CqSpec.inconsistency("classes-do-not-carry-the-pointer", """
+                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+                        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        cit:modeledBy a owl:ObjectProperty .
+                        xpath:ExpandedName cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        xpath:QName cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+                        xpath:NCName cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+                        xpath:ExprWhitespace cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> .
+                        """)
         );
         assertTrue(Files.isRegularFile(OntologyLayout.CITATION), OntologyLayout.CITATION.toString());
         var support = new ArrayList<>(OntologyLayout.support("data-model", "conformance"));

@@ -371,8 +371,8 @@ xpath:EventB-or-right a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "left∈BOOL" ;
     ebcov:guard "left=FALSE" ;
-    ebcov:action "phase ≔ ran" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=ran. The right operand of or is evaluated only when the left operand is not true. When the left operand is true, this guard is false and the right operand is not evaluated."@en ;
+    ebcov:action "phase ≔ evaluated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=evaluated. The right operand of or is evaluated only when the left operand is not true. When the left operand is true, this guard is false and the right operand is not evaluated."@en ;
     rdfs:label "or-right abstract event"@en .
 
 xpath:EventB-or-right-phase a ebcov:EventBCoverage ;
@@ -380,7 +380,7 @@ xpath:EventB-or-right-phase a ebcov:EventBCoverage ;
     ebcov:status "context" ;
     ebcov:rodinComponent "OrRightCtx.buc" ;
     ebcov:rodinElement "Phase" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: machine-state pending ran. Phase partition pending and ran is machine state for this development. It is not a gUFO class."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: machine-state pending evaluated. Phase partition pending and evaluated is machine state for this development. It is not a gUFO class."@en ;
     rdfs:label "or-right phase"@en .
 
 xpath:EventB-or-right-concrete a ebcov:EventBCoverage ;
@@ -392,9 +392,9 @@ xpath:EventB-or-right-concrete a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "left∈BOOL" ;
     ebcov:guard "left=FALSE" ;
-    ebcov:action "phase ≔ ran" ;
+    ebcov:action "phase ≔ evaluated" ;
     ebcov:action "rightEvaluated ≔ TRUE" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=ran / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=evaluated / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
     rdfs:label "or-right concrete event"@en .
 
 xpath:EventB-or-right-glue a ebcov:EventBCoverage ;
@@ -402,7 +402,7 @@ xpath:EventB-or-right-glue a ebcov:EventBCoverage ;
     ebcov:status "refinement" ;
     ebcov:rodinComponent "OrRight_flag.bum" ;
     ebcov:rodinElement "glue" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: phase=ran⇔rightEvaluated=TRUE. Gluing invariant phase=ran⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: phase=evaluated⇔rightEvaluated=TRUE. Gluing invariant phase=evaluated⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
     rdfs:label "or-right glue"@en .
 
 xpath:EventB-or-right-flag a ebcov:EventBCoverage ;
@@ -421,8 +421,8 @@ xpath:EventB-and-right a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "left∈BOOL" ;
     ebcov:guard "left=TRUE" ;
-    ebcov:action "phase ≔ ran" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=ran. The right operand of and is evaluated only when the left operand is true. When the left operand is false, this guard is false and the right operand is not evaluated."@en ;
+    ebcov:action "phase ≔ evaluated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=evaluated. The right operand of and is evaluated only when the left operand is true. When the left operand is false, this guard is false and the right operand is not evaluated."@en ;
     rdfs:label "and-right abstract event"@en .
 
 xpath:EventB-and-right-phase a ebcov:EventBCoverage ;
@@ -430,7 +430,7 @@ xpath:EventB-and-right-phase a ebcov:EventBCoverage ;
     ebcov:status "context" ;
     ebcov:rodinComponent "AndRightCtx.buc" ;
     ebcov:rodinElement "Phase" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: machine-state pending ran. Phase partition pending and ran is machine state for this development. It is not a gUFO class."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: machine-state pending evaluated. Phase partition pending and evaluated is machine state for this development. It is not a gUFO class."@en ;
     rdfs:label "and-right phase"@en .
 
 xpath:EventB-and-right-concrete a ebcov:EventBCoverage ;
@@ -442,9 +442,9 @@ xpath:EventB-and-right-concrete a ebcov:EventBCoverage ;
     ebcov:guard "phase=pending" ;
     ebcov:guard "left∈BOOL" ;
     ebcov:guard "left=TRUE" ;
-    ebcov:action "phase ≔ ran" ;
+    ebcov:action "phase ≔ evaluated" ;
     ebcov:action "rightEvaluated ≔ TRUE" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=ran / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=evaluated / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
     rdfs:label "and-right concrete event"@en .
 
 xpath:EventB-and-right-glue a ebcov:EventBCoverage ;
@@ -452,7 +452,7 @@ xpath:EventB-and-right-glue a ebcov:EventBCoverage ;
     ebcov:status "refinement" ;
     ebcov:rodinComponent "AndRight_flag.bum" ;
     ebcov:rodinElement "glue" ;
-    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: phase=ran⇔rightEvaluated=TRUE. Gluing invariant phase=ran⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: phase=evaluated⇔rightEvaluated=TRUE. Gluing invariant phase=evaluated⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
     rdfs:label "and-right glue"@en .
 
 xpath:EventB-and-right-flag a ebcov:EventBCoverage ;

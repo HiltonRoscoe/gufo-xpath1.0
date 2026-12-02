@@ -21,7 +21,7 @@ events
   @grd_left_type left∈BOOL
   @grd_left left=FALSE
   then
-  @act_phase phase ≔ ran
+  @act_phase phase ≔ evaluated
   end
 
 end

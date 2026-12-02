@@ -5,9 +5,9 @@ sets
 
 constants
   pending
-  ran
+  evaluated
 
 axioms
-  @phases partition(Phase,{pending},{ran}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+  @phases partition(Phase,{pending},{evaluated}) /* The phase is either the before-state or the after-state. Not an OWL class. */
 
 end

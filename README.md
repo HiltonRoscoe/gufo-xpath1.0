@@ -39,6 +39,10 @@ Definitions in the Turtle are original wording. `xpath:specQuote` is declared an
 
 Section 2 is written after section 5 in the import graph. An axis's principal node kind is a node kind, so the location module imports the data-model module. The clause map records that inversion.
 
+## Event-B
+
+State changes in the recommendation are Camille developments under `eventb/`. Each development is one context, one abstract machine, and one concrete machine that adds a flag. The shape follows the XML 1.0 developments: the abstract event changes a phase, and the concrete event records that phase with a Boolean flag and a gluing invariant. The registry is `eventb/xpath-eventb-coverage.ttl`. It imports only `https://hiltonroscoe.com/ns/gufo/eventb-coverage#`. The reasoned modules do not import that vocabulary. `eventb / rodin` translates the Camille text and discharges the proof obligations. It is not a required check. `gate / gate` remains the required check.
+
 ## Repository structure
 
 ```
@@ -60,6 +64,8 @@ ontology/
 cq/                             One competency-question catalog per phase, plus alignment and citations
 tests/shacl/xpath-shapes.ttl    Context position, document order, string-value, adjacent text, and lang()
 docs/clause-map.md              Clause-to-phase map
+eventb/                         Camille developments and xpath-eventb-coverage.ttl
+.github/workflows/eventb.yml    Optional Rodin proof. Not a required check
 skills/ontology-inconsistency-triage/   Inconsistency triage skill
 ci/gate.ps1                     Gate runner
 src/main/java/com/hiltonroscoe/gufo/xpath10/   SpecExtractor

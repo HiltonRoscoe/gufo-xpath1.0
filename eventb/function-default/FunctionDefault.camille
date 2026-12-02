@@ -1,0 +1,27 @@
+machine FunctionDefault /* When the argument of local-name, namespace-uri, name, string, string-length, normalize-space, or number is omitted, the call uses a node-set containing only the context node. That is a different after-state from a returned result. */
+
+sees FunctionDefaultCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event fillDefault /* Fill an omitted argument with the context node. */
+  any omitted
+  where
+  @grd_phase phase=pending
+  @grd_omitted_type omitted∈BOOL
+  @grd_omitted omitted=TRUE
+  then
+  @act_phase phase ≔ defaulted
+  end
+
+end

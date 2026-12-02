@@ -1,0 +1,32 @@
+machine StepGeneration_flag /* Concrete flag for StepGeneration. phase is retained. */
+
+refines StepGeneration
+
+sees StepGenerationCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  nodesGenerated /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_nodesGenerated nodesGenerated∈BOOL /* The flag is Boolean. */
+  @glue phase=generated⇔nodesGenerated=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ atContext
+  @init_nodesGenerated nodesGenerated ≔ FALSE
+  end
+
+  event generate /* Same guards as the abstract event. The flag records the after-state. */
+  refines generate
+  where
+  @grd_phase phase=atContext
+  then
+  @act_phase phase ≔ generated
+  @act_nodesGenerated nodesGenerated ≔ TRUE
+  end
+
+end

@@ -1,0 +1,29 @@
+machine FunctionCall /* A function call returns when the name identifies a function, the argument count matches, and each argument converts, including a required node-set argument. A wrong count or a failed conversion disables the call. */
+
+sees FunctionCallCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event call /* Call a function whose arity and conversions succeed. */
+  any arityOk convertible
+  where
+  @grd_phase phase=pending
+  @grd_arityOk_type arityOk∈BOOL
+  @grd_arityOk arityOk=TRUE
+  @grd_convertible_type convertible∈BOOL
+  @grd_convertible convertible=TRUE
+  then
+  @act_phase phase ≔ returned
+  end
+
+end

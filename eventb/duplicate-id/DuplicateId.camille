@@ -1,0 +1,28 @@
+machine DuplicateId /* When two elements are reported with the same unique identifier, the later one in document order is treated as having no unique identifier. No XPath class types this occurrence. The element stays an element. */
+
+sees DuplicateIdCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reported
+  end
+
+  event clearSecond /* Clear the unique identifier of the later duplicate element. */
+  any duplicate element
+  where
+  @grd_phase phase=reported
+  @grd_duplicate_type duplicate∈BOOL
+  @grd_duplicate duplicate=TRUE
+  @grd_element_type element∈Element
+  then
+  @act_phase phase ≔ cleared
+  end
+
+end

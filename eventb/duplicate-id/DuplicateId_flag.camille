@@ -1,0 +1,36 @@
+machine DuplicateId_flag /* Concrete flag for DuplicateId. phase is retained. */
+
+refines DuplicateId
+
+sees DuplicateIdCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  duplicateCleared /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_duplicateCleared duplicateCleared∈BOOL /* The flag is Boolean. */
+  @glue phase=cleared⇔duplicateCleared=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ reported
+  @init_duplicateCleared duplicateCleared ≔ FALSE
+  end
+
+  event clearSecond /* Same guards as the abstract event. The flag records the after-state. */
+  refines clearSecond
+  any duplicate element
+  where
+  @grd_phase phase=reported
+  @grd_duplicate_type duplicate∈BOOL
+  @grd_duplicate duplicate=TRUE
+  @grd_element_type element∈Element
+  then
+  @act_phase phase ≔ cleared
+  @act_duplicateCleared duplicateCleared ≔ TRUE
+  end
+
+end

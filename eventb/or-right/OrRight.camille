@@ -1,0 +1,27 @@
+machine OrRight /* The right operand of or is evaluated only when the left operand is not true. When the left operand is true, this guard is false and the right operand is not evaluated. */
+
+sees OrRightCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event evaluateRight /* Evaluate the right operand of or. */
+  any left
+  where
+  @grd_phase phase=pending
+  @grd_left_type left∈BOOL
+  @grd_left left=FALSE
+  then
+  @act_phase phase ≔ ran
+  end
+
+end

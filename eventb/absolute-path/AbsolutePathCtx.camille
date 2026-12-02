@@ -1,0 +1,13 @@
+context AbsolutePathCtx /* Shallow context. Phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  inDocument
+  atRoot
+
+axioms
+  @phases partition(Phase,{inDocument},{atRoot}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+
+end

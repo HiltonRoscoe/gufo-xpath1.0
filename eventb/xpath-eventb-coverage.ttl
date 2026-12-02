@@ -1,0 +1,1998 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+
+# Sentences of the XPath 1.0 recommendation considered for Rodin.
+# Not part of the reasoned ontology. The reasoned modules do not import
+# this document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XPath 1.0 Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the 16 November 1999 recommendation, as corrected through 2 November 2005. Camille developments live in sibling directories. This registry does not import the XPath ontology."@en .
+
+xpath:EventB-expression-yield a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "ExprYield.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: phase=ready / phase=yielded. Evaluating an expression yields one object. The machine records that a result is present. It does not choose among node-set, boolean, number, and string, and xpath:hasResult stays a functional link."@en ;
+    rdfs:label "expression-yield abstract event"@en .
+
+xpath:EventB-expression-yield-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ExprYieldCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: machine-state ready yielded. Phase partition ready and yielded is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "expression-yield phase"@en .
+
+xpath:EventB-expression-yield-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExprYield_flag.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:action "resultPresent ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: phase=ready / phase=yielded / resultPresent=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets resultPresent. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "expression-yield concrete event"@en .
+
+xpath:EventB-expression-yield-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExprYield_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: phase=yielded⇔resultPresent=TRUE. Gluing invariant phase=yielded⇔resultPresent=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "expression-yield glue"@en .
+
+xpath:EventB-expression-yield-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ExprYield_flag.bum" ;
+    ebcov:rodinElement "resultPresent" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: resultPresent=TRUE. The flag resultPresent records the after-state. It is not a new class."@en ;
+    rdfs:label "expression-yield flag"@en .
+
+xpath:EventB-context-environment a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rodinComponent "ContextEnvironment.bum" ;
+    ebcov:rodinElement "keepEnvironment" ;
+    ebcov:guard "phase=checking" ;
+    ebcov:action "phase ≔ kept" ;
+    ebcov:action "environment ≔ incoming" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Transition; claim: phase=checking / phase=kept / environment=incoming. A subexpression is evaluated with the same variable bindings, function library, and namespace declarations as the expression that contains it. The context individual stays distinct from the expression."@en ;
+    rdfs:label "context-environment abstract event"@en .
+
+xpath:EventB-context-environment-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ContextEnvironmentCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: machine-state checking kept. Phase partition checking and kept is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "context-environment phase"@en .
+
+xpath:EventB-context-environment-set-Context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rodinComponent "ContextEnvironmentCtx.buc" ;
+    ebcov:rodinElement "Context" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Transition; claim: carrier set Context incoming. The context set Context carries EvaluationContext. The set is not a split of the class."@en ;
+    rdfs:label "context-environment set Context"@en .
+
+xpath:EventB-context-environment-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rodinComponent "ContextEnvironment_flag.bum" ;
+    ebcov:rodinElement "keepEnvironment" ;
+    ebcov:refines "keepEnvironment" ;
+    ebcov:guard "phase=checking" ;
+    ebcov:action "phase ≔ kept" ;
+    ebcov:action "environment ≔ incoming" ;
+    ebcov:action "environmentKept ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Transition; claim: phase=checking / phase=kept / environment=incoming / environmentKept=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets environmentKept. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "context-environment concrete event"@en .
+
+xpath:EventB-context-environment-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rodinComponent "ContextEnvironment_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Transition; claim: phase=kept⇔environmentKept=TRUE. Gluing invariant phase=kept⇔environmentKept=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "context-environment glue"@en .
+
+xpath:EventB-context-environment-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ContextEnvironment_flag.bum" ;
+    ebcov:rodinElement "environmentKept" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: environmentKept=TRUE. The flag environmentKept records the after-state. It is not a new class."@en ;
+    rdfs:label "context-environment flag"@en .
+
+xpath:EventB-tokenize a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "Tokenize.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:action "phase ≔ recognized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; carrier: none; class: Transition; claim: phase=raw / phase=recognized. The character string of an expression is divided into tokens before it is parsed. Which token is longest is a separate classification, not this phase."@en ;
+    rdfs:label "tokenize abstract event"@en .
+
+xpath:EventB-tokenize-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TokenizeCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; carrier: none; class: Transition; claim: machine-state raw recognized. Phase partition raw and recognized is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "tokenize phase"@en .
+
+xpath:EventB-tokenize-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Tokenize_flag.bum" ;
+    ebcov:rodinElement "recognize" ;
+    ebcov:refines "recognize" ;
+    ebcov:guard "phase=raw" ;
+    ebcov:action "phase ≔ recognized" ;
+    ebcov:action "tokensRecognized ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; carrier: none; class: Transition; claim: phase=raw / phase=recognized / tokensRecognized=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets tokensRecognized. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "tokenize concrete event"@en .
+
+xpath:EventB-tokenize-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Tokenize_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; carrier: none; class: Transition; claim: phase=recognized⇔tokensRecognized=TRUE. Gluing invariant phase=recognized⇔tokensRecognized=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "tokenize glue"@en .
+
+xpath:EventB-tokenize-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "Tokenize_flag.bum" ;
+    ebcov:rodinElement "tokensRecognized" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; carrier: none; class: Transition; claim: tokensRecognized=TRUE. The flag tokensRecognized records the after-state. It is not a new class."@en ;
+    rdfs:label "tokenize flag"@en .
+
+xpath:EventB-step-generation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "StepGeneration.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:guard "phase=atContext" ;
+    ebcov:action "phase ≔ generated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Step; carrier: none; class: Transition; claim: phase=atContext / phase=generated. A step generates its initial node-set from the context node by the axis and the node test. The step stays distinct from the nodes it selects. Axis membership stays in the ontology."@en ;
+    rdfs:label "step-generation abstract event"@en .
+
+xpath:EventB-step-generation-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "StepGenerationCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Step; carrier: none; class: Transition; claim: machine-state atContext generated. Phase partition atContext and generated is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "step-generation phase"@en .
+
+xpath:EventB-step-generation-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StepGeneration_flag.bum" ;
+    ebcov:rodinElement "generate" ;
+    ebcov:refines "generate" ;
+    ebcov:guard "phase=atContext" ;
+    ebcov:action "phase ≔ generated" ;
+    ebcov:action "nodesGenerated ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Step; carrier: none; class: Transition; claim: phase=atContext / phase=generated / nodesGenerated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets nodesGenerated. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "step-generation concrete event"@en .
+
+xpath:EventB-step-generation-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StepGeneration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Step; carrier: none; class: Transition; claim: phase=generated⇔nodesGenerated=TRUE. Gluing invariant phase=generated⇔nodesGenerated=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "step-generation glue"@en .
+
+xpath:EventB-step-generation-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "StepGeneration_flag.bum" ;
+    ebcov:rodinElement "nodesGenerated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Step; carrier: none; class: Transition; claim: nodesGenerated=TRUE. The flag nodesGenerated records the after-state. It is not a new class."@en ;
+    rdfs:label "step-generation flag"@en .
+
+xpath:EventB-predicate-filter a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PredicateFilter.bum" ;
+    ebcov:rodinElement "filter" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; carrier: none; class: Transition; claim: phase=pending / phase=filtered. A predicate filters a node-set. Only a predicate changes context position and context size; other expression kinds leave them unchanged. The numeric comparison with the position is a functional rule, not a second phase."@en ;
+    rdfs:label "predicate-filter abstract event"@en .
+
+xpath:EventB-predicate-filter-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PredicateFilterCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; carrier: none; class: Transition; claim: machine-state pending filtered. Phase partition pending and filtered is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "predicate-filter phase"@en .
+
+xpath:EventB-predicate-filter-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PredicateFilter_flag.bum" ;
+    ebcov:rodinElement "filter" ;
+    ebcov:refines "filter" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "nodeSetFiltered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; carrier: none; class: Transition; claim: phase=pending / phase=filtered / nodeSetFiltered=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets nodeSetFiltered. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "predicate-filter concrete event"@en .
+
+xpath:EventB-predicate-filter-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PredicateFilter_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; carrier: none; class: Transition; claim: phase=filtered⇔nodeSetFiltered=TRUE. Gluing invariant phase=filtered⇔nodeSetFiltered=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "predicate-filter glue"@en .
+
+xpath:EventB-predicate-filter-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PredicateFilter_flag.bum" ;
+    ebcov:rodinElement "nodeSetFiltered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; carrier: none; class: Transition; claim: nodeSetFiltered=TRUE. The flag nodeSetFiltered records the after-state. It is not a new class."@en ;
+    rdfs:label "predicate-filter flag"@en .
+
+xpath:EventB-relative-path a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RelativePath.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:guard "phase=stepped" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; carrier: none; class: Transition; claim: phase=stepped / phase=composed. Each step of a relative location path is evaluated with the nodes of the preceding step as its context, and the path composes those results. Repetition of the same step is this sentence."@en ;
+    rdfs:label "relative-path abstract event"@en .
+
+xpath:EventB-relative-path-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RelativePathCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; carrier: none; class: Transition; claim: machine-state stepped composed. Phase partition stepped and composed is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "relative-path phase"@en .
+
+xpath:EventB-relative-path-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelativePath_flag.bum" ;
+    ebcov:rodinElement "compose" ;
+    ebcov:refines "compose" ;
+    ebcov:guard "phase=stepped" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:action "stepsComposed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; carrier: none; class: Transition; claim: phase=stepped / phase=composed / stepsComposed=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets stepsComposed. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "relative-path concrete event"@en .
+
+xpath:EventB-relative-path-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelativePath_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; carrier: none; class: Transition; claim: phase=composed⇔stepsComposed=TRUE. Gluing invariant phase=composed⇔stepsComposed=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "relative-path glue"@en .
+
+xpath:EventB-relative-path-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelativePath_flag.bum" ;
+    ebcov:rodinElement "stepsComposed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; carrier: none; class: Transition; claim: stepsComposed=TRUE. The flag stepsComposed records the after-state. It is not a new class."@en ;
+    rdfs:label "relative-path flag"@en .
+
+xpath:EventB-absolute-path a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AbsolutePath.bum" ;
+    ebcov:rodinElement "toRoot" ;
+    ebcov:guard "phase=inDocument" ;
+    ebcov:action "phase ≔ atRoot" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; carrier: none; class: Transition; claim: phase=inDocument / phase=atRoot. An absolute location path moves to the root of the document that contains the context node. A following relative path is then relative to that root. The path is not the root node."@en ;
+    rdfs:label "absolute-path abstract event"@en .
+
+xpath:EventB-absolute-path-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AbsolutePathCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; carrier: none; class: Transition; claim: machine-state inDocument atRoot. Phase partition inDocument and atRoot is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "absolute-path phase"@en .
+
+xpath:EventB-absolute-path-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.0" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AbsolutePath_flag.bum" ;
+    ebcov:rodinElement "toRoot" ;
+    ebcov:refines "toRoot" ;
+    ebcov:guard "phase=inDocument" ;
+    ebcov:action "phase ≔ atRoot" ;
+    ebcov:action "rooted ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; carrier: none; class: Transition; claim: phase=inDocument / phase=atRoot / rooted=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rooted. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "absolute-path concrete event"@en .
+
+xpath:EventB-absolute-path-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AbsolutePath_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; carrier: none; class: Transition; claim: phase=atRoot⇔rooted=TRUE. Gluing invariant phase=atRoot⇔rooted=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "absolute-path glue"@en .
+
+xpath:EventB-absolute-path-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AbsolutePath_flag.bum" ;
+    ebcov:rodinElement "rooted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; carrier: none; class: Transition; claim: rooted=TRUE. The flag rooted records the after-state. It is not a new class."@en ;
+    rdfs:label "absolute-path flag"@en .
+
+xpath:EventB-or-right a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "OrRight.bum" ;
+    ebcov:rodinElement "evaluateRight" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "left=FALSE" ;
+    ebcov:action "phase ≔ ran" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=ran. The right operand of or is evaluated only when the left operand is not true. When the left operand is true, this guard is false and the right operand is not evaluated."@en ;
+    rdfs:label "or-right abstract event"@en .
+
+xpath:EventB-or-right-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "OrRightCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: machine-state pending ran. Phase partition pending and ran is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "or-right phase"@en .
+
+xpath:EventB-or-right-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrRight_flag.bum" ;
+    ebcov:rodinElement "evaluateRight" ;
+    ebcov:refines "evaluateRight" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "left=FALSE" ;
+    ebcov:action "phase ≔ ran" ;
+    ebcov:action "rightEvaluated ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: left=FALSE / phase=ran / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "or-right concrete event"@en .
+
+xpath:EventB-or-right-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrRight_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: phase=ran⇔rightEvaluated=TRUE. Gluing invariant phase=ran⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "or-right glue"@en .
+
+xpath:EventB-or-right-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "OrRight_flag.bum" ;
+    ebcov:rodinElement "rightEvaluated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; carrier: none; class: Transition; claim: rightEvaluated=TRUE. The flag rightEvaluated records the after-state. It is not a new class."@en ;
+    rdfs:label "or-right flag"@en .
+
+xpath:EventB-and-right a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "AndRight.bum" ;
+    ebcov:rodinElement "evaluateRight" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "left=TRUE" ;
+    ebcov:action "phase ≔ ran" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=ran. The right operand of and is evaluated only when the left operand is true. When the left operand is false, this guard is false and the right operand is not evaluated."@en ;
+    rdfs:label "and-right abstract event"@en .
+
+xpath:EventB-and-right-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "AndRightCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: machine-state pending ran. Phase partition pending and ran is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "and-right phase"@en .
+
+xpath:EventB-and-right-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AndRight_flag.bum" ;
+    ebcov:rodinElement "evaluateRight" ;
+    ebcov:refines "evaluateRight" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "left∈BOOL" ;
+    ebcov:guard "left=TRUE" ;
+    ebcov:action "phase ≔ ran" ;
+    ebcov:action "rightEvaluated ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: left=TRUE / phase=ran / rightEvaluated=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets rightEvaluated. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "and-right concrete event"@en .
+
+xpath:EventB-and-right-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AndRight_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: phase=ran⇔rightEvaluated=TRUE. Gluing invariant phase=ran⇔rightEvaluated=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "and-right glue"@en .
+
+xpath:EventB-and-right-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "AndRight_flag.bum" ;
+    ebcov:rodinElement "rightEvaluated" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; carrier: none; class: Transition; claim: rightEvaluated=TRUE. The flag rightEvaluated records the after-state. It is not a new class."@en ;
+    rdfs:label "and-right flag"@en .
+
+xpath:EventB-function-call a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "FunctionCall.bum" ;
+    ebcov:rodinElement "call" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arityOk∈BOOL" ;
+    ebcov:guard "arityOk=TRUE" ;
+    ebcov:guard "convertible∈BOOL" ;
+    ebcov:guard "convertible=TRUE" ;
+    ebcov:action "phase ≔ returned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: arityOk=TRUE / convertible=TRUE / phase=returned. A function call returns when the name identifies a function, the argument count matches, and each argument converts, including a required node-set argument. A wrong count or a failed conversion disables the call."@en ;
+    rdfs:label "function-call abstract event"@en .
+
+xpath:EventB-function-call-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionCallCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: machine-state pending returned. Phase partition pending and returned is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "function-call phase"@en .
+
+xpath:EventB-function-call-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionCall_flag.bum" ;
+    ebcov:rodinElement "call" ;
+    ebcov:refines "call" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "arityOk∈BOOL" ;
+    ebcov:guard "arityOk=TRUE" ;
+    ebcov:guard "convertible∈BOOL" ;
+    ebcov:guard "convertible=TRUE" ;
+    ebcov:action "phase ≔ returned" ;
+    ebcov:action "callReturned ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: arityOk=TRUE / convertible=TRUE / phase=returned / callReturned=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets callReturned. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "function-call concrete event"@en .
+
+xpath:EventB-function-call-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionCall_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: phase=returned⇔callReturned=TRUE. Gluing invariant phase=returned⇔callReturned=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "function-call glue"@en .
+
+xpath:EventB-function-call-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionCall_flag.bum" ;
+    ebcov:rodinElement "callReturned" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: callReturned=TRUE. The flag callReturned records the after-state. It is not a new class."@en ;
+    rdfs:label "function-call flag"@en .
+
+xpath:EventB-function-default a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:clauseNumber "FN-namespace-uri" ;
+    ebcov:clauseNumber "FN-name" ;
+    ebcov:clauseNumber "FN-string" ;
+    ebcov:clauseNumber "FN-string-length" ;
+    ebcov:clauseNumber "FN-normalize-space" ;
+    ebcov:clauseNumber "FN-number" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "FunctionDefault.bum" ;
+    ebcov:rodinElement "fillDefault" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: omitted=TRUE / phase=defaulted. When the argument of local-name, namespace-uri, name, string, string-length, normalize-space, or number is omitted, the call uses a node-set containing only the context node. That is a different after-state from a returned result."@en ;
+    rdfs:label "function-default abstract event"@en .
+
+xpath:EventB-function-default-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FunctionDefaultCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: machine-state pending defaulted. Phase partition pending and defaulted is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "function-default phase"@en .
+
+xpath:EventB-function-default-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:clauseNumber "FN-namespace-uri" ;
+    ebcov:clauseNumber "FN-name" ;
+    ebcov:clauseNumber "FN-string" ;
+    ebcov:clauseNumber "FN-string-length" ;
+    ebcov:clauseNumber "FN-normalize-space" ;
+    ebcov:clauseNumber "FN-number" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionDefault_flag.bum" ;
+    ebcov:rodinElement "fillDefault" ;
+    ebcov:refines "fillDefault" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "omitted∈BOOL" ;
+    ebcov:guard "omitted=TRUE" ;
+    ebcov:action "phase ≔ defaulted" ;
+    ebcov:action "argumentDefaulted ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: omitted=TRUE / phase=defaulted / argumentDefaulted=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets argumentDefaulted. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "function-default concrete event"@en .
+
+xpath:EventB-function-default-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionDefault_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: phase=defaulted⇔argumentDefaulted=TRUE. Gluing invariant phase=defaulted⇔argumentDefaulted=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "function-default glue"@en .
+
+xpath:EventB-function-default-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FunctionDefault_flag.bum" ;
+    ebcov:rodinElement "argumentDefaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: none; class: Transition; claim: argumentDefaulted=TRUE. The flag argumentDefaulted records the after-state. It is not a new class."@en ;
+    rdfs:label "function-default flag"@en .
+
+xpath:EventB-variable-lookup a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "VariableLookup.bum" ;
+    ebcov:rodinElement "lookup" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "bound∈BOOL" ;
+    ebcov:guard "bound=TRUE" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; carrier: none; class: Transition; claim: bound=TRUE / phase=yielded. A variable reference yields the value of the binding in the context. An unbound variable disables the lookup. The error is a guard, not the subject."@en ;
+    rdfs:label "variable-lookup abstract event"@en .
+
+xpath:EventB-variable-lookup-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "VariableLookupCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; carrier: none; class: Transition; claim: machine-state pending yielded. Phase partition pending and yielded is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "variable-lookup phase"@en .
+
+xpath:EventB-variable-lookup-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VariableLookup_flag.bum" ;
+    ebcov:rodinElement "lookup" ;
+    ebcov:refines "lookup" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "bound∈BOOL" ;
+    ebcov:guard "bound=TRUE" ;
+    ebcov:action "phase ≔ yielded" ;
+    ebcov:action "variableYielded ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; carrier: none; class: Transition; claim: bound=TRUE / phase=yielded / variableYielded=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets variableYielded. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "variable-lookup concrete event"@en .
+
+xpath:EventB-variable-lookup-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VariableLookup_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; carrier: none; class: Transition; claim: phase=yielded⇔variableYielded=TRUE. Gluing invariant phase=yielded⇔variableYielded=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "variable-lookup glue"@en .
+
+xpath:EventB-variable-lookup-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VariableLookup_flag.bum" ;
+    ebcov:rodinElement "variableYielded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; carrier: none; class: Transition; claim: variableYielded=TRUE. The flag variableYielded records the after-state. It is not a new class."@en ;
+    rdfs:label "variable-lookup flag"@en .
+
+xpath:EventB-name-expansion a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "NameExpansion.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:guard "phase=unexpanded" ;
+    ebcov:guard "prefixBound∈BOOL" ;
+    ebcov:guard "prefixBound=TRUE" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; carrier: none; class: Transition; claim: prefixBound=TRUE / phase=expanded. A name test expands a prefixed QName with the namespace declarations in the expression context. An unbound prefix disables the expansion. xpath:UnboundPrefix is the guard, not the subject."@en ;
+    rdfs:label "name-expansion abstract event"@en .
+
+xpath:EventB-name-expansion-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "NameExpansionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; carrier: none; class: Transition; claim: machine-state unexpanded expanded. Phase partition unexpanded and expanded is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "name-expansion phase"@en .
+
+xpath:EventB-name-expansion-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NameExpansion_flag.bum" ;
+    ebcov:rodinElement "expand" ;
+    ebcov:refines "expand" ;
+    ebcov:guard "phase=unexpanded" ;
+    ebcov:guard "prefixBound∈BOOL" ;
+    ebcov:guard "prefixBound=TRUE" ;
+    ebcov:action "phase ≔ expanded" ;
+    ebcov:action "nameExpanded ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; carrier: none; class: Transition; claim: prefixBound=TRUE / phase=expanded / nameExpanded=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets nameExpanded. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "name-expansion concrete event"@en .
+
+xpath:EventB-name-expansion-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NameExpansion_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; carrier: none; class: Transition; claim: phase=expanded⇔nameExpanded=TRUE. Gluing invariant phase=expanded⇔nameExpanded=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "name-expansion glue"@en .
+
+xpath:EventB-name-expansion-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "NameExpansion_flag.bum" ;
+    ebcov:rodinElement "nameExpanded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; carrier: none; class: Transition; claim: nameExpanded=TRUE. The flag nameExpanded records the after-state. It is not a new class."@en ;
+    rdfs:label "name-expansion flag"@en .
+
+xpath:EventB-filter-expr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "FilterExpr.bum" ;
+    ebcov:rodinElement "filterPrimary" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "nodeSet∈BOOL" ;
+    ebcov:guard "nodeSet=TRUE" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; carrier: none; class: Transition; claim: nodeSet=TRUE / phase=filtered. A filter expression filters its primary expression only when that primary is a node-set. A non-node-set primary disables the filter."@en ;
+    rdfs:label "filter-expr abstract event"@en .
+
+xpath:EventB-filter-expr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "FilterExprCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; carrier: none; class: Transition; claim: machine-state pending filtered. Phase partition pending and filtered is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "filter-expr phase"@en .
+
+xpath:EventB-filter-expr-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FilterExpr_flag.bum" ;
+    ebcov:rodinElement "filterPrimary" ;
+    ebcov:refines "filterPrimary" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "nodeSet∈BOOL" ;
+    ebcov:guard "nodeSet=TRUE" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "primaryFiltered ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; carrier: none; class: Transition; claim: nodeSet=TRUE / phase=filtered / primaryFiltered=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets primaryFiltered. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "filter-expr concrete event"@en .
+
+xpath:EventB-filter-expr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FilterExpr_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; carrier: none; class: Transition; claim: phase=filtered⇔primaryFiltered=TRUE. Gluing invariant phase=filtered⇔primaryFiltered=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "filter-expr glue"@en .
+
+xpath:EventB-filter-expr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FilterExpr_flag.bum" ;
+    ebcov:rodinElement "primaryFiltered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; carrier: none; class: Transition; claim: primaryFiltered=TRUE. The flag primaryFiltered records the after-state. It is not a new class."@en ;
+    rdfs:label "filter-expr flag"@en .
+
+xpath:EventB-union-expr a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "UnionExpr.bum" ;
+    ebcov:rodinElement "unite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "leftSet∈BOOL" ;
+    ebcov:guard "leftSet=TRUE" ;
+    ebcov:guard "rightSet∈BOOL" ;
+    ebcov:guard "rightSet=TRUE" ;
+    ebcov:action "phase ≔ united" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; carrier: none; class: Transition; claim: leftSet=TRUE / rightSet=TRUE / phase=united. A union expression forms the union of its operands only when both are node-sets. Either operand failing that condition disables the union."@en ;
+    rdfs:label "union-expr abstract event"@en .
+
+xpath:EventB-union-expr-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "UnionExprCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; carrier: none; class: Transition; claim: machine-state pending united. Phase partition pending and united is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "union-expr phase"@en .
+
+xpath:EventB-union-expr-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "UnionExpr_flag.bum" ;
+    ebcov:rodinElement "unite" ;
+    ebcov:refines "unite" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "leftSet∈BOOL" ;
+    ebcov:guard "leftSet=TRUE" ;
+    ebcov:guard "rightSet∈BOOL" ;
+    ebcov:guard "rightSet=TRUE" ;
+    ebcov:action "phase ≔ united" ;
+    ebcov:action "setsUnited ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; carrier: none; class: Transition; claim: leftSet=TRUE / rightSet=TRUE / phase=united / setsUnited=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets setsUnited. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "union-expr concrete event"@en .
+
+xpath:EventB-union-expr-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "UnionExpr_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; carrier: none; class: Transition; claim: phase=united⇔setsUnited=TRUE. Gluing invariant phase=united⇔setsUnited=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "union-expr glue"@en .
+
+xpath:EventB-union-expr-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "UnionExpr_flag.bum" ;
+    ebcov:rodinElement "setsUnited" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; carrier: none; class: Transition; claim: setsUnited=TRUE. The flag setsUnited records the after-state. It is not a new class."@en ;
+    rdfs:label "union-expr flag"@en .
+
+xpath:EventB-path-composition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PathComposition.bum" ;
+    ebcov:rodinElement "composePath" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "nodeSet∈BOOL" ;
+    ebcov:guard "nodeSet=TRUE" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; carrier: none; class: Transition; claim: nodeSet=TRUE / phase=composed. A path expression with a filter and a relative location path evaluates the location path from the nodes the filter returns. The filter must be a node-set, and this composition is not the relative-location-path event."@en ;
+    rdfs:label "path-composition abstract event"@en .
+
+xpath:EventB-path-composition-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PathCompositionCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; carrier: none; class: Transition; claim: machine-state pending composed. Phase partition pending and composed is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "path-composition phase"@en .
+
+xpath:EventB-path-composition-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PathComposition_flag.bum" ;
+    ebcov:rodinElement "composePath" ;
+    ebcov:refines "composePath" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "nodeSet∈BOOL" ;
+    ebcov:guard "nodeSet=TRUE" ;
+    ebcov:action "phase ≔ composed" ;
+    ebcov:action "pathJoined ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; carrier: none; class: Transition; claim: nodeSet=TRUE / phase=composed / pathJoined=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets pathJoined. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "path-composition concrete event"@en .
+
+xpath:EventB-path-composition-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PathComposition_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; carrier: none; class: Transition; claim: phase=composed⇔pathJoined=TRUE. Gluing invariant phase=composed⇔pathJoined=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "path-composition glue"@en .
+
+xpath:EventB-path-composition-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PathComposition_flag.bum" ;
+    ebcov:rodinElement "pathJoined" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; carrier: none; class: Transition; claim: pathJoined=TRUE. The flag pathJoined records the after-state. It is not a new class."@en ;
+    rdfs:label "path-composition flag"@en .
+
+xpath:EventB-duplicate-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "machine" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rodinComponent "DuplicateId.bum" ;
+    ebcov:rodinElement "clearSecond" ;
+    ebcov:guard "phase=reported" ;
+    ebcov:guard "duplicate∈BOOL" ;
+    ebcov:guard "duplicate=TRUE" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ cleared" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Transition; claim: duplicate=TRUE / phase=cleared. When two elements are reported with the same unique identifier, the later one in document order is treated as having no unique identifier. No XPath class types this occurrence. The element stays an element."@en ;
+    rdfs:label "duplicate-id abstract event"@en .
+
+xpath:EventB-duplicate-id-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "DuplicateIdCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: machine-state reported cleared. Phase partition reported and cleared is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "duplicate-id phase"@en .
+
+xpath:EventB-duplicate-id-set-Element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rodinComponent "DuplicateIdCtx.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Transition; claim: carrier set Element. The context set Element carries ElementNode. The set is not a split of the class."@en ;
+    rdfs:label "duplicate-id set Element"@en .
+
+xpath:EventB-duplicate-id-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rodinComponent "DuplicateId_flag.bum" ;
+    ebcov:rodinElement "clearSecond" ;
+    ebcov:refines "clearSecond" ;
+    ebcov:guard "phase=reported" ;
+    ebcov:guard "duplicate∈BOOL" ;
+    ebcov:guard "duplicate=TRUE" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ cleared" ;
+    ebcov:action "duplicateCleared ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Transition; claim: duplicate=TRUE / phase=cleared / duplicateCleared=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets duplicateCleared. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "duplicate-id concrete event"@en .
+
+xpath:EventB-duplicate-id-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rodinComponent "DuplicateId_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Transition; claim: phase=cleared⇔duplicateCleared=TRUE. Gluing invariant phase=cleared⇔duplicateCleared=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "duplicate-id glue"@en .
+
+xpath:EventB-duplicate-id-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "DuplicateId_flag.bum" ;
+    ebcov:rodinElement "duplicateCleared" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: duplicateCleared=TRUE. The flag duplicateCleared records the after-state. It is not a new class."@en ;
+    rdfs:label "duplicate-id flag"@en .
+
+xpath:EventB-prefix-undeclaration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:clauseNumber "ERR-20051102-5.4" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "PrefixUndeclaration.bum" ;
+    ebcov:rodinElement "admit" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "regime∈LexicalRegime" ;
+    ebcov:guard "regime=regimeXml11" ;
+    ebcov:action "phase ≔ undeclared" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: none; class: Transition; claim: regime=regimeXml11 / phase=undeclared. An empty binding that removes a prefix is admitted only when the document is read under the XML 1.1 and Namespaces 1.1 regime. Both regime individuals are in the context. The host's choice of regime is a separate unresolved sentence."@en ;
+    rdfs:label "prefix-undeclaration abstract event"@en .
+
+xpath:EventB-prefix-undeclaration-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PrefixUndeclarationCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: none; class: Transition; claim: machine-state bound undeclared. Phase partition bound and undeclared is machine state for this development. It is not a gUFO class."@en ;
+    rdfs:label "prefix-undeclaration phase"@en .
+
+xpath:EventB-prefix-undeclaration-set-LexicalRegime a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath:LexicalRegime ;
+    ebcov:rodinComponent "PrefixUndeclarationCtx.buc" ;
+    ebcov:rodinElement "LexicalRegime" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LexicalRegime; class: Transition; claim: enumeration LexicalRegime regimeXml10 regimeXml11. The context set LexicalRegime carries LexicalRegime. Every enumeration member is copied and none is added."@en ;
+    rdfs:label "prefix-undeclaration set LexicalRegime"@en .
+
+xpath:EventB-prefix-undeclaration-const-regimeXml10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath:LexicalRegime ;
+    ebcov:rodinComponent "PrefixUndeclarationCtx.buc" ;
+    ebcov:rodinElement "regimeXml10" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LexicalRegime; class: Transition; claim: enumeration member regimeXml10. Constant regimeXml10 is the individual LexicalRegime already names. No member is renamed."@en ;
+    rdfs:label "prefix-undeclaration constant regimeXml10"@en .
+
+xpath:EventB-prefix-undeclaration-const-regimeXml11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "context" ;
+    ebcov:subject xpath:LexicalRegime ;
+    ebcov:rodinComponent "PrefixUndeclarationCtx.buc" ;
+    ebcov:rodinElement "regimeXml11" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LexicalRegime; class: Transition; claim: enumeration member regimeXml11. Constant regimeXml11 is the individual LexicalRegime already names. No member is renamed."@en ;
+    rdfs:label "prefix-undeclaration constant regimeXml11"@en .
+
+xpath:EventB-prefix-undeclaration-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:clauseNumber "ERR-20051102-5.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrefixUndeclaration_flag.bum" ;
+    ebcov:rodinElement "admit" ;
+    ebcov:refines "admit" ;
+    ebcov:guard "phase=bound" ;
+    ebcov:guard "regime∈LexicalRegime" ;
+    ebcov:guard "regime=regimeXml11" ;
+    ebcov:action "phase ≔ undeclared" ;
+    ebcov:action "prefixUndeclared ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: none; class: Transition; claim: regime=regimeXml11 / phase=undeclared / prefixUndeclared=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets prefixUndeclared. This row registers that element; the sentence is the abstract event."@en ;
+    rdfs:label "prefix-undeclaration concrete event"@en .
+
+xpath:EventB-prefix-undeclaration-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrefixUndeclaration_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: none; class: Transition; claim: phase=undeclared⇔prefixUndeclared=TRUE. Gluing invariant phase=undeclared⇔prefixUndeclared=TRUE. The proof links the phase to the flag."@en ;
+    rdfs:label "prefix-undeclaration glue"@en .
+
+xpath:EventB-prefix-undeclaration-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PrefixUndeclaration_flag.bum" ;
+    ebcov:rodinElement "prefixUndeclared" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#PrefixUndeclaration; carrier: none; class: Transition; claim: prefixUndeclared=TRUE. The flag prefixUndeclared records the after-state. It is not a new class."@en ;
+    rdfs:label "prefix-undeclaration flag"@en .
+
+xpath:EventB-context-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Shape; claim: order contextNode contextPosition contextSize VariableBinding FunctionLibrary ExpressionNamespaceBinding. The context node, the position and size, the variable bindings, the function library, and the namespace declarations are present together as parts of one evaluation context. The shape is not a phase."@en ;
+    rdfs:label "context parts"@en .
+
+xpath:EventB-position-bound a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "2.4-position" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Classification; claim: cardinality xpath:contextPosition. The context position is a positive integer and is at most the context size. That bound is a property of the context, and it is not a phase."@en ;
+    rdfs:label "context position bound"@en .
+
+xpath:EventB-value-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeSet; class: Classification; claim: disjoint xpath:BooleanValue xpath:NumberValue xpath:StringValue. The object an expression yields is one of node-set, boolean, number, or string, and those four are mutually exclusive."@en ;
+    rdfs:label "four result types"@en .
+
+xpath:EventB-nodeset-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeSet; class: Classification; claim: disjoint xpath:OrderedSequence. A node-set is an unordered collection without duplicate nodes. It is not an ordered sequence."@en ;
+    rdfs:label "node-set versus ordered sequence"@en .
+
+xpath:EventB-boolean-pair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: enumeration. A boolean is one of two values, true and false."@en ;
+    rdfs:label "boolean pair"@en .
+
+xpath:EventB-number-ieee a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "3.5-ieee" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:numericEqual. A number is an IEEE 754 double-precision value, including NaN, the infinities, and the signed zeros. The operation tables are this numeric law. They are not a phase, and this development does not add a floating-point theory."@en ;
+    rdfs:label "IEEE number"@en .
+
+xpath:EventB-shape-NT-1 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:LocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LocationPath; class: Shape; claim: order LocationPath. A location path is a sequence of steps, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-1"@en .
+
+xpath:EventB-shape-NT-2 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbsoluteLocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbsoluteLocationPath; class: Shape; claim: order AbsoluteLocationPath. An absolute location path is a slash and an optional relative path, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-2"@en .
+
+xpath:EventB-shape-NT-3 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:RelativeLocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeLocationPath; class: Shape; claim: order RelativeLocationPath. A relative location path is a sequence of steps, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-3"@en .
+
+xpath:EventB-shape-NT-4 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Step ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Step; class: Shape; claim: order Step. A step is an axis, a node test, and predicates, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-4"@en .
+
+xpath:EventB-shape-NT-5 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AxisSpecifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AxisSpecifier; class: Shape; claim: order AxisSpecifier. An axis specifier is an axis name and a double colon, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-5"@en .
+
+xpath:EventB-shape-NT-6 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Axis; class: Shape; claim: order Axis. An axis name is one of the thirteen names, and that list is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-6"@en .
+
+xpath:EventB-shape-NT-7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeTest ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeTest; class: Shape; claim: order NodeTest. A node test is a name test or a node-type test, and that choice of form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-7"@en .
+
+xpath:EventB-shape-NT-8 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Predicate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; class: Shape; claim: order Predicate. A predicate is a bracketed expression, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-8"@en .
+
+xpath:EventB-shape-NT-9 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:PredicateExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#PredicateExpr; class: Shape; claim: order PredicateExpr. A predicate expression is an expression, and that wrapping is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-9"@en .
+
+xpath:EventB-shape-NT-10 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedAbsoluteLocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedAbsoluteLocationPath; class: Shape; claim: order AbbreviatedAbsoluteLocationPath. An abbreviated absolute path is a form of absolute path, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-10"@en .
+
+xpath:EventB-shape-NT-11 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedRelativeLocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedRelativeLocationPath; class: Shape; claim: order AbbreviatedRelativeLocationPath. An abbreviated relative path is a form of relative path, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-11"@en .
+
+xpath:EventB-shape-NT-12 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-12" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedStep; class: Shape; claim: order AbbreviatedStep. An abbreviated step is dot or double dot, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-12"@en .
+
+xpath:EventB-shape-NT-13 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedAxisSpecifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedAxisSpecifier; class: Shape; claim: order AbbreviatedAxisSpecifier. An abbreviated axis specifier is at-sign or an omitted child axis, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-13"@en .
+
+xpath:EventB-shape-NT-14 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-14" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Expr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Expr; class: Shape; claim: order Expr. An expression is an or-expression. Operator precedence and left associativity are this order of productions, and the shape is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-14"@en .
+
+xpath:EventB-shape-NT-15 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-15" ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:PrimaryExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#PrimaryExpr; class: Shape; claim: order PrimaryExpr. A primary expression is a variable reference, a parenthesized expression, a literal, a number, or a function call. Parentheses group inside this production, and the shape is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-15"@en .
+
+xpath:EventB-shape-NT-16 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:FunctionCall ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; class: Shape; claim: order FunctionCall. A function call is a name and an argument list, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-16"@en .
+
+xpath:EventB-shape-NT-17 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-17" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Argument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Argument; class: Shape; claim: order Argument. An argument is an expression, and that wrapping is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-17"@en .
+
+xpath:EventB-shape-NT-18 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-18" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:UnionExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#UnionExpr; class: Shape; claim: order UnionExpr. A union expression is a sequence of path expressions separated by a bar, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-18"@en .
+
+xpath:EventB-shape-NT-19 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-19" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:PathExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#PathExpr; class: Shape; claim: order PathExpr. A path expression is a location path, a filter, or a filter followed by a location path, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-19"@en .
+
+xpath:EventB-shape-NT-20 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-20" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:FilterExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr; class: Shape; claim: order FilterExpr. A filter expression is a primary expression and predicates, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-20"@en .
+
+xpath:EventB-shape-NT-21 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-21" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:OrExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; class: Shape; claim: order OrExpr. An or-expression is a sequence of and-expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-21"@en .
+
+xpath:EventB-shape-NT-22 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-22" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AndExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; class: Shape; claim: order AndExpr. An and-expression is a sequence of equality expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-22"@en .
+
+xpath:EventB-shape-NT-23 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-23" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:EqualityExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EqualityExpr; class: Shape; claim: order EqualityExpr. An equality expression is a sequence of relational expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-23"@en .
+
+xpath:EventB-shape-NT-24 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-24" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:RelationalExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#RelationalExpr; class: Shape; claim: order RelationalExpr. A relational expression is a sequence of additive expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-24"@en .
+
+xpath:EventB-shape-NT-25 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-25" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AdditiveExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AdditiveExpr; class: Shape; claim: order AdditiveExpr. An additive expression is a sequence of multiplicative expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-25"@en .
+
+xpath:EventB-shape-NT-26 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-26" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:MultiplicativeExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#MultiplicativeExpr; class: Shape; claim: order MultiplicativeExpr. A multiplicative expression is a sequence of unary expressions, and that order is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-26"@en .
+
+xpath:EventB-shape-NT-27 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-27" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:UnaryExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#UnaryExpr; class: Shape; claim: order UnaryExpr. A unary expression is a union expression with optional minuses, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-27"@en .
+
+xpath:EventB-shape-NT-28 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-28" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ExprToken ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; class: Shape; claim: order ExprToken. An expression token is one lexical token, and the token grammar is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-28"@en .
+
+xpath:EventB-shape-NT-29 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-29" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Literal; class: Shape; claim: order Literal. A literal is a quoted string, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-29"@en .
+
+xpath:EventB-shape-NT-30 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-30" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Number ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Number; class: Shape; claim: order Number. A number is digits with an optional fraction, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-30"@en .
+
+xpath:EventB-shape-NT-31 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-31" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Digits ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Digits; class: Shape; claim: order Digits. Digits are a run of decimal digits, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-31"@en .
+
+xpath:EventB-shape-NT-32 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-32" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Operator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Operator; class: Shape; claim: order Operator. An operator is a symbol or an operator name, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-32"@en .
+
+xpath:EventB-shape-NT-33 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-33" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:OperatorName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#OperatorName; class: Shape; claim: order OperatorName. An operator name is one of the named operators, and that list is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-33"@en .
+
+xpath:EventB-shape-NT-34 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-34" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:MultiplyOperator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#MultiplyOperator; class: Shape; claim: order MultiplyOperator. A multiply operator is star, div, or mod, and that list is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-34"@en .
+
+xpath:EventB-shape-NT-35 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-35" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:FunctionName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionName; class: Shape; claim: order FunctionName. A function name is a QName, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-35"@en .
+
+xpath:EventB-shape-NT-36 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-36" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:VariableReference ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#VariableReference; class: Shape; claim: order VariableReference. A variable reference is a dollar and a QName, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-36"@en .
+
+xpath:EventB-shape-NT-37 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-37" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NameTest ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NameTest; class: Shape; claim: order NameTest. A name test is a QName or a wildcard, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-37"@en .
+
+xpath:EventB-shape-NT-38 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-38" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeType; class: Shape; claim: order NodeType. A node type is one of the four keywords, and that list is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-38"@en .
+
+xpath:EventB-shape-NT-39 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-39" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ExprWhitespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ExprWhitespace; class: Shape; claim: order ExprWhitespace. Expression whitespace is the XML whitespace production, and that form is not a phase. The shape is not a phase."@en ;
+    rdfs:label "production NT-39"@en .
+
+xpath:EventB-abbrev-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedStep ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedStep; class: Classification; claim: functional xpath:expandsTo. Dot stands for self::node() and double dot stands for parent::node(). The expansion is a functional link, not a rewrite phase."@en ;
+    rdfs:label "abbreviated step"@en .
+
+xpath:EventB-abbrev-axis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AbbreviatedAxisSpecifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AbbreviatedAxisSpecifier; class: Classification; claim: functional xpath:expandsTo. An omitted axis stands for child:: and at-sign stands for attribute::. The expansion is a functional link, not a rewrite phase."@en ;
+    rdfs:label "abbreviated axis"@en .
+
+xpath:EventB-abbrev-slash a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:clauseNumber "ERR-20000929-2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:LocationPath ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LocationPath; class: Classification; claim: functional xpath:expandsTo. The double slash stands for /descendant-or-self::node()/, and a predicate on that abbreviation stays on the following step. The expansion is a functional link, not a rewrite phase."@en ;
+    rdfs:label "double slash expansion"@en .
+
+xpath:EventB-axis-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "NT-6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Axis; class: Classification; claim: enumeration. There are thirteen axes. Each axis is the tree relationship named for it: child, descendant, parent, ancestor, following-sibling, preceding-sibling, following, preceding, attribute, namespace, self, descendant-or-self, and ancestor-or-self. Attribute and namespace nodes are absent from child, descendant, following, and preceding. The enumeration is not a phase."@en ;
+    rdfs:label "thirteen axes"@en .
+
+xpath:EventB-axis-direction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Axis; class: Classification; claim: functional xpath:direction. The ancestor, ancestor-or-self, preceding, and preceding-sibling axes are reverse axes. The others are forward. The self axis's direction does not change the proximity position."@en ;
+    rdfs:label "axis direction"@en .
+
+xpath:EventB-axis-principal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Axis; class: Classification; claim: functional xpath:principalNodeKind. The attribute axis has principal node kind attribute, the namespace axis has principal node kind namespace, and every other axis has principal node kind element. A star name test matches that kind."@en ;
+    rdfs:label "principal node kind"@en .
+
+xpath:EventB-axis-root a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ERR-20000929-2.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Axis ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Axis; class: Classification; claim: functional xpath:includesRoot. The ancestor-or-self axis includes the root node. The ancestor axis does not gain that claim."@en ;
+    rdfs:label "ancestor-or-self includes root"@en .
+
+xpath:EventB-axis-partition a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2-partition" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Classification; claim: disjoint xpath:Axis. Relative to one context node, the ancestor, descendant, following, preceding, and self regions do not share nodes. That partition is not a phase, and the thirteen axes remain the enumeration."@en ;
+    rdfs:label "five-way partition"@en .
+
+xpath:EventB-node-test a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeTest ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeTest; class: Classification; claim: functional xpath:hasExpandedName. A QName node test matches the principal node kind whose expanded-name is the expanded QName. An unprefixed QName uses a null namespace URI and ignores the default namespace. A star matches the principal kind. An NCName star matches that namespace, and a star with a local name matches that local name. comment(), text(), processing-instruction(), and node() match those kinds, and processing-instruction with a literal matches that target."@en ;
+    rdfs:label "node tests"@en .
+
+xpath:EventB-node-type-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "NT-38" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeTypeName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeTypeName; class: Classification; claim: enumeration. The node-type keywords are comment, text, processing-instruction, and node."@en ;
+    rdfs:label "node-type keywords"@en .
+
+xpath:EventB-predicate-number a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Predicate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Predicate; class: Classification; claim: functional xpath:contextPosition. A numeric predicate result is true exactly when the number equals the context position, as in a comparison with position(). The comparison is a functional rule. It is not a second filter phase."@en ;
+    rdfs:label "numeric predicate"@en .
+
+xpath:EventB-or-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:OrExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#OrExpr; class: Classification; claim: functional xpath:hasResult. The result of or is true when either operand is true, and false otherwise. That boolean result is a functional link. The decision to evaluate the right operand is the separate transition."@en ;
+    rdfs:label "or result"@en .
+
+xpath:EventB-and-result a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AndExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AndExpr; class: Classification; claim: functional xpath:hasResult. The result of and is true when both operands are true, and false otherwise. That boolean result is a functional link. The decision to evaluate the right operand is the separate transition."@en ;
+    rdfs:label "and result"@en .
+
+xpath:EventB-nodeset-equal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeSet; class: Classification; claim: functional xpath:nodeSetEqual. Two node-sets compare equal when some member of one has the same string-value as some member of the other. Equality is not node identity, and a node-set comparison with a value is not the negation of the unequal comparison."@en ;
+    rdfs:label "node-set equality"@en .
+
+xpath:EventB-scalar-equal a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:EqualityExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EqualityExpr; class: Classification; claim: functional xpath:hasResult. When neither operand is a node-set, equality and inequality convert both operands to a common type, boolean first, then number, then string, and compare those results."@en ;
+    rdfs:label "scalar equality"@en .
+
+xpath:EventB-relational a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:RelationalExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#RelationalExpr; class: Classification; claim: functional xpath:hasResult. A relational comparison converts its operands to numbers and compares them by the IEEE rules. A comparison involving NaN is false."@en ;
+    rdfs:label "relational comparison"@en .
+
+xpath:EventB-additive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AdditiveExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AdditiveExpr; class: Classification; claim: functional xpath:hasResult. Addition and binary subtraction perform IEEE addition and subtraction on the numeric values of the operands."@en ;
+    rdfs:label "addition and subtraction"@en .
+
+xpath:EventB-multiply-sign a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "ERR-20000929-3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:MultiplyOperator ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#MultiplyOperator; class: Classification; claim: functional xpath:resultPositive. Multiplication and div follow IEEE arithmetic, and the sign of the result follows the signs of the operands, including the signed zeros."@en ;
+    rdfs:label "multiply and div sign"@en .
+
+xpath:EventB-mod a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:MultiplicativeExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#MultiplicativeExpr; class: Classification; claim: functional xpath:hasResult. The mod operator is the truncating remainder of division, not the IEEE remainder operation."@en ;
+    rdfs:label "mod remainder"@en .
+
+xpath:EventB-unary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:clauseNumber "ERR-20000929-3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:UnaryExpr ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#UnaryExpr; class: Classification; claim: functional xpath:hasResult. Unary minus negates its operand. Negating positive zero yields negative zero."@en ;
+    rdfs:label "unary minus"@en .
+
+xpath:EventB-literal-denotes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "NT-29" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Literal; class: Classification; claim: functional xpath:denotes. A literal denotes the string inside its quotes. The literal is not that string value."@en ;
+    rdfs:label "literal denotes a string"@en .
+
+xpath:EventB-number-denotes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "NT-30" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Number ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Number; class: Classification; claim: functional xpath:denotes. A number token denotes the IEEE number with that decimal spelling. The token is not that number value."@en ;
+    rdfs:label "number denotes a number"@en .
+
+xpath:EventB-whitespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:clauseNumber "ERR-20000929-3.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ExprWhitespace ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ExprWhitespace; class: Classification; claim: cardinality xpath:occursInsideToken. Expression whitespace may be written before or after an expression token and not in the middle of one. A function name is a QName, which the same erratum states in place of NCName."@en ;
+    rdfs:label "expression whitespace"@en .
+
+xpath:EventB-longest-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7-lex" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ExprToken ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ExprToken; class: Classification; claim: functional xpath:tokenText. The token returned at a point is the longest token the grammar allows there. The disambiguation rules that follow, including the two uses of star, choose among overlapping token classes. That choice is not a phase."@en ;
+    rdfs:label "longest match"@en .
+
+xpath:EventB-core-library a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:XPathImplementation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#XPathImplementation; class: Classification; claim: functional xpath:supportsLibrary. Every implementation supports the core function library. A host may add further functions."@en ;
+    rdfs:label "core library support"@en .
+
+xpath:EventB-group-NodeSetFunction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeSetFunction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeSetFunction; class: Classification; claim: subclass xpath:CoreFunction. The functions grouped in section 4.1 are core functions. The grouping is not a phase."@en ;
+    rdfs:label "NodeSetFunction group"@en .
+
+xpath:EventB-group-StringFunction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringFunction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringFunction; class: Classification; claim: subclass xpath:CoreFunction. The functions grouped in section 4.2 are core functions. The grouping is not a phase."@en ;
+    rdfs:label "StringFunction group"@en .
+
+xpath:EventB-group-BooleanFunction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanFunction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanFunction; class: Classification; claim: subclass xpath:CoreFunction. The functions grouped in section 4.3 are core functions. The grouping is not a phase."@en ;
+    rdfs:label "BooleanFunction group"@en .
+
+xpath:EventB-group-NumberFunction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberFunction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberFunction; class: Classification; claim: subclass xpath:CoreFunction. The functions grouped in section 4.4 are core functions. The grouping is not a phase."@en ;
+    rdfs:label "NumberFunction group"@en .
+
+xpath:EventB-core-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:CoreFunction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#CoreFunction; class: Classification; claim: enumeration. The core library is the twenty-seven named functions. The enumeration is not a phase."@en ;
+    rdfs:label "core function enumeration"@en .
+
+xpath:EventB-fn-fn_last a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-last" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_last. last returns the context size. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_last"@en .
+
+xpath:EventB-fn-fn_position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-position" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_position. position returns the context position. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_position"@en .
+
+xpath:EventB-fn-fn_count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-count" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_count. count returns the number of nodes in its node-set argument. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_count"@en .
+
+xpath:EventB-fn-fn_id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-id" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NodeSet ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NodeSet; class: Classification; claim: functional xpath:fn_id. id returns the elements with the named unique identifiers. A node-set argument unions the results of each member. Any other argument is converted to a string and split on whitespace. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_id"@en .
+
+xpath:EventB-fn-fn_local_name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-local-name" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_local_name. local-name returns the local part of the expanded-name of the first node in document order, or the empty string when the node-set is empty or the node has no expanded-name. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_local_name"@en .
+
+xpath:EventB-fn-fn_namespace_uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-namespace-uri" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_namespace_uri. namespace-uri returns the namespace URI of the expanded-name, or the empty string when that URI is absent or the node-set is empty. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_namespace_uri"@en .
+
+xpath:EventB-fn-fn_name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-name" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_name. name returns a QName whose expansion is the expanded-name of the first node, or the empty string when the node-set is empty. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_name"@en .
+
+xpath:EventB-fn-fn_string a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-string" ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_string. string converts a node-set by the string-value of its first node in document order, a number by the IEEE decimal rules including the special values, and a boolean to the strings true and false. A conversion described as a call to string is this function. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_string"@en .
+
+xpath:EventB-fn-fn_concat a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-concat" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_concat. concat returns the concatenation of its arguments after each is converted to a string. It takes at least two arguments. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_concat"@en .
+
+xpath:EventB-fn-fn_starts_with a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-starts-with" ;
+    ebcov:clauseNumber "ERR-20000929-4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_starts_with. starts-with is true when the first string begins with the second. An empty second argument is true. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_starts_with"@en .
+
+xpath:EventB-fn-fn_contains a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-contains" ;
+    ebcov:clauseNumber "ERR-20000929-4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_contains. contains is true when the first string contains the second. An empty second argument is true. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_contains"@en .
+
+xpath:EventB-fn-fn_substring_before a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-substring-before" ;
+    ebcov:clauseNumber "ERR-20000929-4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_substring_before. substring-before returns the part of the first string before the first occurrence of the second, or the empty string when there is none. An empty second argument returns the empty string. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_substring_before"@en .
+
+xpath:EventB-fn-fn_substring_after a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-substring-after" ;
+    ebcov:clauseNumber "ERR-20000929-4.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_substring_after. substring-after returns the part of the first string after the first occurrence of the second, or the empty string when there is none. An empty second argument returns the first argument. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_substring_after"@en .
+
+xpath:EventB-fn-fn_substring a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-substring" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_substring. substring returns the slice of the string whose rounded start and optional length follow the stated character positions. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_substring"@en .
+
+xpath:EventB-fn-fn_string_length a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-string-length" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_string_length. string-length returns the number of characters in the string. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_string_length"@en .
+
+xpath:EventB-fn-fn_normalize_space a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-normalize-space" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_normalize_space. normalize-space strips leading and trailing whitespace and collapses internal whitespace to a single space. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_normalize_space"@en .
+
+xpath:EventB-fn-fn_translate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-translate" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Classification; claim: functional xpath:fn_translate. translate maps each character of the first argument through the corresponding character of the second argument, and drops a character that has no replacement. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_translate"@en .
+
+xpath:EventB-fn-fn_boolean a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-boolean" ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_boolean. boolean is true for a number other than positive zero, negative zero, and NaN, for a non-empty node-set, and for a string whose length is not zero. A conversion described as a call to boolean is this function. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_boolean"@en .
+
+xpath:EventB-fn-fn_not a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-not" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_not. not returns the negation of its argument converted to a boolean. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_not"@en .
+
+xpath:EventB-fn-fn_true a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-true" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_true. true returns the boolean true. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_true"@en .
+
+xpath:EventB-fn-fn_false a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-false" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_false. false returns the boolean false. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_false"@en .
+
+xpath:EventB-fn-fn_lang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-lang" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Classification; claim: functional xpath:fn_lang. lang is true when the context node's language equals the argument or is a sublanguage of it. The nearest xml:lang ancestor walk is the value of this function, and it is not a phase. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_lang"@en .
+
+xpath:EventB-fn-fn_number a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-number" ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_number. number converts a string by the IEEE decimal rules and returns NaN when the conversion fails. A conversion described as a call to number is this function. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_number"@en .
+
+xpath:EventB-fn-fn_sum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-sum" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_sum. sum returns the sum of converting each node in the node-set with number. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_sum"@en .
+
+xpath:EventB-fn-fn_floor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-floor" ;
+    ebcov:clauseNumber "ERR-20000929-4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_floor. floor returns the greatest integer not greater than the argument. NaN, the infinities, and the signed zeros are preserved, and a number between zero and one yields positive zero. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_floor"@en .
+
+xpath:EventB-fn-fn_ceiling a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-ceiling" ;
+    ebcov:clauseNumber "ERR-20000929-4.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_ceiling. ceiling returns the least integer not less than the argument. NaN, the infinities, and the signed zeros are preserved, and a number between negative one and zero yields negative zero. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_ceiling"@en .
+
+xpath:EventB-fn-fn_round a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-round" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Classification; claim: functional xpath:fn_round. round returns the integer closest to the argument, and a tie goes toward positive infinity. NaN, the infinities, and the signed zeros are preserved, and a number greater than negative one half and less than zero rounds to negative zero. The result is a functional link, and it is not a phase."@en ;
+    rdfs:label "fn_round"@en .
+
+xpath:EventB-sv-RootNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:RootNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#RootNode; class: Classification; claim: functional xpath:stringValue. The string-value of a root node is the concatenation of the string-values of its text-node descendants in document order. A root node has no expanded-name. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "RootNode string-value"@en .
+
+xpath:EventB-sv-ElementNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.0" ;
+    ebcov:clauseNumber "5.2-sv" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Classification; claim: functional xpath:stringValue. The string-value of an element is the concatenation of the string-values of its text-node descendants in document order. Its expanded-name is the element's expanded-name. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "ElementNode string-value"@en .
+
+xpath:EventB-sv-AttributeNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:AttributeNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AttributeNode; class: Classification; claim: functional xpath:stringValue. The string-value of an attribute is its normalized value, and a defaulted attribute has the value it would have had if it had been specified. Its expanded-name is the attribute's expanded-name. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "AttributeNode string-value"@en .
+
+xpath:EventB-sv-NamespaceNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NamespaceNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode; class: Classification; claim: functional xpath:stringValue. The string-value of a namespace node is the namespace URI. Its expanded-name has the prefix as the local part and a null namespace URI. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "NamespaceNode string-value"@en .
+
+xpath:EventB-sv-ProcessingInstructionNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ProcessingInstructionNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ProcessingInstructionNode; class: Classification; claim: functional xpath:stringValue. The string-value of a processing instruction is the part of the target line after the target and the following whitespace. Its expanded-name is the target with a null namespace URI. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "ProcessingInstructionNode string-value"@en .
+
+xpath:EventB-sv-CommentNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:CommentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#CommentNode; class: Classification; claim: functional xpath:stringValue. The string-value of a comment is its content, and a comment has no expanded-name. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "CommentNode string-value"@en .
+
+xpath:EventB-sv-TextNode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:TextNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#TextNode; class: Classification; claim: functional xpath:stringValue. The string-value of a text node is its character data. A CDATA section is character data of this kind, not a separate node kind. The string-value is a functional link, and it is not a phase."@en ;
+    rdfs:label "TextNode string-value"@en .
+
+xpath:EventB-exterior-whitespace a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ERR-20000929-5.7" ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ExteriorCharacterData ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ExteriorCharacterData; class: Classification; claim: disjoint xpath:TextNode. Whitespace outside the document element does not produce a text node."@en ;
+    rdfs:label "exterior whitespace"@en .
+
+xpath:EventB-document-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:clauseNumber "5-docorder" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Classification; claim: functional xpath:documentOrder. Document order is the order of occurrence in the XML representation, with attribute and namespace nodes ordered before the children of their element. Reverse document order is the reverse of that order. The relative order among attributes, and among namespace nodes, is a separate unresolved sentence."@en ;
+    rdfs:label "document order"@en .
+
+xpath:EventB-one-parent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Node; class: Classification; claim: cardinality xpath:treeParent. Every node other than the root has exactly one parent. Nodes do not share children. Attribute and namespace nodes are not children of their element."@en ;
+    rdfs:label "parent and children"@en .
+
+xpath:EventB-qualifier-owner a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:QualifierNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#QualifierNode; class: Classification; claim: functional xpath:qualifierOwner. Each attribute node and each namespace node belongs to one element. Elements do not share those nodes."@en ;
+    rdfs:label "qualifier owner"@en .
+
+xpath:EventB-unique-id-card a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Classification; claim: cardinality xpath:uniqueId. An element has at most one unique identifier. If the source document has no DTD, no element has a unique identifier. The treatment of a second element that repeats an identifier is the separate transition."@en ;
+    rdfs:label "unique identifier cardinality"@en .
+
+xpath:EventB-namespace-construction a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:clauseNumber "ERR-20051102-5.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:NamespaceNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode; class: Classification; claim: functional xpath:qualifierOwner. An element has one namespace node for each distinct prefix in scope, including the xml prefix, and one for the default namespace when it is non-empty. In-scope bindings follow the nearest non-empty binding on the element or an ancestor. Which nodes exist is a property of the element, not a phase. Admitting an empty prefix binding is the separate transition."@en ;
+    rdfs:label "namespace node construction"@en .
+
+xpath:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ElementNode; class: Classification; claim: functional xpath:inScopeLanguage. The language of a node is its xml:lang value or the nearest ancestor's. The inheritance is a functional link, and it is not a phase."@en ;
+    rdfs:label "in-scope language"@en .
+
+xpath:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:HostSpecifiedConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#HostSpecifiedConformance; class: Classification; claim: functional xpath:definesIndependentConformance. XPath defines no independent conformance criteria. A host specification states what counts as conformance for its use of XPath."@en ;
+    rdfs:label "no independent conformance"@en .
+
+xpath:EventB-status-2016 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "STATUS-2016" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:StatusUpdate ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StatusUpdate; class: Classification; claim: functional xpath:updatesStatusOf. The October 2016 status update ends maintenance. It does not amend the language and it does not reject the errata."@en ;
+    rdfs:label "2016 status"@en .
+
+xpath:EventB-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.0" ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:clauseNumber "ERR-20011101-A.2" ;
+    ebcov:clauseNumber "ERR-20051102-A.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:ReferencedDocument ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#ReferencedDocument; class: Shape; claim: order NormativeReference OtherReference. The normative references and the other references are a bibliography. Additions in the 2001 and 2005 errata extend that list. The shape is not a phase."@en ;
+    rdfs:label "references"@en .
+
+xpath:EventB-infoset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:clauseNumber "ERR-20011101-B" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:InfosetCorrespondence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#InfosetCorrespondence; class: Classification; claim: functional xpath:producesNode. Appendix B maps node kinds to information items. The mapping does not make a node an information item. Items the appendix ignores produce no nodes. The correspondence is not a phase."@en ;
+    rdfs:label "infoset correspondence"@en .
+
+xpath:EventB-literal-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Literal ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Literal; class: Classification; claim: disjoint xpath:StringValue. A literal and the string it denotes are different individuals."@en ;
+    rdfs:label "literal is not a string"@en .
+
+xpath:EventB-number-token-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xpath:Number ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#Number; class: Classification; claim: disjoint xpath:NumberValue. A number token and the number it denotes are different individuals."@en ;
+    rdfs:label "number token is not a number"@en .
+
+xpath:EventB-focus-stability a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Transition; claim: nothing said about focus / focus unchanged. When a kind of subexpression is not stated to change the context node, context position, or context size, those three stay unchanged. Two machine rows already type this event class, so this sentence is not given a third machine. The matching rows are https://hiltonroscoe.com/ns/gufo/xpath10#EventB-expression-yield https://hiltonroscoe.com/ns/gufo/xpath10#EventB-context-environment."@en ;
+    rdfs:label "focus stability"@en .
+
+xpath:EventB-parse a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#Expression; carrier: none; class: Transition; claim: tokens recognized / expression parsed. After the character string has been divided into tokens, it is parsed as an expression. Two machine rows already type this event class, so this sentence is not given a third machine. The matching rows are https://hiltonroscoe.com/ns/gufo/xpath10#EventB-expression-yield https://hiltonroscoe.com/ns/gufo/xpath10#EventB-context-environment. The token division is the tokenize development."@en ;
+    rdfs:label "parse after tokens"@en .
+
+xpath:EventB-host-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:EvaluationContext ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#EvaluationContext; class: Undetermined; claim: unresolved. The host, such as XSLT or XPointer, determines how the evaluation context is supplied. This edition does not choose one context."@en ;
+    rdfs:label "host context"@en .
+
+xpath:EventB-variable-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:VariableBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#VariableBinding; class: Undetermined; claim: unresolved. A variable value may be one of the four expression types, and it may also be of an additional type this edition does not specify. The edition does not choose that type."@en ;
+    rdfs:label "additional variable types"@en .
+
+xpath:EventB-lexical-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ERR-20051102-1" ;
+    ebcov:clauseNumber "ERR-20051102-3.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:LexicalRegime ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#LexicalRegime; class: Undetermined; claim: unresolved. An implementation may use XML 1.0 with Namespaces 1.0, or XML 1.1 with Namespaces 1.1, for the lexical rules, including the expression grammar. URI references are always available, and IRI support is optional. The edition does not choose the regime."@en ;
+    rdfs:label "lexical regime choice"@en .
+
+xpath:EventB-name-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-name" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Undetermined; claim: unresolved. name may return a QName that uses the prefix from the source, and an implementation may instead return another prefix that expands to the same name. The edition does not choose which prefix."@en ;
+    rdfs:label "name prefix choice"@en .
+
+xpath:EventB-string-other-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-string" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:StringValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#StringValue; class: Undetermined; claim: unresolved. Converting a value other than the four basic types to a string depends on that type. The edition does not state the result."@en ;
+    rdfs:label "string of another type"@en .
+
+xpath:EventB-boolean-other-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-boolean" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:BooleanValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#BooleanValue; class: Undetermined; claim: unresolved. Converting a value other than the four basic types to a boolean depends on that type. The edition does not state the result."@en ;
+    rdfs:label "boolean of another type"@en .
+
+xpath:EventB-number-other-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-number" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Undetermined; claim: unresolved. Converting a value other than the four basic types to a number depends on that type. The edition does not state the result."@en ;
+    rdfs:label "number of another type"@en .
+
+xpath:EventB-sum-empty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "FN-sum" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:NumberValue ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xpath10#FunctionCall; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NumberValue; class: Undetermined; claim: unresolved. The recommendation states sum of a non-empty node-set and does not state the sum of an empty node-set."@en ;
+    rdfs:label "sum of an empty node-set"@en .
+
+xpath:EventB-namespace-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:clauseNumber "5-docorder" ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:NamespaceNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#NamespaceNode; class: Undetermined; claim: unresolved. The relative document order of namespace nodes of one element is implementation-dependent. When a namespace URI in the source is relative, the string-value of the namespace node is also implementation-dependent, and an expression that depends on it is not interoperable."@en ;
+    rdfs:label "namespace order and relative URI"@en .
+
+xpath:EventB-attribute-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:clauseNumber "5-docorder" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:AttributeNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#AttributeNode; class: Undetermined; claim: unresolved. The relative document order of attribute nodes of one element is implementation-dependent."@en ;
+    rdfs:label "attribute order"@en .
+
+xpath:EventB-external-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:XPathImplementation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#XPathImplementation; class: Undetermined; claim: unresolved. A non-validating processor may omit attribute defaults that come from an external DTD or an external parameter entity. Whether those attribute nodes are present is not chosen by this edition."@en ;
+    rdfs:label "external attribute defaults"@en .
+
+xpath:EventB-relative-expanded-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ERR-20000929-5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xpath:RelativeNamespaceName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xpath10#RelativeNamespaceName; class: Undetermined; claim: unresolved. When a namespace name in the document is a relative URI, the namespace URI of the expanded-name is implementation-dependent. An expression that depends on it is not interoperable."@en ;
+    rdfs:label "relative namespace on an expanded-name"@en .
+
+xpath:EventB-xml-processing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "5.0" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. Attribute-value normalization before the expression grammar applies, quote handling in literals that originate in attributes, and line endings normalized to a line feed are processing this edition delegates to the XML recommendation. This closure does not import https://hiltonroscoe.com/ns/gufo/xml#."@en ;
+    rdfs:label "XML processing not imported"@en .
+
+xpath:EventB-xpointer-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. XPointer defines additional functions and data types that a host library may use. This closure does not import https://hiltonroscoe.com/ns/gufo/xptr#."@en ;
+    rdfs:label "XPointer types not imported"@en .
+
+xpath:EventB-xslt-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:clauseNumber "4.0" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xslt30#. The 1999 XSLT recommendation defines additional functions and data types that a host library may use. This closure does not import an ontology of that edition. https://hiltonroscoe.com/ns/gufo/xslt30# models XSLT 3.0, a different edition, and it is not imported either, so it is not a carrier for those 1999 host types."@en ;
+    rdfs:label "XSLT types not imported"@en .

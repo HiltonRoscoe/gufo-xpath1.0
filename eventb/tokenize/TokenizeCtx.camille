@@ -1,0 +1,13 @@
+context TokenizeCtx /* Shallow context. Phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  raw
+  recognized
+
+axioms
+  @phases partition(Phase,{raw},{recognized}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+
+end

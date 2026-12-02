@@ -1,0 +1,35 @@
+machine FunctionDefault_flag /* Concrete flag for FunctionDefault. phase is retained. */
+
+refines FunctionDefault
+
+sees FunctionDefaultCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  argumentDefaulted /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_argumentDefaulted argumentDefaulted∈BOOL /* The flag is Boolean. */
+  @glue phase=defaulted⇔argumentDefaulted=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_argumentDefaulted argumentDefaulted ≔ FALSE
+  end
+
+  event fillDefault /* Same guards as the abstract event. The flag records the after-state. */
+  refines fillDefault
+  any omitted
+  where
+  @grd_phase phase=pending
+  @grd_omitted_type omitted∈BOOL
+  @grd_omitted omitted=TRUE
+  then
+  @act_phase phase ≔ defaulted
+  @act_argumentDefaulted argumentDefaulted ≔ TRUE
+  end
+
+end

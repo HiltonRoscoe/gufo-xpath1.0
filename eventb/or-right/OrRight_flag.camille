@@ -1,0 +1,35 @@
+machine OrRight_flag /* Concrete flag for OrRight. phase is retained. */
+
+refines OrRight
+
+sees OrRightCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  rightEvaluated /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_rightEvaluated rightEvaluated∈BOOL /* The flag is Boolean. */
+  @glue phase=ran⇔rightEvaluated=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_rightEvaluated rightEvaluated ≔ FALSE
+  end
+
+  event evaluateRight /* Same guards as the abstract event. The flag records the after-state. */
+  refines evaluateRight
+  any left
+  where
+  @grd_phase phase=pending
+  @grd_left_type left∈BOOL
+  @grd_left left=FALSE
+  then
+  @act_phase phase ≔ ran
+  @act_rightEvaluated rightEvaluated ≔ TRUE
+  end
+
+end

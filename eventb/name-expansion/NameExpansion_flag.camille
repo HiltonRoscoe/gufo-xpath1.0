@@ -1,0 +1,35 @@
+machine NameExpansion_flag /* Concrete flag for NameExpansion. phase is retained. */
+
+refines NameExpansion
+
+sees NameExpansionCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  nameExpanded /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_nameExpanded nameExpanded∈BOOL /* The flag is Boolean. */
+  @glue phase=expanded⇔nameExpanded=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unexpanded
+  @init_nameExpanded nameExpanded ≔ FALSE
+  end
+
+  event expand /* Same guards as the abstract event. The flag records the after-state. */
+  refines expand
+  any prefixBound
+  where
+  @grd_phase phase=unexpanded
+  @grd_prefixBound_type prefixBound∈BOOL
+  @grd_prefixBound prefixBound=TRUE
+  then
+  @act_phase phase ≔ expanded
+  @act_nameExpanded nameExpanded ≔ TRUE
+  end
+
+end

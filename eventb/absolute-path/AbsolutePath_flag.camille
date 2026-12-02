@@ -1,0 +1,32 @@
+machine AbsolutePath_flag /* Concrete flag for AbsolutePath. phase is retained. */
+
+refines AbsolutePath
+
+sees AbsolutePathCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  rooted /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_rooted rooted∈BOOL /* The flag is Boolean. */
+  @glue phase=atRoot⇔rooted=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ inDocument
+  @init_rooted rooted ≔ FALSE
+  end
+
+  event toRoot /* Same guards as the abstract event. The flag records the after-state. */
+  refines toRoot
+  where
+  @grd_phase phase=inDocument
+  then
+  @act_phase phase ≔ atRoot
+  @act_rooted rooted ≔ TRUE
+  end
+
+end

@@ -1,0 +1,24 @@
+machine PredicateFilter /* A predicate filters a node-set. Only a predicate changes context position and context size; other expression kinds leave them unchanged. The numeric comparison with the position is a functional rule, not a second phase. */
+
+sees PredicateFilterCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event filter /* Filter a node-set with one predicate. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ filtered
+  end
+
+end

@@ -1,0 +1,24 @@
+machine StepGeneration /* A step generates its initial node-set from the context node by the axis and the node test. The step stays distinct from the nodes it selects. Axis membership stays in the ontology. */
+
+sees StepGenerationCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ atContext
+  end
+
+  event generate /* Generate the initial node-set of a step. */
+  where
+  @grd_phase phase=atContext
+  then
+  @act_phase phase ≔ generated
+  end
+
+end

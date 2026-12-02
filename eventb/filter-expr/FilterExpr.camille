@@ -1,0 +1,27 @@
+machine FilterExpr /* A filter expression filters its primary expression only when that primary is a node-set. A non-node-set primary disables the filter. */
+
+sees FilterExprCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event filterPrimary /* Filter a primary node-set. */
+  any nodeSet
+  where
+  @grd_phase phase=pending
+  @grd_nodeSet_type nodeSet∈BOOL
+  @grd_nodeSet nodeSet=TRUE
+  then
+  @act_phase phase ≔ filtered
+  end
+
+end

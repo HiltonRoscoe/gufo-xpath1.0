@@ -1,0 +1,37 @@
+machine UnionExpr_flag /* Concrete flag for UnionExpr. phase is retained. */
+
+refines UnionExpr
+
+sees UnionExprCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  setsUnited /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_setsUnited setsUnited∈BOOL /* The flag is Boolean. */
+  @glue phase=united⇔setsUnited=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_setsUnited setsUnited ≔ FALSE
+  end
+
+  event unite /* Same guards as the abstract event. The flag records the after-state. */
+  refines unite
+  any leftSet rightSet
+  where
+  @grd_phase phase=pending
+  @grd_leftSet_type leftSet∈BOOL
+  @grd_leftSet leftSet=TRUE
+  @grd_rightSet_type rightSet∈BOOL
+  @grd_rightSet rightSet=TRUE
+  then
+  @act_phase phase ≔ united
+  @act_setsUnited setsUnited ≔ TRUE
+  end
+
+end

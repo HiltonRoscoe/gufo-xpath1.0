@@ -1,0 +1,16 @@
+context ContextEnvironmentCtx /* Shallow context. Phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+  Context /* Carrier set. Individuals are not listed. */
+
+constants
+  checking
+  kept
+  incoming
+
+axioms
+  @phases partition(Phase,{checking},{kept}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+  @typing_incoming incoming∈Context /* The incoming context is one evaluation context. */
+
+end

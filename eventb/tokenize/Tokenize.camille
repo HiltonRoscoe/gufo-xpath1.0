@@ -1,0 +1,24 @@
+machine Tokenize /* The character string of an expression is divided into tokens before it is parsed. Which token is longest is a separate classification, not this phase. */
+
+sees TokenizeCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  end
+
+  event recognize /* Divide the character string into tokens. */
+  where
+  @grd_phase phase=raw
+  then
+  @act_phase phase ≔ recognized
+  end
+
+end

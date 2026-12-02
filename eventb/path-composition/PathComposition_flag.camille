@@ -1,0 +1,35 @@
+machine PathComposition_flag /* Concrete flag for PathComposition. phase is retained. */
+
+refines PathComposition
+
+sees PathCompositionCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  pathJoined /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_pathJoined pathJoined∈BOOL /* The flag is Boolean. */
+  @glue phase=composed⇔pathJoined=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_pathJoined pathJoined ≔ FALSE
+  end
+
+  event composePath /* Same guards as the abstract event. The flag records the after-state. */
+  refines composePath
+  any nodeSet
+  where
+  @grd_phase phase=pending
+  @grd_nodeSet_type nodeSet∈BOOL
+  @grd_nodeSet nodeSet=TRUE
+  then
+  @act_phase phase ≔ composed
+  @act_pathJoined pathJoined ≔ TRUE
+  end
+
+end

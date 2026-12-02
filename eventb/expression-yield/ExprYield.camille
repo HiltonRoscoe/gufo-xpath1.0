@@ -1,0 +1,24 @@
+machine ExprYield /* Evaluating an expression yields one object. The machine records that a result is present. It does not choose among node-set, boolean, number, and string, and xpath:hasResult stays a functional link. */
+
+sees ExprYieldCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  end
+
+  event evaluate /* Evaluate an expression. The result classes stay disjoint. */
+  where
+  @grd_phase phase=ready
+  then
+  @act_phase phase ≔ yielded
+  end
+
+end

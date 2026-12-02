@@ -1,0 +1,32 @@
+machine PredicateFilter_flag /* Concrete flag for PredicateFilter. phase is retained. */
+
+refines PredicateFilter
+
+sees PredicateFilterCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  nodeSetFiltered /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_nodeSetFiltered nodeSetFiltered∈BOOL /* The flag is Boolean. */
+  @glue phase=filtered⇔nodeSetFiltered=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_nodeSetFiltered nodeSetFiltered ≔ FALSE
+  end
+
+  event filter /* Same guards as the abstract event. The flag records the after-state. */
+  refines filter
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ filtered
+  @act_nodeSetFiltered nodeSetFiltered ≔ TRUE
+  end
+
+end

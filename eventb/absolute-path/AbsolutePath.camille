@@ -1,0 +1,24 @@
+machine AbsolutePath /* An absolute location path moves to the root of the document that contains the context node. A following relative path is then relative to that root. The path is not the root node. */
+
+sees AbsolutePathCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ inDocument
+  end
+
+  event toRoot /* Select the root of the context node's document. */
+  where
+  @grd_phase phase=inDocument
+  then
+  @act_phase phase ≔ atRoot
+  end
+
+end

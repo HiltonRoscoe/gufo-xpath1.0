@@ -1,0 +1,13 @@
+{
+  "title": "gufo-xpath1.0",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment-xml": "alignment-xml.ttl",
+    "appendices": "appendices.ttl",
+    "conformance": "conformance.ttl",
+    "data-model": "data-model.ttl",
+    "expressions": "expressions.ttl",
+    "functions": "functions.ttl",
+    "location": "location.ttl"
+  }
+}

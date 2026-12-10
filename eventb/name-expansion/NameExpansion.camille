@@ -1,0 +1,27 @@
+machine NameExpansion /* A name test expands a prefixed QName with the namespace declarations in the expression context. An unbound prefix disables the expansion. xpath:UnboundPrefix is the guard, not the subject. */
+
+sees NameExpansionCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unexpanded
+  end
+
+  event expand /* Expand a prefixed name test. */
+  any prefixBound
+  where
+  @grd_phase phase=unexpanded
+  @grd_prefixBound_type prefixBound∈BOOL
+  @grd_prefixBound prefixBound=TRUE
+  then
+  @act_phase phase ≔ expanded
+  end
+
+end

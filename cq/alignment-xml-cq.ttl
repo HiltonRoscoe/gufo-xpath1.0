@@ -60,61 +60,30 @@ ASK WHERE { xpath:TextNode markup:alignsWith xml1:CharacterData }
 
 xpath:CQ-element-node-is-not-subclass a xpath:CompetencyQuestion ;
     rdfs:label "element-node-is-not-subclass"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:ElementNode rdfs:subClassOf xml1:Element }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:ElementNode owl:disjointWith xml1:Element" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-source-is-not-subclass-of-document a xpath:CompetencyQuestion ;
     rdfs:label "source-is-not-subclass-of-document"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:SourceDocument rdfs:subClassOf xml1:Document }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:SourceDocument owl:disjointWith xml1:Document" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-namespace-node-is-not-an-attribute a xpath:CompetencyQuestion ;
     rdfs:label "namespace-node-is-not-an-attribute"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE {
-    xpath:NamespaceNode rdfs:subClassOf xpath:AttributeNode .
-    xpath:NamespaceNode rdfs:subClassOf xml1:Attribute
-}
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exDocNs a xpath:AttributeNode , xml1:Attribute" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-root-is-not-an-xml-document a xpath:CompetencyQuestion ;
     rdfs:label "root-is-not-an-xml-document"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:RootNode rdfs:subClassOf xml1:Document }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:RootNode owl:disjointWith xml1:Document" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-sample-source-is-not-an-xml-document a xpath:CompetencyQuestion ;
     rdfs:label "sample-source-is-not-an-xml-document"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xpath:exSource a xml1:Document }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exSource a xml1:Document" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-sample-element-is-not-an-xml-element a xpath:CompetencyQuestion ;
     rdfs:label "sample-element-is-not-an-xml-element"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-ASK WHERE { xpath:exDoc a xml1:Element }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exDoc a xml1:Element" ;
+    xpath:expectedAnswer "inconsistent" .

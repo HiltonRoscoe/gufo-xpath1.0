@@ -1,0 +1,24 @@
+machine RelativePath /* Each step of a relative location path is evaluated with the nodes of the preceding step as its context, and the path composes those results. Repetition of the same step is this sentence. */
+
+sees RelativePathCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ stepped
+  end
+
+  event compose /* Compose one step of a relative location path. */
+  where
+  @grd_phase phase=stepped
+  then
+  @act_phase phase ≔ composed
+  end
+
+end

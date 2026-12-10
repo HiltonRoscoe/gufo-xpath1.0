@@ -116,7 +116,7 @@ xpath:direction a owl:ObjectProperty ;
     rdfs:range xpath:AxisDirection ;
     cov:clauseNumber "2.4" .
 
-xpath:includesRoot a owl:DatatypeProperty ;
+xpath:includesRoot a owl:DatatypeProperty , owl:FunctionalProperty ;
     rdfs:domain xpath:Axis ;
     rdfs:range xsd:boolean ;
     rdfs:label "includes the root"@en ;

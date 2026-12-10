@@ -1,0 +1,27 @@
+machine PrefixUndeclaration /* An empty binding that removes a prefix is admitted only when the document is read under the XML 1.1 and Namespaces 1.1 regime. Both regime individuals are in the context. The host's choice of regime is a separate unresolved sentence. */
+
+sees PrefixUndeclarationCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ bound
+  end
+
+  event admit /* Admit a prefix undeclaration under Namespaces 1.1. */
+  any regime
+  where
+  @grd_phase phase=bound
+  @grd_regime_type regime∈LexicalRegime
+  @grd_regime regime=regimeXml11
+  then
+  @act_phase phase ≔ undeclared
+  end
+
+end

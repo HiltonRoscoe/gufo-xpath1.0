@@ -1,0 +1,32 @@
+machine RelativePath_flag /* Concrete flag for RelativePath. phase is retained. */
+
+refines RelativePath
+
+sees RelativePathCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  stepsComposed /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_stepsComposed stepsComposed∈BOOL /* The flag is Boolean. */
+  @glue phase=composed⇔stepsComposed=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ stepped
+  @init_stepsComposed stepsComposed ≔ FALSE
+  end
+
+  event compose /* Same guards as the abstract event. The flag records the after-state. */
+  refines compose
+  where
+  @grd_phase phase=stepped
+  then
+  @act_phase phase ≔ composed
+  @act_stepsComposed stepsComposed ≔ TRUE
+  end
+
+end

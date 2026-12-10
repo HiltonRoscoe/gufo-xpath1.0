@@ -1,0 +1,29 @@
+machine UnionExpr /* A union expression forms the union of its operands only when both are node-sets. Either operand failing that condition disables the union. */
+
+sees UnionExprCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event unite /* Unite two node-sets. */
+  any leftSet rightSet
+  where
+  @grd_phase phase=pending
+  @grd_leftSet_type leftSet∈BOOL
+  @grd_leftSet leftSet=TRUE
+  @grd_rightSet_type rightSet∈BOOL
+  @grd_rightSet rightSet=TRUE
+  then
+  @act_phase phase ≔ united
+  end
+
+end

@@ -1,0 +1,35 @@
+machine FilterExpr_flag /* Concrete flag for FilterExpr. phase is retained. */
+
+refines FilterExpr
+
+sees FilterExprCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  primaryFiltered /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_primaryFiltered primaryFiltered∈BOOL /* The flag is Boolean. */
+  @glue phase=filtered⇔primaryFiltered=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_primaryFiltered primaryFiltered ≔ FALSE
+  end
+
+  event filterPrimary /* Same guards as the abstract event. The flag records the after-state. */
+  refines filterPrimary
+  any nodeSet
+  where
+  @grd_phase phase=pending
+  @grd_nodeSet_type nodeSet∈BOOL
+  @grd_nodeSet nodeSet=TRUE
+  then
+  @act_phase phase ≔ filtered
+  @act_primaryFiltered primaryFiltered ≔ TRUE
+  end
+
+end

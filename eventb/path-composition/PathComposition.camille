@@ -1,0 +1,27 @@
+machine PathComposition /* A path expression with a filter and a relative location path evaluates the location path from the nodes the filter returns. The filter must be a node-set, and this composition is not the relative-location-path event. */
+
+sees PathCompositionCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event composePath /* Compose a filter with a relative location path. */
+  any nodeSet
+  where
+  @grd_phase phase=pending
+  @grd_nodeSet_type nodeSet∈BOOL
+  @grd_nodeSet nodeSet=TRUE
+  then
+  @act_phase phase ≔ composed
+  end
+
+end

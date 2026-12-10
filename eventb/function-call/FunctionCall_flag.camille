@@ -1,0 +1,37 @@
+machine FunctionCall_flag /* Concrete flag for FunctionCall. phase is retained. */
+
+refines FunctionCall
+
+sees FunctionCallCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  callReturned /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_callReturned callReturned∈BOOL /* The flag is Boolean. */
+  @glue phase=returned⇔callReturned=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_callReturned callReturned ≔ FALSE
+  end
+
+  event call /* Same guards as the abstract event. The flag records the after-state. */
+  refines call
+  any arityOk convertible
+  where
+  @grd_phase phase=pending
+  @grd_arityOk_type arityOk∈BOOL
+  @grd_arityOk arityOk=TRUE
+  @grd_convertible_type convertible∈BOOL
+  @grd_convertible convertible=TRUE
+  then
+  @act_phase phase ≔ returned
+  @act_callReturned callReturned ≔ TRUE
+  end
+
+end

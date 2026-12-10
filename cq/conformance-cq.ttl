@@ -38,20 +38,13 @@ ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance false }
 
 xpath:CQ-independent-conformance-flag-is-not-true a xpath:CompetencyQuestion ;
     rdfs:label "independent-conformance-flag-is-not-true"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:xpath10 xpath:definesIndependentConformance true }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:xpath10 xpath:definesIndependentConformance true" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-host-conformance-is-not-an-implementation a xpath:CompetencyQuestion ;
     rdfs:label "host-conformance-is-not-an-implementation"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-ASK WHERE { xpath:HostSpecifiedConformance rdfs:subClassOf xpath:XPathImplementation }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "disjoint: xpath:HostSpecifiedConformance owl:disjointWith xpath:XPathImplementation" ;
+    xpath:expectedAnswer "disjoint" .
 
 xpath:CQ-xslt-is-a-host a xpath:CompetencyQuestion ;
     rdfs:label "xslt-is-a-host"@en ;
@@ -63,11 +56,8 @@ ASK WHERE { xpath:xsltHost xpath:specifiesHost xpath:xsltConformance }
 
 xpath:CQ-status-does-not-amend a xpath:CompetencyQuestion ;
     rdfs:label "status-does-not-amend"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:Status_2016 xpath:amends xpath:xpath10 }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:Status_2016 xpath:amends xpath:xpath10" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-status-updates-status a xpath:CompetencyQuestion ;
     rdfs:label "status-updates-status"@en ;

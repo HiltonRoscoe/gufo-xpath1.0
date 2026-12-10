@@ -46,11 +46,8 @@ ASK WHERE { xpath:axisAncestorOrSelf xpath:includesRoot true }
 
 xpath:CQ-ancestor-does-not-include-root a xpath:CompetencyQuestion ;
     rdfs:label "ancestor-does-not-include-root"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:axisAncestor xpath:includesRoot true }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:axisAncestor xpath:includesRoot true" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-parent-is-reverse a xpath:CompetencyQuestion ;
     rdfs:label "parent-is-reverse"@en ;
@@ -70,17 +67,10 @@ ASK WHERE { xpath:exSlashSlash xpath:expandsTo xpath:exExpandedSlash }
 
 xpath:CQ-slash-slash-is-not-descendant a xpath:CompetencyQuestion ;
     rdfs:label "slash-slash-is-not-descendant"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
-ASK WHERE { xpath:exSlashSlash owl:sameAs xpath:exDescendantOnly }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exSlashSlash owl:sameAs xpath:exDescendantOnly" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-unprefixed-ignores-default-namespace a xpath:CompetencyQuestion ;
     rdfs:label "unprefixed-ignores-default-namespace"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:exUnprefixed xpath:namespaceUri "http://example.com/ns" }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:exUnprefixed xpath:namespaceUri \"http://example.com/ns\"" ;
+    xpath:expectedAnswer "inconsistent" .

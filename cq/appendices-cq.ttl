@@ -41,11 +41,8 @@ ASK WHERE {
 
 xpath:CQ-dtd-item-produces-no-node a xpath:CompetencyQuestion ;
     rdfs:label "dtd-item-produces-no-node"@en ;
-    xpath:sparqlQuery """
-PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-ASK WHERE { xpath:corrDtd xpath:producesNode true }
-""" ;
-    xpath:expectedAnswer "0" .
+    xpath:sparqlQuery "inconsistency probe: xpath:corrDtd xpath:producesNode true" ;
+    xpath:expectedAnswer "inconsistent" .
 
 xpath:CQ-correspondence-is-abstract a xpath:CompetencyQuestion ;
     rdfs:label "correspondence-is-abstract"@en ;

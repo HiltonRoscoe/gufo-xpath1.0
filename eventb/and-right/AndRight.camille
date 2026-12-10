@@ -1,0 +1,27 @@
+machine AndRight /* The right operand of and is evaluated only when the left operand is true. When the left operand is false, this guard is false and the right operand is not evaluated. */
+
+sees AndRightCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event evaluateRight /* Evaluate the right operand of and. */
+  any left
+  where
+  @grd_phase phase=pending
+  @grd_left_type left∈BOOL
+  @grd_left left=TRUE
+  then
+  @act_phase phase ≔ evaluated
+  end
+
+end

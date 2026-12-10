@@ -24,40 +24,41 @@ class ExpressionsGateTest {
                         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
                         ASK WHERE { xpath:LocationPath rdfs:subClassOf xpath:PathExpr }
                         """, 1),
-                new CqSpec("filter-is-not-a-location-path", """
-                        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-                        ASK WHERE { xpath:FilterExpr rdfs:subClassOf xpath:LocationPath }
-                        """, 0),
+                CqSpec.disjoint(
+                        "filter-is-not-a-location-path",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#FilterExpr",
+                        "https://hiltonroscoe.com/ns/gufo/xpath10#LocationPath"),
                 new CqSpec("literal-denotes-a-string", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exLiteralHi xpath:denotes xpath:exStringHi }
                         """, 1),
-                new CqSpec("literal-is-not-a-string-value", """
+                CqSpec.inconsistency("literal-is-not-a-string-value", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exLiteralHi a xpath:StringValue }
-                        """, 0),
-                new CqSpec("stars-differ", """
+                        xpath:exLiteralHi a xpath:StringValue .
+                        """),
+                CqSpec.inconsistency("stars-differ", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>
-                        ASK WHERE { xpath:exStarOp owl:sameAs xpath:exStarWildcard }
-                        """, 0),
+                        xpath:exStarOp owl:sameAs xpath:exStarWildcard .
+                        """),
                 new CqSpec("prefixed-function-name-is-qname", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exPrefixedFn a xpath:QName }
                         """, 1),
-                new CqSpec("prefixed-function-name-is-not-ncname", """
+                CqSpec.inconsistency("prefixed-function-name-is-not-ncname", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exPrefixedFn a xpath:NCName }
-                        """, 0),
+                        xpath:exPrefixedFn a xpath:NCName .
+                        """),
                 new CqSpec("negation-of-zero-is-negative-zero", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:negativeZero }
                         """, 1),
-                new CqSpec("negation-of-zero-is-not-positive-zero", """
+                CqSpec.inconsistency("negation-of-zero-is-not-positive-zero", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exNegateZero xpath:hasResult xpath:positiveZero }
-                        """, 0)
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:hasResult a owl:ObjectProperty .
+                        xpath:exNegateZero xpath:hasResult xpath:positiveZero .
+                        """)
         );
         OntologyLayout.check(
                 List.of(

@@ -19,11 +19,11 @@ class FoundationalGateTest {
                         PREFIX gufo: <http://purl.org/nemo/gufo#>
                         ASK WHERE { xpath:Node a gufo:Category }
                         """, 1),
-                new CqSpec("node-is-not-a-kind", """
+                CqSpec.inconsistency("node-is-not-a-kind", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX gufo: <http://purl.org/nemo/gufo#>
-                        ASK WHERE { xpath:Node a gufo:Kind }
-                        """, 0),
+                        xpath:Node a gufo:Kind .
+                        """),
                 new CqSpec("values-are-disjoint", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>
@@ -39,14 +39,18 @@ class FoundationalGateTest {
                             FILTER NOT EXISTS { xpath:exNodeSet a xpath:OrderedSequence }
                         }
                         """, 1),
-                new CqSpec("unprefixed-name-has-null-uri", """
+                CqSpec.inconsistency("unprefixed-name-has-null-uri", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:exUnprefixed xpath:namespaceUri ?u }
-                        """, 0),
-                new CqSpec("nan-is-not-equal-to-itself", """
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:namespaceUri a owl:DatatypeProperty .
+                        xpath:exUnprefixed xpath:namespaceUri "" .
+                        """),
+                CqSpec.inconsistency("nan-is-not-equal-to-itself", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
-                        ASK WHERE { xpath:nan xpath:numericEqual xpath:nan }
-                        """, 0),
+                        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+                        xpath:numericEqual a owl:ObjectProperty .
+                        xpath:nan xpath:numericEqual xpath:nan .
+                        """),
                 new CqSpec("signed-zeros-differ", """
                         PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
                         PREFIX owl: <http://www.w3.org/2002/07/owl#>

@@ -1,0 +1,29 @@
+machine ContextEnvironment /* A subexpression is evaluated with the same variable bindings, function library, and namespace declarations as the expression that contains it. The context individual stays distinct from the expression. */
+
+sees ContextEnvironmentCtx
+
+variables
+  phase /* Phase of this transition. */
+  environment /* Member of Context. Not a second class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_environment environment∈Context /* environment stays in Context. */
+  @stable_environment environment=incoming /* environment remains the incoming value. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ checking
+  @init_environment environment ≔ incoming
+  end
+
+  event keepEnvironment /* Keep the incoming environment for a subexpression. */
+  where
+  @grd_phase phase=checking
+  then
+  @act_phase phase ≔ kept
+  @act_environment environment ≔ incoming
+  end
+
+end

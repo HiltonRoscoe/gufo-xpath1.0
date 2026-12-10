@@ -1,0 +1,27 @@
+machine VariableLookup /* A variable reference yields the value of the binding in the context. An unbound variable disables the lookup. The error is a guard, not the subject. */
+
+sees VariableLookupCtx
+
+variables
+  phase /* Phase of this transition. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event lookup /* Look up a bound variable. */
+  any bound
+  where
+  @grd_phase phase=pending
+  @grd_bound_type bound∈BOOL
+  @grd_bound bound=TRUE
+  then
+  @act_phase phase ≔ yielded
+  end
+
+end

@@ -225,6 +225,8 @@ xpath:NamespaceNode a owl:Class , gufo:SubKind ;
     cov:clauseNumber "5.4" ;
     owl:disjointWith xpath:ExpressionNamespaceBinding .
 
+xpath:SourceDocument owl:disjointWith xpath:Node .
+
 xpath:ExteriorCharacterData a owl:Class , gufo:AbstractIndividualType ;
     rdfs:subClassOf gufo:AbstractIndividual ;
     rdfs:label "Exterior character data"@en ;
@@ -265,7 +267,7 @@ xpath:lexicalRegime a owl:ObjectProperty ;
     rdfs:range xpath:LexicalRegime ;
     cov:clauseNumber "ERR-20051102-1" .
 
-xpath:admittedUnder a owl:ObjectProperty ;
+xpath:admittedUnder a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "admitted under"@en ;
     rdfs:domain xpath:PrefixUndeclaration ;
     rdfs:range xpath:LexicalRegime ;

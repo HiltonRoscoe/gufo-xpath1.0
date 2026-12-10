@@ -262,7 +262,7 @@ xpath:operandValue a owl:ObjectProperty ;
     rdfs:range xpath:NumberValue ;
     cov:clauseNumber "3.5" .
 
-xpath:hasResult a owl:ObjectProperty ;
+xpath:hasResult a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:label "has result"@en ;
     skos:definition "The value an expression evaluates to in a stated case."@en ;
     rdfs:domain xpath:Expr ;

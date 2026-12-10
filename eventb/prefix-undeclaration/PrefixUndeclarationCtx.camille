@@ -1,0 +1,17 @@
+context PrefixUndeclarationCtx /* Shallow context. Phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+  LexicalRegime /* Copied enumeration. */
+
+constants
+  bound
+  undeclared
+  regimeXml10
+  regimeXml11
+
+axioms
+  @phases partition(Phase,{bound},{undeclared}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+  @regimes partition(LexicalRegime,{regimeXml10},{regimeXml11}) /* Both lexical regimes, copied in full. */
+
+end

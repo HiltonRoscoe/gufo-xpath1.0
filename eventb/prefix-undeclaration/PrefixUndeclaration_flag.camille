@@ -1,0 +1,35 @@
+machine PrefixUndeclaration_flag /* Concrete flag for PrefixUndeclaration. phase is retained. */
+
+refines PrefixUndeclaration
+
+sees PrefixUndeclarationCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  prefixUndeclared /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_prefixUndeclared prefixUndeclared∈BOOL /* The flag is Boolean. */
+  @glue phase=undeclared⇔prefixUndeclared=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ bound
+  @init_prefixUndeclared prefixUndeclared ≔ FALSE
+  end
+
+  event admit /* Same guards as the abstract event. The flag records the after-state. */
+  refines admit
+  any regime
+  where
+  @grd_phase phase=bound
+  @grd_regime_type regime∈LexicalRegime
+  @grd_regime regime=regimeXml11
+  then
+  @act_phase phase ≔ undeclared
+  @act_prefixUndeclared prefixUndeclared ≔ TRUE
+  end
+
+end

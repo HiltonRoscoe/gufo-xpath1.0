@@ -1,0 +1,13 @@
+context ExprYieldCtx /* Shallow context. Phase is machine state. */
+
+sets
+  Phase /* Machine state. Not a gUFO class. */
+
+constants
+  ready
+  yielded
+
+axioms
+  @phases partition(Phase,{ready},{yielded}) /* The phase is either the before-state or the after-state. Not an OWL class. */
+
+end

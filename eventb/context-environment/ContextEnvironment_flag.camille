@@ -1,0 +1,37 @@
+machine ContextEnvironment_flag /* Concrete flag for ContextEnvironment. phase is retained. */
+
+refines ContextEnvironment
+
+sees ContextEnvironmentCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  environment /* Retained from the abstract machine. */
+  environmentKept /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_environment environment∈Context /* environment stays in Context. */
+  @stable_environment environment=incoming /* environment remains the incoming value. */
+  @typing_environmentKept environmentKept∈BOOL /* The flag is Boolean. */
+  @glue phase=kept⇔environmentKept=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ checking
+  @init_environment environment ≔ incoming
+  @init_environmentKept environmentKept ≔ FALSE
+  end
+
+  event keepEnvironment /* Same guards as the abstract event. The flag records the after-state. */
+  refines keepEnvironment
+  where
+  @grd_phase phase=checking
+  then
+  @act_phase phase ≔ kept
+  @act_environment environment ≔ incoming
+  @act_environmentKept environmentKept ≔ TRUE
+  end
+
+end

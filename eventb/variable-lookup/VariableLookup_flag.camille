@@ -1,0 +1,35 @@
+machine VariableLookup_flag /* Concrete flag for VariableLookup. phase is retained. */
+
+refines VariableLookup
+
+sees VariableLookupCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  variableYielded /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_variableYielded variableYielded∈BOOL /* The flag is Boolean. */
+  @glue phase=yielded⇔variableYielded=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_variableYielded variableYielded ≔ FALSE
+  end
+
+  event lookup /* Same guards as the abstract event. The flag records the after-state. */
+  refines lookup
+  any bound
+  where
+  @grd_phase phase=pending
+  @grd_bound_type bound∈BOOL
+  @grd_bound bound=TRUE
+  then
+  @act_phase phase ≔ yielded
+  @act_variableYielded variableYielded ≔ TRUE
+  end
+
+end

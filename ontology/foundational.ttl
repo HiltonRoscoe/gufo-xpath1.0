@@ -117,7 +117,8 @@ xpath:Node a owl:Class , gufo:Category ;
     rdfs:label "Node"@en ;
     skos:definition "A rigid category of the seven data-model node kinds. Tree nodes are objects. Attribute nodes and namespace nodes are aspects of an element. The category does not import an XML element class."@en ;
     cov:clauseNumber "1" ;
-    rdfs:comment "Spec-specific. Not a subclass of xml1:Element. The two kinds are named below. The seven subkinds are in the data-model module."@en .
+    rdfs:comment "Spec-specific. Not a subclass of xml1:Element. The two kinds are named below. The seven subkinds are in the data-model module."@en ;
+    a [ owl:complementOf gufo:Kind ] .
 
 xpath:TreeNode a owl:Class , gufo:Kind ;
     rdfs:subClassOf xpath:Node , gufo:FunctionalComplex ;

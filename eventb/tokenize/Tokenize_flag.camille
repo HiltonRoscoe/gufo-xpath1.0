@@ -1,0 +1,32 @@
+machine Tokenize_flag /* Concrete flag for Tokenize. phase is retained. */
+
+refines Tokenize
+
+sees TokenizeCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  tokensRecognized /* Records the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_tokensRecognized tokensRecognized∈BOOL /* The flag is Boolean. */
+  @glue phase=recognized⇔tokensRecognized=TRUE /* Gluing invariant. The after-state is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ raw
+  @init_tokensRecognized tokensRecognized ≔ FALSE
+  end
+
+  event recognize /* Same guards as the abstract event. The flag records the after-state. */
+  refines recognize
+  where
+  @grd_phase phase=raw
+  then
+  @act_phase phase ≔ recognized
+  @act_tokensRecognized tokensRecognized ≔ TRUE
+  end
+
+end
